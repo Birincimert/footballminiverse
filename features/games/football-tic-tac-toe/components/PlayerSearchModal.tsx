@@ -57,8 +57,16 @@ export function PlayerSearchModal({
         );
         if (!res.ok) throw new Error("Search failed");
         const json = await res.json();
-        if (isCurrent && json.success && Array.isArray(json.data)) {
-          const mapped: CandidatePlayerDto[] = json.data.map(
+        const rawList = Array.isArray(json.data)
+          ? json.data
+          : Array.isArray(json)
+          ? json
+          : Array.isArray(json?.results)
+          ? json.results
+          : [];
+
+        if (isCurrent) {
+          const mapped: CandidatePlayerDto[] = rawList.map(
             (item: { player?: Record<string, unknown> } & Record<string, unknown>) => {
               const p = (item.player || item) as {
                 id: string;
