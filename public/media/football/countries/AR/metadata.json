@@ -1,0 +1,62 @@
+{
+  "id": "country-AR-country_flag",
+  "entityType": "COUNTRY",
+  "entityId": "AR",
+  "assetKind": "COUNTRY_FLAG",
+  "status": "READY",
+  "license": {
+    "licenseType": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Blackcat",
+    "creatorUrl": "https://commons.wikimedia.org/wiki/User:Blackcat",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Combined_flag_of_Argentina_and_the_United_Kingdom.svg",
+    "landingPageUrl": "https://commons.wikimedia.org/w/index.php?curid=116487100",
+    "attributionText": "Creator: Blackcat",
+    "verifiedAt": "2026-08-17T19:51:26.614Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Combined_flag_of_Argentina_and_the_United_Kingdom.svg",
+  "downloadedAt": "2026-08-17T19:51:27.016Z",
+  "processedAt": "2026-08-17T19:51:27.016Z",
+  "verifiedAt": "2026-08-17T19:51:26.614Z",
+  "sha256Hash": "82ad9f9f008314bbea8c6d444e10181234670b4d2e180fc88f699efaafe00ce3",
+  "sourceWidth": 1200,
+  "sourceHeight": 600,
+  "sourceMimeType": "image/svg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/countries/AR/flag-128.webp",
+      "publicUrl": "/media/football/countries/AR/flag-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 1852,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/countries/AR/flag-256.webp",
+      "publicUrl": "/media/football/countries/AR/flag-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 4026,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/countries/AR/flag-512.webp",
+      "publicUrl": "/media/football/countries/AR/flag-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 8500,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/countries/AR/flag.webp",
+  "primaryPublicUrl": "/media/football/countries/AR/flag.webp",
+  "createdAt": "2026-08-17T19:51:27.016Z",
+  "updatedAt": "2026-08-17T19:51:27.016Z"
+}

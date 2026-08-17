@@ -1,0 +1,62 @@
+{
+  "id": "country-CI-country_flag",
+  "entityType": "COUNTRY",
+  "entityId": "CI",
+  "assetKind": "COUNTRY_FLAG",
+  "status": "READY",
+  "license": {
+    "licenseType": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "licenseVersion": "1.0",
+    "source": "rawpixel",
+    "provider": "rawpixel",
+    "creator": null,
+    "creatorUrl": null,
+    "originalUrl": "https://images.rawpixel.com/image_png_1300/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA3L2pvYjk1NS0xNzYtcC5wbmc.png",
+    "landingPageUrl": "https://www.rawpixel.com/image/7581313/png-people-pattern",
+    "attributionText": null,
+    "verifiedAt": "2026-08-17T19:53:37.507Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://images.rawpixel.com/image_png_1300/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA3L2pvYjk1NS0xNzYtcC5wbmc.png",
+  "downloadedAt": "2026-08-17T19:53:39.253Z",
+  "processedAt": "2026-08-17T19:53:39.253Z",
+  "verifiedAt": "2026-08-17T19:53:37.507Z",
+  "sha256Hash": "fa8aa6b3c3bceee465efeb8991fafac8cdb1559cf036963ff086521819d3f310",
+  "sourceWidth": 1300,
+  "sourceHeight": 929,
+  "sourceMimeType": "image/webp",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/countries/CI/flag-128.webp",
+      "publicUrl": "/media/football/countries/CI/flag-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 1248,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/countries/CI/flag-256.webp",
+      "publicUrl": "/media/football/countries/CI/flag-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 3130,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/countries/CI/flag-512.webp",
+      "publicUrl": "/media/football/countries/CI/flag-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 7000,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/countries/CI/flag.webp",
+  "primaryPublicUrl": "/media/football/countries/CI/flag.webp",
+  "createdAt": "2026-08-17T19:53:39.253Z",
+  "updatedAt": "2026-08-17T19:53:39.253Z"
+}

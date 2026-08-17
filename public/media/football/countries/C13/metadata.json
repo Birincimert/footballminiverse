@@ -1,0 +1,62 @@
+{
+  "id": "country-C13-country_flag",
+  "entityType": "COUNTRY",
+  "entityId": "C13",
+  "assetKind": "COUNTRY_FLAG",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "flickr",
+    "provider": "flickr",
+    "creator": "U.S. Army Europe",
+    "creatorUrl": "https://www.flickr.com/photos/37585279@N03",
+    "originalUrl": "https://live.staticflickr.com/7458/10307123844_f81757b53f_b.jpg",
+    "landingPageUrl": "https://www.flickr.com/photos/37585279@N03/10307123844",
+    "attributionText": "Creator: U.S. Army Europe",
+    "verifiedAt": "2026-08-17T15:23:58.860Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://live.staticflickr.com/7458/10307123844_f81757b53f_b.jpg",
+  "downloadedAt": "2026-08-17T15:23:59.617Z",
+  "processedAt": "2026-08-17T15:23:59.617Z",
+  "verifiedAt": "2026-08-17T15:23:58.860Z",
+  "sha256Hash": "52f546809fb3d986dc23c508bf1d5cde60b91013130b37d3dca2df3155260c55",
+  "sourceWidth": 1005,
+  "sourceHeight": 1024,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/countries/C13/flag-128.webp",
+      "publicUrl": "/media/football/countries/C13/flag-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 6002,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/countries/C13/flag-256.webp",
+      "publicUrl": "/media/football/countries/C13/flag-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 19588,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/countries/C13/flag-512.webp",
+      "publicUrl": "/media/football/countries/C13/flag-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 62948,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/countries/C13/flag.webp",
+  "primaryPublicUrl": "/media/football/countries/C13/flag.webp",
+  "createdAt": "2026-08-17T15:23:59.617Z",
+  "updatedAt": "2026-08-17T15:23:59.617Z"
+}

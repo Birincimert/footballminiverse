@@ -42,6 +42,15 @@ yarn-error.log*
 # vercel
 .vercel
 
+# media assets (keep manifests and metadata.json, ignore binary webp/png/jpg)
+/public/media/**/*.webp
+/public/media/**/*.png
+/public/media/**/*.jpg
+/public/media/**/*.jpeg
+!/public/media/**/metadata.json
+!/public/media/**/manifest.json
+!/public/media/**/.gitkeep
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

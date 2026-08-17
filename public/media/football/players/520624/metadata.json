@@ -1,0 +1,62 @@
+{
+  "id": "player-520624-player_portrait",
+  "entityType": "PLAYER",
+  "entityId": "520624",
+  "assetKind": "PLAYER_PORTRAIT",
+  "status": "READY",
+  "license": {
+    "licenseType": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Timmy96",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/01/Bruno_Guimar%C3%A3es%2C_Lewis_Hall%2C_Sander_Berge%2C_Sven_Botman_and_Rodrigo_Muniz_24052026_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Bruno_Guimar%C3%A3es,_Lewis_Hall,_Sander_Berge,_Sven_Botman_and_Rodrigo_Muniz_24052026_(1).jpg",
+    "attributionText": "Creator: Timmy96",
+    "verifiedAt": "2026-08-17T19:58:29.769Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/01/Bruno_Guimar%C3%A3es%2C_Lewis_Hall%2C_Sander_Berge%2C_Sven_Botman_and_Rodrigo_Muniz_24052026_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T19:58:53.897Z",
+  "processedAt": "2026-08-17T19:58:53.897Z",
+  "verifiedAt": "2026-08-17T19:58:29.769Z",
+  "sha256Hash": "1ea8976f3028a876af9674a2e941d46a74c2642dfc09332241dd893a871d0ff2",
+  "sourceWidth": 5184,
+  "sourceHeight": 3888,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/players/520624/portrait-128.webp",
+      "publicUrl": "/media/football/players/520624/portrait-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 4910,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/players/520624/portrait-256.webp",
+      "publicUrl": "/media/football/players/520624/portrait-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 14408,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/players/520624/portrait-512.webp",
+      "publicUrl": "/media/football/players/520624/portrait-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 37828,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/players/520624/portrait.webp",
+  "primaryPublicUrl": "/media/football/players/520624/portrait.webp",
+  "createdAt": "2026-08-17T19:58:53.897Z",
+  "updatedAt": "2026-08-17T19:58:53.897Z"
+}

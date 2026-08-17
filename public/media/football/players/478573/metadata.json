@@ -1,0 +1,62 @@
+{
+  "id": "player-478573-player_portrait",
+  "entityType": "PLAYER",
+  "entityId": "478573",
+  "assetKind": "PLAYER_PORTRAIT",
+  "status": "READY",
+  "license": {
+    "licenseType": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Timmy96",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/Ra%C3%BAl_Jim%C3%A9nez%2C_Curtis_Jones_and_Ryan_Gravenberch_04012026_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Ra%C3%BAl_Jim%C3%A9nez,_Curtis_Jones_and_Ryan_Gravenberch_04012026_(1).jpg",
+    "attributionText": "Creator: Timmy96",
+    "verifiedAt": "2026-08-17T19:56:20.741Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/Ra%C3%BAl_Jim%C3%A9nez%2C_Curtis_Jones_and_Ryan_Gravenberch_04012026_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T19:56:34.127Z",
+  "processedAt": "2026-08-17T19:56:34.127Z",
+  "verifiedAt": "2026-08-17T19:56:20.741Z",
+  "sha256Hash": "96addec222d18c0ddcb656d5bd8c7c8b4f1d7bbaf7984439eca2640dd4c95def",
+  "sourceWidth": 4828,
+  "sourceHeight": 3456,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/players/478573/portrait-128.webp",
+      "publicUrl": "/media/football/players/478573/portrait-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 6210,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/players/478573/portrait-256.webp",
+      "publicUrl": "/media/football/players/478573/portrait-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 21360,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/players/478573/portrait-512.webp",
+      "publicUrl": "/media/football/players/478573/portrait-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 76770,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/players/478573/portrait.webp",
+  "primaryPublicUrl": "/media/football/players/478573/portrait.webp",
+  "createdAt": "2026-08-17T19:56:34.127Z",
+  "updatedAt": "2026-08-17T19:56:34.127Z"
+}

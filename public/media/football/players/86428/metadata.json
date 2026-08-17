@@ -1,0 +1,64 @@
+{
+  "id": "player-86428-player_portrait",
+  "entityType": "PLAYER",
+  "entityId": "86428",
+  "assetKind": "PLAYER_PORTRAIT",
+  "status": "INVALIDATED",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Unknown authorUnknown author",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Jos%C3%A9_Luis_Gonz%C3%A1lez_D%C3%A1vila.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Jos%C3%A9_Luis_Gonz%C3%A1lez_D%C3%A1vila.jpg",
+    "attributionText": "Creator: Unknown authorUnknown author",
+    "verifiedAt": "2026-08-17T16:26:51.758Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Jos%C3%A9_Luis_Gonz%C3%A1lez_D%C3%A1vila.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T16:26:52.305Z",
+  "processedAt": "2026-08-17T16:26:52.305Z",
+  "verifiedAt": "2026-08-17T16:26:51.758Z",
+  "sha256Hash": "82f02c474c21bc0dd7f86cccb8909991222556fd794b8795a082945a7a136e0a",
+  "sourceWidth": 329,
+  "sourceHeight": 526,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/players/86428/portrait-128.webp",
+      "publicUrl": "/media/football/players/86428/portrait-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 5428,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/players/86428/portrait-256.webp",
+      "publicUrl": "/media/football/players/86428/portrait-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 19268,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/players/86428/portrait-512.webp",
+      "publicUrl": "/media/football/players/86428/portrait-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 50376,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/players/86428/portrait.webp",
+  "primaryPublicUrl": "/media/football/players/86428/portrait.webp",
+  "createdAt": "2026-08-17T16:26:52.305Z",
+  "updatedAt": "2026-08-17T16:41:19.038Z",
+  "invalidationReason": "Pilot takedown verification test",
+  "invalidatedAt": "2026-08-17T16:41:19.038Z"
+}

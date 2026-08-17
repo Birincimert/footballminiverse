@@ -1,0 +1,62 @@
+{
+  "id": "club-336-club_logo",
+  "entityType": "CLUB",
+  "entityId": "336",
+  "assetKind": "CLUB_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Unknown authorUnknown author",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2d/First_Sporting_Clube_de_Portugal_Crest.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:First_Sporting_Clube_de_Portugal_Crest.jpg",
+    "attributionText": "Creator: Unknown authorUnknown author",
+    "verifiedAt": "2026-08-17T19:49:19.245Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2d/First_Sporting_Clube_de_Portugal_Crest.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T19:49:19.728Z",
+  "processedAt": "2026-08-17T19:49:19.728Z",
+  "verifiedAt": "2026-08-17T19:49:19.245Z",
+  "sha256Hash": "94a93e276dbf3679b8da768bcb7da57cca18c3d3b33b97f95fece7c10d62e388",
+  "sourceWidth": 552,
+  "sourceHeight": 541,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/clubs/336/logo-128.webp",
+      "publicUrl": "/media/football/clubs/336/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 2316,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/clubs/336/logo-256.webp",
+      "publicUrl": "/media/football/clubs/336/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 6956,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/clubs/336/logo-512.webp",
+      "publicUrl": "/media/football/clubs/336/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 25304,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/clubs/336/logo.webp",
+  "primaryPublicUrl": "/media/football/clubs/336/logo.webp",
+  "createdAt": "2026-08-17T19:49:19.728Z",
+  "updatedAt": "2026-08-17T19:49:19.728Z"
+}

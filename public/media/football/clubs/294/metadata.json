@@ -1,0 +1,62 @@
+{
+  "id": "club-294-club_logo",
+  "entityType": "CLUB",
+  "entityId": "294",
+  "assetKind": "CLUB_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Sport Lisboa e Benfica (Grupo Sport Lisboa)",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/81/Logo_Grupo_Sport_Lisboa_%281904%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Logo_Grupo_Sport_Lisboa_(1904).jpg",
+    "attributionText": "Creator: Sport Lisboa e Benfica (Grupo Sport Lisboa)",
+    "verifiedAt": "2026-08-17T19:49:13.715Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/81/Logo_Grupo_Sport_Lisboa_%281904%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T19:49:14.083Z",
+  "processedAt": "2026-08-17T19:49:14.083Z",
+  "verifiedAt": "2026-08-17T19:49:13.715Z",
+  "sha256Hash": "d0c9ed2c2da1f2275eba2d16b2e7073b7dc720371dc3745e74122c992162a165",
+  "sourceWidth": 440,
+  "sourceHeight": 500,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/clubs/294/logo-128.webp",
+      "publicUrl": "/media/football/clubs/294/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 3880,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/clubs/294/logo-256.webp",
+      "publicUrl": "/media/football/clubs/294/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 14338,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/clubs/294/logo-512.webp",
+      "publicUrl": "/media/football/clubs/294/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 45922,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/clubs/294/logo.webp",
+  "primaryPublicUrl": "/media/football/clubs/294/logo.webp",
+  "createdAt": "2026-08-17T19:49:14.083Z",
+  "updatedAt": "2026-08-17T19:49:14.083Z"
+}

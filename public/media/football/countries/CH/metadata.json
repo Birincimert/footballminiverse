@@ -1,0 +1,62 @@
+{
+  "id": "country-CH-country_flag",
+  "entityType": "COUNTRY",
+  "entityId": "CH",
+  "assetKind": "COUNTRY_FLAG",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "flickr",
+    "provider": "flickr",
+    "creator": "moonjazz",
+    "creatorUrl": "https://www.flickr.com/photos/8398907@N02",
+    "originalUrl": "https://live.staticflickr.com/1351/765211081_4bb36c493a_b.jpg",
+    "landingPageUrl": "https://www.flickr.com/photos/8398907@N02/765211081",
+    "attributionText": "Creator: moonjazz",
+    "verifiedAt": "2026-08-17T19:53:03.938Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://live.staticflickr.com/1351/765211081_4bb36c493a_b.jpg",
+  "downloadedAt": "2026-08-17T19:53:04.784Z",
+  "processedAt": "2026-08-17T19:53:04.784Z",
+  "verifiedAt": "2026-08-17T19:53:03.938Z",
+  "sha256Hash": "4cd9c00d38b222355e1a9eed8af790fb6181d9b59769691e799f02e279b9f19f",
+  "sourceWidth": 1024,
+  "sourceHeight": 768,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/countries/CH/flag-128.webp",
+      "publicUrl": "/media/football/countries/CH/flag-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 4082,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/countries/CH/flag-256.webp",
+      "publicUrl": "/media/football/countries/CH/flag-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 15442,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/countries/CH/flag-512.webp",
+      "publicUrl": "/media/football/countries/CH/flag-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 63270,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/countries/CH/flag.webp",
+  "primaryPublicUrl": "/media/football/countries/CH/flag.webp",
+  "createdAt": "2026-08-17T19:53:04.784Z",
+  "updatedAt": "2026-08-17T19:53:04.784Z"
+}

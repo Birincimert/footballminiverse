@@ -1,0 +1,62 @@
+{
+  "id": "club-985-club_logo",
+  "entityType": "CLUB",
+  "entityId": "985",
+  "assetKind": "CLUB_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Unknown",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/33/Mufc_crest_1902.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Mufc_crest_1902.png",
+    "attributionText": "Creator: Unknown",
+    "verifiedAt": "2026-08-17T19:49:57.574Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/33/Mufc_crest_1902.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T19:49:58.816Z",
+  "processedAt": "2026-08-17T19:49:58.816Z",
+  "verifiedAt": "2026-08-17T19:49:57.574Z",
+  "sha256Hash": "c9ee160e9030836346562abfdcc245c31c1414b515517f850b04ad78be3192a9",
+  "sourceWidth": 356,
+  "sourceHeight": 403,
+  "sourceMimeType": "image/png",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/clubs/985/logo-128.webp",
+      "publicUrl": "/media/football/clubs/985/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 13664,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/clubs/985/logo-256.webp",
+      "publicUrl": "/media/football/clubs/985/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 40902,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/clubs/985/logo-512.webp",
+      "publicUrl": "/media/football/clubs/985/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 96466,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/clubs/985/logo.webp",
+  "primaryPublicUrl": "/media/football/clubs/985/logo.webp",
+  "createdAt": "2026-08-17T19:49:58.816Z",
+  "updatedAt": "2026-08-17T19:49:58.816Z"
+}

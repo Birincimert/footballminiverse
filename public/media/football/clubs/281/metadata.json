@@ -1,0 +1,62 @@
+{
+  "id": "club-281-club_logo",
+  "entityType": "CLUB",
+  "entityId": "281",
+  "assetKind": "CLUB_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Mateoeijbersen",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Manchetsr_city.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Manchetsr_city.png",
+    "attributionText": "Creator: Mateoeijbersen",
+    "verifiedAt": "2026-08-17T19:49:11.157Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Manchetsr_city.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T19:49:11.942Z",
+  "processedAt": "2026-08-17T19:49:11.942Z",
+  "verifiedAt": "2026-08-17T19:49:11.157Z",
+  "sha256Hash": "30ce373edd7b2888ae8a031420515bc482730717a6ba84ed88f5a385bf4b09bb",
+  "sourceWidth": 512,
+  "sourceHeight": 512,
+  "sourceMimeType": "image/png",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/clubs/281/logo-128.webp",
+      "publicUrl": "/media/football/clubs/281/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 4230,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/clubs/281/logo-256.webp",
+      "publicUrl": "/media/football/clubs/281/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 12766,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/clubs/281/logo-512.webp",
+      "publicUrl": "/media/football/clubs/281/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 33488,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/clubs/281/logo.webp",
+  "primaryPublicUrl": "/media/football/clubs/281/logo.webp",
+  "createdAt": "2026-08-17T19:49:11.942Z",
+  "updatedAt": "2026-08-17T19:49:11.942Z"
+}

@@ -1,0 +1,62 @@
+{
+  "id": "club-10-club_logo",
+  "entityType": "CLUB",
+  "entityId": "10",
+  "assetKind": "CLUB_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "DSC Arminia Bielefeld",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Arminia_Bielefeld_Logo_2021%E2%80%93.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Arminia_Bielefeld_Logo_2021%E2%80%93.svg",
+    "attributionText": "Creator: DSC Arminia Bielefeld",
+    "verifiedAt": "2026-08-17T16:36:08.364Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Arminia_Bielefeld_Logo_2021%E2%80%93.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T16:36:08.510Z",
+  "processedAt": "2026-08-17T16:36:08.510Z",
+  "verifiedAt": "2026-08-17T16:36:08.364Z",
+  "sha256Hash": "89728bb256e8538eb71766056df129e6a4ff3492532ca15650a1ccec7930a583",
+  "sourceWidth": 316,
+  "sourceHeight": 316,
+  "sourceMimeType": "image/svg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/clubs/10/logo-128.webp",
+      "publicUrl": "/media/football/clubs/10/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 6966,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/clubs/10/logo-256.webp",
+      "publicUrl": "/media/football/clubs/10/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 18250,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/clubs/10/logo-512.webp",
+      "publicUrl": "/media/football/clubs/10/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 45546,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/clubs/10/logo.webp",
+  "primaryPublicUrl": "/media/football/clubs/10/logo.webp",
+  "createdAt": "2026-08-17T16:36:08.510Z",
+  "updatedAt": "2026-08-17T16:36:08.510Z"
+}

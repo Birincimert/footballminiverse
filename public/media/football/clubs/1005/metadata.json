@@ -1,0 +1,62 @@
+{
+  "id": "club-1005-club_logo",
+  "entityType": "CLUB",
+  "entityId": "1005",
+  "assetKind": "CLUB_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Edizioni Panini Modena",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Emblema_Lecce.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Emblema_Lecce.jpg",
+    "attributionText": "Creator: Edizioni Panini Modena",
+    "verifiedAt": "2026-08-17T16:34:12.433Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Emblema_Lecce.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T16:34:12.856Z",
+  "processedAt": "2026-08-17T16:34:12.856Z",
+  "verifiedAt": "2026-08-17T16:34:12.433Z",
+  "sha256Hash": "45176216a261d66056bf988aadced8b7ec8c0421f8c50087555733a61599b3bf",
+  "sourceWidth": 252,
+  "sourceHeight": 430,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/clubs/1005/logo-128.webp",
+      "publicUrl": "/media/football/clubs/1005/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 2984,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/clubs/1005/logo-256.webp",
+      "publicUrl": "/media/football/clubs/1005/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 8442,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/clubs/1005/logo-512.webp",
+      "publicUrl": "/media/football/clubs/1005/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 20964,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/clubs/1005/logo.webp",
+  "primaryPublicUrl": "/media/football/clubs/1005/logo.webp",
+  "createdAt": "2026-08-17T16:34:12.856Z",
+  "updatedAt": "2026-08-17T16:34:12.856Z"
+}

@@ -1,0 +1,62 @@
+{
+  "id": "player-455661-player_portrait",
+  "entityType": "PLAYER",
+  "entityId": "455661",
+  "assetKind": "PLAYER_PORTRAIT",
+  "status": "READY",
+  "license": {
+    "licenseType": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Timmy96",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Nick_Woltemade%2C_Nick_Pope_and_Issa_Diop_24052026_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Nick_Woltemade,_Nick_Pope_and_Issa_Diop_24052026_(1).jpg",
+    "attributionText": "Creator: Timmy96",
+    "verifiedAt": "2026-08-17T20:01:17.725Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Nick_Woltemade%2C_Nick_Pope_and_Issa_Diop_24052026_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T20:01:21.936Z",
+  "processedAt": "2026-08-17T20:01:21.936Z",
+  "verifiedAt": "2026-08-17T20:01:17.725Z",
+  "sha256Hash": "dbe71dedfaeece74c6e2852a7e8b1031a3c9870e12d77dd73758a010028ae13e",
+  "sourceWidth": 2968,
+  "sourceHeight": 3888,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/players/455661/portrait-128.webp",
+      "publicUrl": "/media/football/players/455661/portrait-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 5308,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/players/455661/portrait-256.webp",
+      "publicUrl": "/media/football/players/455661/portrait-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 14818,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/players/455661/portrait-512.webp",
+      "publicUrl": "/media/football/players/455661/portrait-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 36770,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/players/455661/portrait.webp",
+  "primaryPublicUrl": "/media/football/players/455661/portrait.webp",
+  "createdAt": "2026-08-17T20:01:21.936Z",
+  "updatedAt": "2026-08-17T20:01:21.936Z"
+}

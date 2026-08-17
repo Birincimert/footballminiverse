@@ -1,0 +1,62 @@
+{
+  "id": "country-SE-country_flag",
+  "entityType": "COUNTRY",
+  "entityId": "SE",
+  "assetKind": "COUNTRY_FLAG",
+  "status": "READY",
+  "license": {
+    "licenseType": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Roc0ast3r",
+    "creatorUrl": "https://commons.wikimedia.org/wiki/User:Roc0ast3r",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/29/Flag_of_Sweden_at_the_Museum_of_Flight_in_Seattle_%282024%29_-_0533.jpg",
+    "landingPageUrl": "https://commons.wikimedia.org/w/index.php?curid=157134748",
+    "attributionText": "Creator: Roc0ast3r",
+    "verifiedAt": "2026-08-17T19:53:08.600Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/29/Flag_of_Sweden_at_the_Museum_of_Flight_in_Seattle_%282024%29_-_0533.jpg",
+  "downloadedAt": "2026-08-17T19:53:10.404Z",
+  "processedAt": "2026-08-17T19:53:10.404Z",
+  "verifiedAt": "2026-08-17T19:53:08.600Z",
+  "sha256Hash": "9e33cb944f513bb9896aec0232fa7b967fe399894c1eb41f779f236196231306",
+  "sourceWidth": 4000,
+  "sourceHeight": 6000,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/countries/SE/flag-128.webp",
+      "publicUrl": "/media/football/countries/SE/flag-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 2270,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/countries/SE/flag-256.webp",
+      "publicUrl": "/media/football/countries/SE/flag-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 7950,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/countries/SE/flag-512.webp",
+      "publicUrl": "/media/football/countries/SE/flag-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 23524,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/countries/SE/flag.webp",
+  "primaryPublicUrl": "/media/football/countries/SE/flag.webp",
+  "createdAt": "2026-08-17T19:53:10.404Z",
+  "updatedAt": "2026-08-17T19:53:10.404Z"
+}

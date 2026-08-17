@@ -1,0 +1,62 @@
+{
+  "id": "club-12-club_logo",
+  "entityType": "CLUB",
+  "entityId": "12",
+  "assetKind": "CLUB_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Unknown authorUnknown author",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/44/Associazione_Sportiva_Roma_-_Coppa_delle_Fiere_1960-1961.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Associazione_Sportiva_Roma_-_Coppa_delle_Fiere_1960-1961.jpg",
+    "attributionText": "Creator: Unknown authorUnknown author",
+    "verifiedAt": "2026-08-17T19:45:54.683Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/44/Associazione_Sportiva_Roma_-_Coppa_delle_Fiere_1960-1961.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T19:45:55.310Z",
+  "processedAt": "2026-08-17T19:45:55.310Z",
+  "verifiedAt": "2026-08-17T19:45:54.683Z",
+  "sha256Hash": "26fb5b48a9ec49d3c262ac6d4b4be52b36b03416d56b5d21f4c9071ba122b9eb",
+  "sourceWidth": 684,
+  "sourceHeight": 800,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/clubs/12/logo-128.webp",
+      "publicUrl": "/media/football/clubs/12/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 2960,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/clubs/12/logo-256.webp",
+      "publicUrl": "/media/football/clubs/12/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 11150,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/clubs/12/logo-512.webp",
+      "publicUrl": "/media/football/clubs/12/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 44348,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/clubs/12/logo.webp",
+  "primaryPublicUrl": "/media/football/clubs/12/logo.webp",
+  "createdAt": "2026-08-17T19:45:55.310Z",
+  "updatedAt": "2026-08-17T19:45:55.310Z"
+}

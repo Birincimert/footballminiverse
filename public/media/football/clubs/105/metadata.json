@@ -1,0 +1,62 @@
+{
+  "id": "club-105-club_logo",
+  "entityType": "CLUB",
+  "entityId": "105",
+  "assetKind": "CLUB_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "SV Darmstadt 1898 e.V.",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e5/SV_Darmstadt_98_Logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:SV_Darmstadt_98_Logo.svg",
+    "attributionText": "Creator: SV Darmstadt 1898 e.V.",
+    "verifiedAt": "2026-08-17T16:35:44.750Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e5/SV_Darmstadt_98_Logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T16:35:45.136Z",
+  "processedAt": "2026-08-17T16:35:45.136Z",
+  "verifiedAt": "2026-08-17T16:35:44.750Z",
+  "sha256Hash": "881bac5b7c9999583cf8cbf6f406b3a84eba87946c85dd61585a61932c5fde95",
+  "sourceWidth": 347,
+  "sourceHeight": 347,
+  "sourceMimeType": "image/svg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/clubs/105/logo-128.webp",
+      "publicUrl": "/media/football/clubs/105/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 8238,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/clubs/105/logo-256.webp",
+      "publicUrl": "/media/football/clubs/105/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 21836,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/clubs/105/logo-512.webp",
+      "publicUrl": "/media/football/clubs/105/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 50426,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/clubs/105/logo.webp",
+  "primaryPublicUrl": "/media/football/clubs/105/logo.webp",
+  "createdAt": "2026-08-17T16:35:45.136Z",
+  "updatedAt": "2026-08-17T16:35:45.136Z"
+}

@@ -1,0 +1,62 @@
+{
+  "id": "country-NG-country_flag",
+  "entityType": "COUNTRY",
+  "entityId": "NG",
+  "assetKind": "COUNTRY_FLAG",
+  "status": "READY",
+  "license": {
+    "licenseType": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Bembety",
+    "creatorUrl": "https://commons.wikimedia.org/wiki/User:Bembety",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Status_wearing_Nigeria_flag.jpg",
+    "landingPageUrl": "https://commons.wikimedia.org/w/index.php?curid=178092499",
+    "attributionText": "Creator: Bembety",
+    "verifiedAt": "2026-08-17T19:53:33.102Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Status_wearing_Nigeria_flag.jpg",
+  "downloadedAt": "2026-08-17T19:53:33.957Z",
+  "processedAt": "2026-08-17T19:53:33.957Z",
+  "verifiedAt": "2026-08-17T19:53:33.102Z",
+  "sha256Hash": "882cb6d0102a66259b954108177cef3cbec72f371f547f3cf195dba24a11cc6f",
+  "sourceWidth": 1326,
+  "sourceHeight": 3000,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/countries/NG/flag-128.webp",
+      "publicUrl": "/media/football/countries/NG/flag-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 2654,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/countries/NG/flag-256.webp",
+      "publicUrl": "/media/football/countries/NG/flag-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 6798,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/countries/NG/flag-512.webp",
+      "publicUrl": "/media/football/countries/NG/flag-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 16858,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/countries/NG/flag.webp",
+  "primaryPublicUrl": "/media/football/countries/NG/flag.webp",
+  "createdAt": "2026-08-17T19:53:33.957Z",
+  "updatedAt": "2026-08-17T19:53:33.957Z"
+}

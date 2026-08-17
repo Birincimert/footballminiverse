@@ -1,0 +1,62 @@
+{
+  "id": "country-ES-country_flag",
+  "entityType": "COUNTRY",
+  "entityId": "ES",
+  "assetKind": "COUNTRY_FLAG",
+  "status": "READY",
+  "license": {
+    "licenseType": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "licenseVersion": "1.0",
+    "source": "rawpixel",
+    "provider": "rawpixel",
+    "creator": "themet",
+    "creatorUrl": null,
+    "originalUrl": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA5L21ldDQwNzI0Mi1pbWFnZS5qcGc.jpg",
+    "landingPageUrl": "https://www.rawpixel.com/image/9612247/image-spain-flag-vintage-poster-ginter-graphic",
+    "attributionText": "Creator: themet",
+    "verifiedAt": "2026-08-17T19:51:40.104Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA5L21ldDQwNzI0Mi1pbWFnZS5qcGc.jpg",
+  "downloadedAt": "2026-08-17T19:51:42.142Z",
+  "processedAt": "2026-08-17T19:51:42.142Z",
+  "verifiedAt": "2026-08-17T19:51:40.104Z",
+  "sha256Hash": "8c54977fcff45e3109bb3f141b2c0063f9ec0d5752dc5a7f1ff7997672c3a938",
+  "sourceWidth": 578,
+  "sourceHeight": 1024,
+  "sourceMimeType": "image/webp",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/countries/ES/flag-128.webp",
+      "publicUrl": "/media/football/countries/ES/flag-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 2950,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/countries/ES/flag-256.webp",
+      "publicUrl": "/media/football/countries/ES/flag-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 11072,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/countries/ES/flag-512.webp",
+      "publicUrl": "/media/football/countries/ES/flag-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 48502,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/countries/ES/flag.webp",
+  "primaryPublicUrl": "/media/football/countries/ES/flag.webp",
+  "createdAt": "2026-08-17T19:51:42.142Z",
+  "updatedAt": "2026-08-17T19:51:42.142Z"
+}

@@ -1,0 +1,62 @@
+{
+  "id": "club-1038-club_logo",
+  "entityType": "CLUB",
+  "entityId": "1038",
+  "assetKind": "CLUB_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Blackcat",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Logo_UC_Sampdoria_1950s-1970s.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Logo_UC_Sampdoria_1950s-1970s.svg",
+    "attributionText": "Creator: Blackcat",
+    "verifiedAt": "2026-08-17T16:35:01.161Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Logo_UC_Sampdoria_1950s-1970s.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T16:35:01.747Z",
+  "processedAt": "2026-08-17T16:35:01.747Z",
+  "verifiedAt": "2026-08-17T16:35:01.161Z",
+  "sha256Hash": "c6eff00a04f9178e9afd4e8dc10eea7de56b31c4cd52e6d98c3408f8fc9c8795",
+  "sourceWidth": 257,
+  "sourceHeight": 259,
+  "sourceMimeType": "image/svg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/clubs/1038/logo-128.webp",
+      "publicUrl": "/media/football/clubs/1038/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 2256,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/clubs/1038/logo-256.webp",
+      "publicUrl": "/media/football/clubs/1038/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 5608,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/clubs/1038/logo-512.webp",
+      "publicUrl": "/media/football/clubs/1038/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 12964,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/clubs/1038/logo.webp",
+  "primaryPublicUrl": "/media/football/clubs/1038/logo.webp",
+  "createdAt": "2026-08-17T16:35:01.747Z",
+  "updatedAt": "2026-08-17T16:35:01.747Z"
+}

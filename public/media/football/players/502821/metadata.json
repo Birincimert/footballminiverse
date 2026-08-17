@@ -1,0 +1,62 @@
+{
+  "id": "player-502821-player_portrait",
+  "entityType": "PLAYER",
+  "entityId": "502821",
+  "assetKind": "PLAYER_PORTRAIT",
+  "status": "READY",
+  "license": {
+    "licenseType": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Timmy96",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/64/2024_Emirates_Cup_-_Riccardo_Calafiori%2A.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:2024_Emirates_Cup_-_Riccardo_Calafiori*.jpg",
+    "attributionText": "Creator: Timmy96",
+    "verifiedAt": "2026-08-17T20:01:23.715Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/64/2024_Emirates_Cup_-_Riccardo_Calafiori%2A.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T20:01:26.770Z",
+  "processedAt": "2026-08-17T20:01:26.770Z",
+  "verifiedAt": "2026-08-17T20:01:23.715Z",
+  "sha256Hash": "ebe93b46ac87312e5c5e75c2c4ac821c2dbcc1467cbb61930ee36fa8e074c3f4",
+  "sourceWidth": 1536,
+  "sourceHeight": 2048,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/players/502821/portrait-128.webp",
+      "publicUrl": "/media/football/players/502821/portrait-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 5654,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/players/502821/portrait-256.webp",
+      "publicUrl": "/media/football/players/502821/portrait-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 22160,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/players/502821/portrait-512.webp",
+      "publicUrl": "/media/football/players/502821/portrait-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 75954,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/players/502821/portrait.webp",
+  "primaryPublicUrl": "/media/football/players/502821/portrait.webp",
+  "createdAt": "2026-08-17T20:01:26.770Z",
+  "updatedAt": "2026-08-17T20:01:26.770Z"
+}

@@ -1,0 +1,62 @@
+{
+  "id": "country-HR-country_flag",
+  "entityType": "COUNTRY",
+  "entityId": "HR",
+  "assetKind": "COUNTRY_FLAG",
+  "status": "READY",
+  "license": {
+    "licenseType": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "licenseVersion": "1.0",
+    "source": "flickr",
+    "provider": "flickr",
+    "creator": "BalkanPhotos",
+    "creatorUrl": "https://www.flickr.com/photos/142872259@N05",
+    "originalUrl": "https://live.staticflickr.com/4671/38420138290_ee711f5209_b.jpg",
+    "landingPageUrl": "https://www.flickr.com/photos/142872259@N05/38420138290",
+    "attributionText": "Creator: BalkanPhotos",
+    "verifiedAt": "2026-08-17T19:52:16.203Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://live.staticflickr.com/4671/38420138290_ee711f5209_b.jpg",
+  "downloadedAt": "2026-08-17T19:52:16.763Z",
+  "processedAt": "2026-08-17T19:52:16.763Z",
+  "verifiedAt": "2026-08-17T19:52:16.203Z",
+  "sha256Hash": "58aa5f5347fd4cd292433c68b56ed6421c0bcfb1cd9d0946b1d431fd713aaf00",
+  "sourceWidth": 1024,
+  "sourceHeight": 565,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/countries/HR/flag-128.webp",
+      "publicUrl": "/media/football/countries/HR/flag-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 3938,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/countries/HR/flag-256.webp",
+      "publicUrl": "/media/football/countries/HR/flag-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 11038,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/countries/HR/flag-512.webp",
+      "publicUrl": "/media/football/countries/HR/flag-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 31798,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/countries/HR/flag.webp",
+  "primaryPublicUrl": "/media/football/countries/HR/flag.webp",
+  "createdAt": "2026-08-17T19:52:16.763Z",
+  "updatedAt": "2026-08-17T19:52:16.763Z"
+}

@@ -1,0 +1,62 @@
+{
+  "id": "club-418-club_logo",
+  "entityType": "CLUB",
+  "entityId": "418",
+  "assetKind": "CLUB_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "licenseVersion": "1.0",
+    "source": "rawpixel",
+    "provider": "rawpixel",
+    "creator": null,
+    "creatorUrl": null,
+    "originalUrl": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTAzL2ZsMTM5MTE3ODE0NjUtaW1hZ2UuanBn.jpg",
+    "landingPageUrl": "https://www.rawpixel.com/image/8739248/real-madrid-patch-counterfeit-t-shirt",
+    "attributionText": null,
+    "verifiedAt": "2026-08-17T19:48:00.890Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTAzL2ZsMTM5MTE3ODE0NjUtaW1hZ2UuanBn.jpg",
+  "downloadedAt": "2026-08-17T19:48:03.162Z",
+  "processedAt": "2026-08-17T19:48:03.162Z",
+  "verifiedAt": "2026-08-17T19:48:00.890Z",
+  "sha256Hash": "bfb04bbe0e8f0feb809e0b7da8d29010590ee41c287fc7eb8d75c7f4bab0e946",
+  "sourceWidth": 831,
+  "sourceHeight": 1024,
+  "sourceMimeType": "image/webp",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/clubs/418/logo-128.webp",
+      "publicUrl": "/media/football/clubs/418/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 5078,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/clubs/418/logo-256.webp",
+      "publicUrl": "/media/football/clubs/418/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 22716,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/clubs/418/logo-512.webp",
+      "publicUrl": "/media/football/clubs/418/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 100716,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/clubs/418/logo.webp",
+  "primaryPublicUrl": "/media/football/clubs/418/logo.webp",
+  "createdAt": "2026-08-17T19:48:03.162Z",
+  "updatedAt": "2026-08-17T19:48:03.162Z"
+}

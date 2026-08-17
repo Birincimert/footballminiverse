@@ -18,10 +18,14 @@ export type {
 
 // Domain Rules
 export {
+  calculateGameStats,
   calculateTicTacToeStats,
+  checkCompletedLines,
   checkPlayerEligibleForCell,
   checkPlayerSatisfiesCriterion,
   evaluateBoardState,
+  evaluateCompletedLines,
+  isBoardFullyClaimed,
 } from "./domain/rules";
 
 // Criteria Catalogs

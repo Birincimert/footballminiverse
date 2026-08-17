@@ -1,0 +1,62 @@
+{
+  "id": "club-720-club_logo",
+  "entityType": "CLUB",
+  "entityId": "720",
+  "assetKind": "CLUB_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Porto Alegre Futebol Clube / Itaperuna Esporte Clube",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Porto_Alegre_FC_RJ.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Porto_Alegre_FC_RJ.png",
+    "attributionText": "Creator: Porto Alegre Futebol Clube / Itaperuna Esporte Clube",
+    "verifiedAt": "2026-08-17T19:49:47.852Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Porto_Alegre_FC_RJ.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T19:49:48.264Z",
+  "processedAt": "2026-08-17T19:49:48.264Z",
+  "verifiedAt": "2026-08-17T19:49:47.852Z",
+  "sha256Hash": "fcb2216a5932529e716cb548b441fb082b5f90acf1dfd2365d13aad953862376",
+  "sourceWidth": 200,
+  "sourceHeight": 200,
+  "sourceMimeType": "image/png",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/clubs/720/logo-128.webp",
+      "publicUrl": "/media/football/clubs/720/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 3758,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/clubs/720/logo-256.webp",
+      "publicUrl": "/media/football/clubs/720/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 7052,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/clubs/720/logo-512.webp",
+      "publicUrl": "/media/football/clubs/720/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 15130,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/clubs/720/logo.webp",
+  "primaryPublicUrl": "/media/football/clubs/720/logo.webp",
+  "createdAt": "2026-08-17T19:49:48.264Z",
+  "updatedAt": "2026-08-17T19:49:48.264Z"
+}

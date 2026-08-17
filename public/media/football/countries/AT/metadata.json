@@ -1,0 +1,62 @@
+{
+  "id": "country-AT-country_flag",
+  "entityType": "COUNTRY",
+  "entityId": "AT",
+  "assetKind": "COUNTRY_FLAG",
+  "status": "READY",
+  "license": {
+    "licenseType": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "licenseVersion": "1.0",
+    "source": "flickr",
+    "provider": "flickr",
+    "creator": "publicstock",
+    "creatorUrl": "https://www.flickr.com/photos/100308402@N06",
+    "originalUrl": "https://live.staticflickr.com/4320/35708343022_2082d2e27c_b.jpg",
+    "landingPageUrl": "https://www.flickr.com/photos/100308402@N06/35708343022",
+    "attributionText": "Creator: publicstock",
+    "verifiedAt": "2026-08-17T19:53:24.052Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://live.staticflickr.com/4320/35708343022_2082d2e27c_b.jpg",
+  "downloadedAt": "2026-08-17T19:53:25.425Z",
+  "processedAt": "2026-08-17T19:53:25.425Z",
+  "verifiedAt": "2026-08-17T19:53:24.052Z",
+  "sha256Hash": "6a9d261e5ccaeb8dd2aae274e7e052c80d113823e91ce57d08d5e463a7565f92",
+  "sourceWidth": 1024,
+  "sourceHeight": 683,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/countries/AT/flag-128.webp",
+      "publicUrl": "/media/football/countries/AT/flag-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 2906,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/countries/AT/flag-256.webp",
+      "publicUrl": "/media/football/countries/AT/flag-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 7490,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/countries/AT/flag-512.webp",
+      "publicUrl": "/media/football/countries/AT/flag-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 19006,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/countries/AT/flag.webp",
+  "primaryPublicUrl": "/media/football/countries/AT/flag.webp",
+  "createdAt": "2026-08-17T19:53:25.425Z",
+  "updatedAt": "2026-08-17T19:53:25.425Z"
+}

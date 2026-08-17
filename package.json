@@ -14,18 +14,26 @@
     "data:import": "tsx scripts/data-import.ts",
     "data:release": "tsx scripts/data-release.ts",
     "data:stats": "tsx scripts/data-stats.ts",
+    "media:acquire": "tsx scripts/media-acquire.ts",
+    "media:search": "tsx scripts/media-search.ts",
+    "media:verify": "tsx scripts/media-verify.ts",
+    "media:report": "tsx scripts/media-report.ts",
+    "media:cleanup": "tsx scripts/media-cleanup.ts",
+    "media:invalidate": "tsx scripts/media-invalidate.ts",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.9.1",
     "@prisma/client": "^7.9.1",
+    "@types/sharp": "^0.31.1",
     "csv-parse": "^7.0.2",
     "dotenv": "^17.4.2",
     "next": "16.2.12",
     "pg": "^8.23.0",
     "react": "19.2.4",
     "react-dom": "19.2.4",
+    "sharp": "^0.35.3",
     "zod": "^4.4.3"
   },
   "devDependencies": {

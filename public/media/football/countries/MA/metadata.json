@@ -1,0 +1,62 @@
+{
+  "id": "country-MA-country_flag",
+  "entityType": "COUNTRY",
+  "entityId": "MA",
+  "assetKind": "COUNTRY_FLAG",
+  "status": "READY",
+  "license": {
+    "licenseType": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "licenseVersion": "1.0",
+    "source": "flickr",
+    "provider": "flickr",
+    "creator": "kanouni11",
+    "creatorUrl": "https://www.flickr.com/photos/129578693@N08",
+    "originalUrl": "https://live.staticflickr.com/498/20160760769_128ff8cbd2_b.jpg",
+    "landingPageUrl": "https://www.flickr.com/photos/129578693@N08/20160760769",
+    "attributionText": "Creator: kanouni11",
+    "verifiedAt": "2026-08-17T19:52:47.059Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://live.staticflickr.com/498/20160760769_128ff8cbd2_b.jpg",
+  "downloadedAt": "2026-08-17T19:52:47.574Z",
+  "processedAt": "2026-08-17T19:52:47.574Z",
+  "verifiedAt": "2026-08-17T19:52:47.059Z",
+  "sha256Hash": "b3971be39d188edcf0439622d4e9770c96630b04220eed0d082bec8bfcda830f",
+  "sourceWidth": 1024,
+  "sourceHeight": 768,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/countries/MA/flag-128.webp",
+      "publicUrl": "/media/football/countries/MA/flag-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 1076,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/countries/MA/flag-256.webp",
+      "publicUrl": "/media/football/countries/MA/flag-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 2876,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/countries/MA/flag-512.webp",
+      "publicUrl": "/media/football/countries/MA/flag-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 13110,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/countries/MA/flag.webp",
+  "primaryPublicUrl": "/media/football/countries/MA/flag.webp",
+  "createdAt": "2026-08-17T19:52:47.574Z",
+  "updatedAt": "2026-08-17T19:52:47.574Z"
+}

@@ -1,0 +1,62 @@
+{
+  "id": "player-472423-player_portrait",
+  "entityType": "PLAYER",
+  "entityId": "472423",
+  "assetKind": "PLAYER_PORTRAIT",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "The White House",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Reece_James_FIFA_Club_World_Cup_final_extraction.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Reece_James_FIFA_Club_World_Cup_final_extraction.jpg",
+    "attributionText": "Creator: The White House",
+    "verifiedAt": "2026-08-17T20:00:36.716Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Reece_James_FIFA_Club_World_Cup_final_extraction.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T20:00:37.520Z",
+  "processedAt": "2026-08-17T20:00:37.520Z",
+  "verifiedAt": "2026-08-17T20:00:36.716Z",
+  "sha256Hash": "875eb59b35718c497824b30965a9789185651dba3ec7c3a29875001661c5b659",
+  "sourceWidth": 350,
+  "sourceHeight": 463,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/players/472423/portrait-128.webp",
+      "publicUrl": "/media/football/players/472423/portrait-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 4894,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/players/472423/portrait-256.webp",
+      "publicUrl": "/media/football/players/472423/portrait-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 14236,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/players/472423/portrait-512.webp",
+      "publicUrl": "/media/football/players/472423/portrait-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 35192,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/players/472423/portrait.webp",
+  "primaryPublicUrl": "/media/football/players/472423/portrait.webp",
+  "createdAt": "2026-08-17T20:00:37.520Z",
+  "updatedAt": "2026-08-17T20:00:37.520Z"
+}

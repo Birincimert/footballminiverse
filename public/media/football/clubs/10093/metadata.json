@@ -1,0 +1,62 @@
+{
+  "id": "club-10093-club_logo",
+  "entityType": "CLUB",
+  "entityId": "10093",
+  "assetKind": "CLUB_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Deportivo Independiente Medellín",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/db/Primer_escudo_del_Deportivo_Independiente_Medell%C3%ADn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Primer_escudo_del_Deportivo_Independiente_Medell%C3%ADn.jpg",
+    "attributionText": "Creator: Deportivo Independiente Medellín",
+    "verifiedAt": "2026-08-17T16:34:18.836Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/db/Primer_escudo_del_Deportivo_Independiente_Medell%C3%ADn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T16:34:19.293Z",
+  "processedAt": "2026-08-17T16:34:19.293Z",
+  "verifiedAt": "2026-08-17T16:34:18.836Z",
+  "sha256Hash": "900eb8499ac860a09a05465f33f4f24f433cf9a74485f4f8693ce20d2ffcee3f",
+  "sourceWidth": 623,
+  "sourceHeight": 600,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/clubs/10093/logo-128.webp",
+      "publicUrl": "/media/football/clubs/10093/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 3946,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/clubs/10093/logo-256.webp",
+      "publicUrl": "/media/football/clubs/10093/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 10108,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/clubs/10093/logo-512.webp",
+      "publicUrl": "/media/football/clubs/10093/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 26568,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/clubs/10093/logo.webp",
+  "primaryPublicUrl": "/media/football/clubs/10093/logo.webp",
+  "createdAt": "2026-08-17T16:34:19.293Z",
+  "updatedAt": "2026-08-17T16:34:19.293Z"
+}

@@ -1,0 +1,62 @@
+{
+  "id": "country-DK-country_flag",
+  "entityType": "COUNTRY",
+  "entityId": "DK",
+  "assetKind": "COUNTRY_FLAG",
+  "status": "READY",
+  "license": {
+    "licenseType": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Socket0",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Danish_flag_in_the_fog.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Danish_flag_in_the_fog.jpg",
+    "attributionText": "Creator: Socket0",
+    "verifiedAt": "2026-08-17T19:52:58.769Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Danish_flag_in_the_fog.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T19:52:59.989Z",
+  "processedAt": "2026-08-17T19:52:59.989Z",
+  "verifiedAt": "2026-08-17T19:52:58.769Z",
+  "sha256Hash": "41472d2718584e26b23b8d7c8f9981e0a5d9c02995e927e5d44ec51b76db9802",
+  "sourceWidth": 2242,
+  "sourceHeight": 3985,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/countries/DK/flag-128.webp",
+      "publicUrl": "/media/football/countries/DK/flag-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 1804,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/countries/DK/flag-256.webp",
+      "publicUrl": "/media/football/countries/DK/flag-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 6866,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/countries/DK/flag-512.webp",
+      "publicUrl": "/media/football/countries/DK/flag-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 30916,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/countries/DK/flag.webp",
+  "primaryPublicUrl": "/media/football/countries/DK/flag.webp",
+  "createdAt": "2026-08-17T19:52:59.989Z",
+  "updatedAt": "2026-08-17T19:52:59.989Z"
+}

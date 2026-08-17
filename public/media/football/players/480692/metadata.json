@@ -1,0 +1,62 @@
+{
+  "id": "player-480692-player_portrait",
+  "entityType": "PLAYER",
+  "entityId": "480692",
+  "assetKind": "PLAYER_PORTRAIT",
+  "status": "READY",
+  "license": {
+    "licenseType": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Pete",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/80/Luis_D%C3%ADaz%2C_LFC%3B_May_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Luis_D%C3%ADaz,_LFC;_May_2022.jpg",
+    "attributionText": "Creator: Pete",
+    "verifiedAt": "2026-08-17T19:58:27.012Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/80/Luis_D%C3%ADaz%2C_LFC%3B_May_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T19:58:27.854Z",
+  "processedAt": "2026-08-17T19:58:27.854Z",
+  "verifiedAt": "2026-08-17T19:58:27.012Z",
+  "sha256Hash": "7de1b6c6d036c931e1151d8c284a640e59bc6b392cc5eb667896272f0e6b3be4",
+  "sourceWidth": 938,
+  "sourceHeight": 1251,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/players/480692/portrait-128.webp",
+      "publicUrl": "/media/football/players/480692/portrait-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 3794,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/players/480692/portrait-256.webp",
+      "publicUrl": "/media/football/players/480692/portrait-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 11964,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/players/480692/portrait-512.webp",
+      "publicUrl": "/media/football/players/480692/portrait-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 39888,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/players/480692/portrait.webp",
+  "primaryPublicUrl": "/media/football/players/480692/portrait.webp",
+  "createdAt": "2026-08-17T19:58:27.854Z",
+  "updatedAt": "2026-08-17T19:58:27.854Z"
+}

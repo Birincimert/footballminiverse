@@ -1,0 +1,62 @@
+{
+  "id": "country-UY-country_flag",
+  "entityType": "COUNTRY",
+  "entityId": "UY",
+  "assetKind": "COUNTRY_FLAG",
+  "status": "READY",
+  "license": {
+    "licenseType": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "licenseVersion": "1.0",
+    "source": "flickr",
+    "provider": "flickr",
+    "creator": "jaci XIV",
+    "creatorUrl": "https://www.flickr.com/photos/181719773@N05",
+    "originalUrl": "https://live.staticflickr.com/65535/48061230486_b7dbe93c3a_b.jpg",
+    "landingPageUrl": "https://www.flickr.com/photos/181719773@N05/48061230486",
+    "attributionText": "Creator: jaci XIV",
+    "verifiedAt": "2026-08-17T19:52:11.832Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://live.staticflickr.com/65535/48061230486_b7dbe93c3a_b.jpg",
+  "downloadedAt": "2026-08-17T19:52:12.804Z",
+  "processedAt": "2026-08-17T19:52:12.804Z",
+  "verifiedAt": "2026-08-17T19:52:11.832Z",
+  "sha256Hash": "7f9f6ddf81de679224236fd61ef2f239c325d4cb641eb020480a53710c2d72d2",
+  "sourceWidth": 969,
+  "sourceHeight": 1024,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/countries/UY/flag-128.webp",
+      "publicUrl": "/media/football/countries/UY/flag-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 7066,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/countries/UY/flag-256.webp",
+      "publicUrl": "/media/football/countries/UY/flag-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 28952,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/countries/UY/flag-512.webp",
+      "publicUrl": "/media/football/countries/UY/flag-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 104784,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/countries/UY/flag.webp",
+  "primaryPublicUrl": "/media/football/countries/UY/flag.webp",
+  "createdAt": "2026-08-17T19:52:12.804Z",
+  "updatedAt": "2026-08-17T19:52:12.804Z"
+}

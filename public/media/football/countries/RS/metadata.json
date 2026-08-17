@@ -1,0 +1,62 @@
+{
+  "id": "country-RS-country_flag",
+  "entityType": "COUNTRY",
+  "entityId": "RS",
+  "assetKind": "COUNTRY_FLAG",
+  "status": "READY",
+  "license": {
+    "licenseType": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Kikifruit",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Flag_of_Serbia_2010_CMYK.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Serbia_2010_CMYK.svg",
+    "attributionText": "Creator: Kikifruit",
+    "verifiedAt": "2026-08-17T19:53:29.311Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Flag_of_Serbia_2010_CMYK.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T19:53:29.815Z",
+  "processedAt": "2026-08-17T19:53:29.815Z",
+  "verifiedAt": "2026-08-17T19:53:29.311Z",
+  "sha256Hash": "83769563def6afb6df7a74aa49d83f8c54ccbdc8db74e3429f2451f60b29835e",
+  "sourceWidth": 1350,
+  "sourceHeight": 900,
+  "sourceMimeType": "image/svg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/countries/RS/flag-128.webp",
+      "publicUrl": "/media/football/countries/RS/flag-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 1774,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/countries/RS/flag-256.webp",
+      "publicUrl": "/media/football/countries/RS/flag-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 4892,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/countries/RS/flag-512.webp",
+      "publicUrl": "/media/football/countries/RS/flag-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 15376,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/countries/RS/flag.webp",
+  "primaryPublicUrl": "/media/football/countries/RS/flag.webp",
+  "createdAt": "2026-08-17T19:53:29.815Z",
+  "updatedAt": "2026-08-17T19:53:29.815Z"
+}

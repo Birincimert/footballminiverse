@@ -1,0 +1,62 @@
+{
+  "id": "club-11-club_logo",
+  "entityType": "CLUB",
+  "entityId": "11",
+  "assetKind": "CLUB_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Unknown",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/da/Arsenal_FC_logo_%282001-2002%29.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Arsenal_FC_logo_(2001-2002).svg",
+    "attributionText": "Creator: Unknown",
+    "verifiedAt": "2026-08-17T19:45:31.107Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/da/Arsenal_FC_logo_%282001-2002%29.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T19:45:31.562Z",
+  "processedAt": "2026-08-17T19:45:31.562Z",
+  "verifiedAt": "2026-08-17T19:45:31.107Z",
+  "sha256Hash": "8fcc2587fa8944d250409410598b76092d077fc1e5c789e5e469d2beada4e8dc",
+  "sourceWidth": 456,
+  "sourceHeight": 566,
+  "sourceMimeType": "image/svg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/clubs/11/logo-128.webp",
+      "publicUrl": "/media/football/clubs/11/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 6874,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/clubs/11/logo-256.webp",
+      "publicUrl": "/media/football/clubs/11/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 19176,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/clubs/11/logo-512.webp",
+      "publicUrl": "/media/football/clubs/11/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 47866,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/clubs/11/logo.webp",
+  "primaryPublicUrl": "/media/football/clubs/11/logo.webp",
+  "createdAt": "2026-08-17T19:45:31.562Z",
+  "updatedAt": "2026-08-17T19:45:31.562Z"
+}

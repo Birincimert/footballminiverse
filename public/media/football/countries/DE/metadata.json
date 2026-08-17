@@ -1,0 +1,62 @@
+{
+  "id": "country-DE-country_flag",
+  "entityType": "COUNTRY",
+  "entityId": "DE",
+  "assetKind": "COUNTRY_FLAG",
+  "status": "READY",
+  "license": {
+    "licenseType": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "licenseVersion": "1.0",
+    "source": "rawpixel",
+    "provider": "rawpixel",
+    "creator": "libraryofcongress",
+    "creatorUrl": null,
+    "originalUrl": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTExL2xvYzAwNjUzMTk1LWltYWdlXzEuanBn.jpg",
+    "landingPageUrl": "https://www.rawpixel.com/image/8679422/image-art-vintage-public-domain",
+    "attributionText": "Creator: libraryofcongress",
+    "verifiedAt": "2026-08-17T19:51:36.111Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTExL2xvYzAwNjUzMTk1LWltYWdlXzEuanBn.jpg",
+  "downloadedAt": "2026-08-17T19:51:37.785Z",
+  "processedAt": "2026-08-17T19:51:37.785Z",
+  "verifiedAt": "2026-08-17T19:51:36.111Z",
+  "sha256Hash": "be85af9ed9a26c735da82132912519dbb3ab9da5440125198e8fd228b972ff72",
+  "sourceWidth": 661,
+  "sourceHeight": 1024,
+  "sourceMimeType": "image/webp",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/countries/DE/flag-128.webp",
+      "publicUrl": "/media/football/countries/DE/flag-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 3974,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/countries/DE/flag-256.webp",
+      "publicUrl": "/media/football/countries/DE/flag-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 12820,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/countries/DE/flag-512.webp",
+      "publicUrl": "/media/football/countries/DE/flag-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 38114,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/countries/DE/flag.webp",
+  "primaryPublicUrl": "/media/football/countries/DE/flag.webp",
+  "createdAt": "2026-08-17T19:51:37.785Z",
+  "updatedAt": "2026-08-17T19:51:37.785Z"
+}

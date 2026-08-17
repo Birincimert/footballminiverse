@@ -1,0 +1,62 @@
+{
+  "id": "club-1039-club_logo",
+  "entityType": "CLUB",
+  "entityId": "1039",
+  "assetKind": "CLUB_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Timmy96",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Queens_Park_Rangers_vs_Stoke_City_20092025_%2812%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Queens_Park_Rangers_vs_Stoke_City_20092025_(12).jpg",
+    "attributionText": "Creator: Timmy96",
+    "verifiedAt": "2026-08-17T16:35:07.985Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Queens_Park_Rangers_vs_Stoke_City_20092025_%2812%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T16:35:12.502Z",
+  "processedAt": "2026-08-17T16:35:12.502Z",
+  "verifiedAt": "2026-08-17T16:35:07.985Z",
+  "sha256Hash": "d28c82a61ac606bf0b12ea699101f7abb94b480362107a5718e39c8529c71fe3",
+  "sourceWidth": 3772,
+  "sourceHeight": 2592,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/clubs/1039/logo-128.webp",
+      "publicUrl": "/media/football/clubs/1039/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 3558,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/clubs/1039/logo-256.webp",
+      "publicUrl": "/media/football/clubs/1039/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 14658,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/clubs/1039/logo-512.webp",
+      "publicUrl": "/media/football/clubs/1039/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 60108,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/clubs/1039/logo.webp",
+  "primaryPublicUrl": "/media/football/clubs/1039/logo.webp",
+  "createdAt": "2026-08-17T16:35:12.502Z",
+  "updatedAt": "2026-08-17T16:35:12.502Z"
+}

@@ -1,0 +1,62 @@
+{
+  "id": "club-141-club_logo",
+  "entityType": "CLUB",
+  "entityId": "141",
+  "assetKind": "CLUB_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Isaozler",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/Galatasaray_S.K._Logo_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Galatasaray_S.K._Logo_2026.jpg",
+    "attributionText": "Creator: Isaozler",
+    "verifiedAt": "2026-08-17T19:46:05.986Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/Galatasaray_S.K._Logo_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T19:46:06.920Z",
+  "processedAt": "2026-08-17T19:46:06.920Z",
+  "verifiedAt": "2026-08-17T19:46:05.986Z",
+  "sha256Hash": "474df8946b956e01b83a7a2d197454058bb4023782c316b1eae552062aaacd00",
+  "sourceWidth": 1905,
+  "sourceHeight": 2458,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/clubs/141/logo-128.webp",
+      "publicUrl": "/media/football/clubs/141/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 1728,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/clubs/141/logo-256.webp",
+      "publicUrl": "/media/football/clubs/141/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 4044,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/clubs/141/logo-512.webp",
+      "publicUrl": "/media/football/clubs/141/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 9562,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/clubs/141/logo.webp",
+  "primaryPublicUrl": "/media/football/clubs/141/logo.webp",
+  "createdAt": "2026-08-17T19:46:06.920Z",
+  "updatedAt": "2026-08-17T19:46:06.920Z"
+}

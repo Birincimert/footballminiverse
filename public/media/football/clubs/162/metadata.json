@@ -1,0 +1,62 @@
+{
+  "id": "club-162-club_logo",
+  "entityType": "CLUB",
+  "entityId": "162",
+  "assetKind": "CLUB_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Supporterhéninois",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/08/Boutique_AS_Monaco_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Boutique_AS_Monaco_2013.jpg",
+    "attributionText": "Creator: Supporterhéninois",
+    "verifiedAt": "2026-08-17T19:46:45.423Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/08/Boutique_AS_Monaco_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T19:46:55.511Z",
+  "processedAt": "2026-08-17T19:46:55.511Z",
+  "verifiedAt": "2026-08-17T19:46:45.423Z",
+  "sha256Hash": "44f9612db31edb6cc0a4bf8fda475e01fe593cbb34a11c6ba47382d3b4a421f6",
+  "sourceWidth": 2560,
+  "sourceHeight": 1920,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/clubs/162/logo-128.webp",
+      "publicUrl": "/media/football/clubs/162/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 4186,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/clubs/162/logo-256.webp",
+      "publicUrl": "/media/football/clubs/162/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 13962,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/clubs/162/logo-512.webp",
+      "publicUrl": "/media/football/clubs/162/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 43340,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/clubs/162/logo.webp",
+  "primaryPublicUrl": "/media/football/clubs/162/logo.webp",
+  "createdAt": "2026-08-17T19:46:55.511Z",
+  "updatedAt": "2026-08-17T19:46:55.511Z"
+}

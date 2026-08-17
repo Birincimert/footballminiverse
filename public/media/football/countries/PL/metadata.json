@@ -1,0 +1,62 @@
+{
+  "id": "country-PL-country_flag",
+  "entityType": "COUNTRY",
+  "entityId": "PL",
+  "assetKind": "COUNTRY_FLAG",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "flickr",
+    "provider": "flickr",
+    "creator": "U.S. Army Europe",
+    "creatorUrl": "https://www.flickr.com/photos/37585279@N03",
+    "originalUrl": "https://live.staticflickr.com/3349/4641463313_fbfdc16474_b.jpg",
+    "landingPageUrl": "https://www.flickr.com/photos/37585279@N03/4641463313",
+    "attributionText": "Creator: U.S. Army Europe",
+    "verifiedAt": "2026-08-17T19:53:13.063Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://live.staticflickr.com/3349/4641463313_fbfdc16474_b.jpg",
+  "downloadedAt": "2026-08-17T19:53:13.777Z",
+  "processedAt": "2026-08-17T19:53:13.777Z",
+  "verifiedAt": "2026-08-17T19:53:13.063Z",
+  "sha256Hash": "496d82340c1b7faa8ba4d936948d220cb32b64e057e843d16d1d97eeace9a2e9",
+  "sourceWidth": 681,
+  "sourceHeight": 1023,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/countries/PL/flag-128.webp",
+      "publicUrl": "/media/football/countries/PL/flag-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 3572,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/countries/PL/flag-256.webp",
+      "publicUrl": "/media/football/countries/PL/flag-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 12610,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/countries/PL/flag-512.webp",
+      "publicUrl": "/media/football/countries/PL/flag-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 45288,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/countries/PL/flag.webp",
+  "primaryPublicUrl": "/media/football/countries/PL/flag.webp",
+  "createdAt": "2026-08-17T19:53:13.777Z",
+  "updatedAt": "2026-08-17T19:53:13.777Z"
+}

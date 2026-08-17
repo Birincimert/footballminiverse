@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-08-17T20:02:04.417Z",
+  "playersScanned": 100,
+  "candidatesDiscovered": 1923,
+  "candidatesWithCC0": 384,
+  "candidatesWithPDM": 291,
+  "candidatesRejectedByLicense": 1248,
+  "candidatesRejectedByIdentity": 318,
+  "candidatesMarkedNeedsReview": 52,
+  "candidatesWithNoUsableCandidate": 37,
+  "potentialReadyMatches": 11,
+  "openverseContribution": 0,
+  "wikimediaCommonsContribution": 1782,
+  "duplicateCandidatesBetweenProviders": 0,
+  "confidenceDistribution": {
+    "strongMatchesGte85": 0,
+    "eligibleMatches75to84": 17,
+    "needsReview40to74": 340,
+    "rejectedLt40": 318
+  },
+  "averageCandidateCountPerPlayer": 19.23,
+  "potentialVerifiedCoveragePercentage": 11
+}

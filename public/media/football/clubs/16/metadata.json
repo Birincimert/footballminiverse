@@ -1,0 +1,62 @@
+{
+  "id": "club-16-club_logo",
+  "entityType": "CLUB",
+  "entityId": "16",
+  "assetKind": "CLUB_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Lispir (Lispir)",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/67/Borussia_Dortmund_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Borussia_Dortmund_logo.svg",
+    "attributionText": "Creator: Lispir (Lispir)",
+    "verifiedAt": "2026-08-17T19:46:31.517Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/67/Borussia_Dortmund_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T19:46:31.862Z",
+  "processedAt": "2026-08-17T19:46:31.862Z",
+  "verifiedAt": "2026-08-17T19:46:31.517Z",
+  "sha256Hash": "e517d63b08b5310310a867b8412a9cdb7d4f8e45cfed07e3d7e2e78e41b639c9",
+  "sourceWidth": 198,
+  "sourceHeight": 198,
+  "sourceMimeType": "image/svg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/clubs/16/logo-128.webp",
+      "publicUrl": "/media/football/clubs/16/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 6088,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/clubs/16/logo-256.webp",
+      "publicUrl": "/media/football/clubs/16/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 14794,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/clubs/16/logo-512.webp",
+      "publicUrl": "/media/football/clubs/16/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 31656,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/clubs/16/logo.webp",
+  "primaryPublicUrl": "/media/football/clubs/16/logo.webp",
+  "createdAt": "2026-08-17T19:46:31.862Z",
+  "updatedAt": "2026-08-17T19:46:31.862Z"
+}

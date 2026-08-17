@@ -1,0 +1,62 @@
+{
+  "id": "club-27-club_logo",
+  "entityType": "CLUB",
+  "entityId": "27",
+  "assetKind": "CLUB_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "FC Bayern Munich",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1b/FC_Bayern_M%C3%BCnchen_logo_%282017%29.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:FC_Bayern_M%C3%BCnchen_logo_(2017).svg",
+    "attributionText": "Creator: FC Bayern Munich",
+    "verifiedAt": "2026-08-17T19:47:03.341Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1b/FC_Bayern_M%C3%BCnchen_logo_%282017%29.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T19:47:03.707Z",
+  "processedAt": "2026-08-17T19:47:03.707Z",
+  "verifiedAt": "2026-08-17T19:47:03.341Z",
+  "sha256Hash": "2cd00a9cafb63e68338bc9ad3a1b6df94e135769393c79d3f8c2c3d8060daa9c",
+  "sourceWidth": 567,
+  "sourceHeight": 567,
+  "sourceMimeType": "image/svg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/clubs/27/logo-128.webp",
+      "publicUrl": "/media/football/clubs/27/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 8640,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/clubs/27/logo-256.webp",
+      "publicUrl": "/media/football/clubs/27/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 21038,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/clubs/27/logo-512.webp",
+      "publicUrl": "/media/football/clubs/27/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 45430,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/clubs/27/logo.webp",
+  "primaryPublicUrl": "/media/football/clubs/27/logo.webp",
+  "createdAt": "2026-08-17T19:47:03.707Z",
+  "updatedAt": "2026-08-17T19:47:03.707Z"
+}

@@ -1,0 +1,62 @@
+{
+  "id": "country-PT-country_flag",
+  "entityType": "COUNTRY",
+  "entityId": "PT",
+  "assetKind": "COUNTRY_FLAG",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Original: Columbano Bordalo Pinheiro Vector:  Vítor Luís Rodrigues, António Martins-Tuválkin",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Flag_of_Portugal_%28official%29.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_(official).svg",
+    "attributionText": "Creator: Original: Columbano Bordalo Pinheiro Vector:  Vítor Luís Rodrigues, António Martins-Tuválkin",
+    "verifiedAt": "2026-08-17T19:51:55.819Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Flag_of_Portugal_%28official%29.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T19:51:56.213Z",
+  "processedAt": "2026-08-17T19:51:56.213Z",
+  "verifiedAt": "2026-08-17T19:51:55.819Z",
+  "sha256Hash": "211074edc5a100b857e52521993ba68929bad8e67fe78de47c06705b1a86c3ba",
+  "sourceWidth": 900,
+  "sourceHeight": 600,
+  "sourceMimeType": "image/svg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/countries/PT/flag-128.webp",
+      "publicUrl": "/media/football/countries/PT/flag-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 1450,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/countries/PT/flag-256.webp",
+      "publicUrl": "/media/football/countries/PT/flag-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 4064,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/countries/PT/flag-512.webp",
+      "publicUrl": "/media/football/countries/PT/flag-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 12352,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/countries/PT/flag.webp",
+  "primaryPublicUrl": "/media/football/countries/PT/flag.webp",
+  "createdAt": "2026-08-17T19:51:56.213Z",
+  "updatedAt": "2026-08-17T19:51:56.213Z"
+}

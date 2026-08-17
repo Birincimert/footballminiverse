@@ -1,0 +1,54 @@
+{
+  "timestamp": "2026-08-17T20:02:04.370Z",
+  "playersStats": {
+    "requestedCount": 100,
+    "processedCount": 100,
+    "readyCount": 11,
+    "needsReviewCount": 52,
+    "noLicenseCount": 37,
+    "rejectedCount": 0,
+    "failedCount": 0,
+    "skippedAlreadyReadyCount": 0,
+    "duplicateCount": 0,
+    "totalStorageBytes": 771714,
+    "licenseDistribution": {
+      "PDM": 3,
+      "CC0": 8
+    },
+    "sourceDistribution": {
+      "wikimedia": 11
+    },
+    "providerStats": {
+      "openverse": {
+        "searchedCount": 0,
+        "foundCandidatesCount": 0,
+        "licenseOkCount": 0,
+        "identityOkCount": 0,
+        "readyCount": 0
+      },
+      "wikimedia": {
+        "searchedCount": 11,
+        "foundCandidatesCount": 0,
+        "licenseOkCount": 0,
+        "identityOkCount": 0,
+        "readyCount": 11
+      }
+    },
+    "telemetry": {
+      "candidatesDiscovered": 1923,
+      "candidatesWithCC0": 384,
+      "candidatesWithPDM": 291,
+      "candidatesRejectedByLicense": 1248,
+      "candidatesRejectedByIdentity": 318,
+      "openverseCandidates": 0,
+      "wikimediaCandidates": 1782,
+      "duplicateCandidates": 0,
+      "strongMatchesCount": 0,
+      "eligibleMatchesCount": 17,
+      "needsReviewMatchesCount": 340,
+      "rejectedMatchesCount": 318
+    },
+    "startedAt": "2026-08-17T19:53:46.309Z",
+    "completedAt": "2026-08-17T20:02:04.369Z"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "club-1025-club_logo",
+  "entityType": "CLUB",
+  "entityId": "1025",
+  "assetKind": "CLUB_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Bologna Football Club 1909",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2d/BolognaFC1909_Old_logo_%281993-2018%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:BolognaFC1909_Old_logo_(1993-2018).png",
+    "attributionText": "Creator: Bologna Football Club 1909",
+    "verifiedAt": "2026-08-17T16:34:39.094Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2d/BolognaFC1909_Old_logo_%281993-2018%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T16:34:39.243Z",
+  "processedAt": "2026-08-17T16:34:39.243Z",
+  "verifiedAt": "2026-08-17T16:34:39.094Z",
+  "sha256Hash": "6ddd10c5524d9705e2d4a8a432ad4edb00d74f217ba33069ee76521cbc8ff378",
+  "sourceWidth": 130,
+  "sourceHeight": 200,
+  "sourceMimeType": "image/png",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/clubs/1025/logo-128.webp",
+      "publicUrl": "/media/football/clubs/1025/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 4716,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/clubs/1025/logo-256.webp",
+      "publicUrl": "/media/football/clubs/1025/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 8992,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/clubs/1025/logo-512.webp",
+      "publicUrl": "/media/football/clubs/1025/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 20416,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/clubs/1025/logo.webp",
+  "primaryPublicUrl": "/media/football/clubs/1025/logo.webp",
+  "createdAt": "2026-08-17T16:34:39.243Z",
+  "updatedAt": "2026-08-17T16:34:39.243Z"
+}

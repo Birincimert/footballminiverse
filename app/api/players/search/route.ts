@@ -48,6 +48,7 @@ export async function GET(req: NextRequest) {
     });
 
     return NextResponse.json({
+      success: true,
       data: results,
       meta: {
         query: q,
@@ -58,6 +59,6 @@ export async function GET(req: NextRequest) {
     });
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : "Internal Server Error";
-    return NextResponse.json({ error: msg }, { status: 500 });
+    return NextResponse.json({ success: false, error: msg }, { status: 500 });
   }
 }

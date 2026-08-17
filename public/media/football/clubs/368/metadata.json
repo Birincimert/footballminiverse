@@ -1,0 +1,62 @@
+{
+  "id": "club-368-club_logo",
+  "entityType": "CLUB",
+  "entityId": "368",
+  "assetKind": "CLUB_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Freddyballo",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d2/600px_Rosso_Bianco_e_Rosso_con_pallone_di_Siviglia.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:600px_Rosso_Bianco_e_Rosso_con_pallone_di_Siviglia.png",
+    "attributionText": "Creator: Freddyballo",
+    "verifiedAt": "2026-08-17T19:49:23.363Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d2/600px_Rosso_Bianco_e_Rosso_con_pallone_di_Siviglia.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T19:49:23.845Z",
+  "processedAt": "2026-08-17T19:49:23.845Z",
+  "verifiedAt": "2026-08-17T19:49:23.363Z",
+  "sha256Hash": "555dc5aad60b9bef61b55df4c5245532bf3cd144c818e72e3edb264b2ee4fd07",
+  "sourceWidth": 600,
+  "sourceHeight": 400,
+  "sourceMimeType": "image/png",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/clubs/368/logo-128.webp",
+      "publicUrl": "/media/football/clubs/368/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 1378,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/clubs/368/logo-256.webp",
+      "publicUrl": "/media/football/clubs/368/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 2442,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/clubs/368/logo-512.webp",
+      "publicUrl": "/media/football/clubs/368/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 5464,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/clubs/368/logo.webp",
+  "primaryPublicUrl": "/media/football/clubs/368/logo.webp",
+  "createdAt": "2026-08-17T19:49:23.845Z",
+  "updatedAt": "2026-08-17T19:49:23.845Z"
+}

@@ -1,0 +1,62 @@
+{
+  "id": "club-6195-club_logo",
+  "entityType": "CLUB",
+  "entityId": "6195",
+  "assetKind": "CLUB_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "SSC Napoli",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ed/SSC_Napoli_2007.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:SSC_Napoli_2007.svg",
+    "attributionText": "Creator: SSC Napoli",
+    "verifiedAt": "2026-08-17T19:48:20.411Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ed/SSC_Napoli_2007.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T19:48:20.688Z",
+  "processedAt": "2026-08-17T19:48:20.688Z",
+  "verifiedAt": "2026-08-17T19:48:20.411Z",
+  "sha256Hash": "bdda4d9fe15cc5664ac3038f68b8f2c47f98c83859f85e8c8e597bec9d1b9e7a",
+  "sourceWidth": 566,
+  "sourceHeight": 566,
+  "sourceMimeType": "image/svg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/clubs/6195/logo-128.webp",
+      "publicUrl": "/media/football/clubs/6195/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 3958,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/clubs/6195/logo-256.webp",
+      "publicUrl": "/media/football/clubs/6195/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 9374,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/clubs/6195/logo-512.webp",
+      "publicUrl": "/media/football/clubs/6195/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 21540,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/clubs/6195/logo.webp",
+  "primaryPublicUrl": "/media/football/clubs/6195/logo.webp",
+  "createdAt": "2026-08-17T19:48:20.688Z",
+  "updatedAt": "2026-08-17T19:48:20.688Z"
+}

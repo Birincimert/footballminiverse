@@ -1,0 +1,62 @@
+{
+  "id": "club-1050-club_logo",
+  "entityType": "CLUB",
+  "entityId": "1050",
+  "assetKind": "CLUB_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Adri 22",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Ciutat_Esportiva_del_Villarreal_CF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Ciutat_Esportiva_del_Villarreal_CF.jpg",
+    "attributionText": "Creator: Adri 22",
+    "verifiedAt": "2026-08-17T19:45:27.916Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Ciutat_Esportiva_del_Villarreal_CF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T19:45:28.685Z",
+  "processedAt": "2026-08-17T19:45:28.685Z",
+  "verifiedAt": "2026-08-17T19:45:27.916Z",
+  "sha256Hash": "5a9469ef7b60e2b23053293788767afe0ca0af1f5509e7b4b516c8249b00aeb1",
+  "sourceWidth": 1600,
+  "sourceHeight": 1200,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/clubs/1050/logo-128.webp",
+      "publicUrl": "/media/football/clubs/1050/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 1868,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/clubs/1050/logo-256.webp",
+      "publicUrl": "/media/football/clubs/1050/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 7066,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/clubs/1050/logo-512.webp",
+      "publicUrl": "/media/football/clubs/1050/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 32986,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/clubs/1050/logo.webp",
+  "primaryPublicUrl": "/media/football/clubs/1050/logo.webp",
+  "createdAt": "2026-08-17T19:45:28.685Z",
+  "updatedAt": "2026-08-17T19:45:28.685Z"
+}

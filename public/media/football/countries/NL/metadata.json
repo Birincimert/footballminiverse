@@ -1,0 +1,62 @@
+{
+  "id": "country-NL-country_flag",
+  "entityType": "COUNTRY",
+  "entityId": "NL",
+  "assetKind": "COUNTRY_FLAG",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Zscout370",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/20/Flag_of_the_Netherlands.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Netherlands.svg",
+    "attributionText": "Creator: Zscout370",
+    "verifiedAt": "2026-08-17T19:51:58.999Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/20/Flag_of_the_Netherlands.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T19:51:59.185Z",
+  "processedAt": "2026-08-17T19:51:59.185Z",
+  "verifiedAt": "2026-08-17T19:51:58.999Z",
+  "sha256Hash": "9c2a624a9ca5a82940d8902a7b818230d7bc2efde991837d6f78bc78c1b27110",
+  "sourceWidth": 900,
+  "sourceHeight": 600,
+  "sourceMimeType": "image/svg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/countries/NL/flag-128.webp",
+      "publicUrl": "/media/football/countries/NL/flag-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 332,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/countries/NL/flag-256.webp",
+      "publicUrl": "/media/football/countries/NL/flag-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 416,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/countries/NL/flag-512.webp",
+      "publicUrl": "/media/football/countries/NL/flag-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 880,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/countries/NL/flag.webp",
+  "primaryPublicUrl": "/media/football/countries/NL/flag.webp",
+  "createdAt": "2026-08-17T19:51:59.185Z",
+  "updatedAt": "2026-08-17T19:51:59.185Z"
+}

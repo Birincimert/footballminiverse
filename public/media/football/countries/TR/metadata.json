@@ -1,0 +1,62 @@
+{
+  "id": "country-TR-country_flag",
+  "entityType": "COUNTRY",
+  "entityId": "TR",
+  "assetKind": "COUNTRY_FLAG",
+  "status": "READY",
+  "license": {
+    "licenseType": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "licenseVersion": "1.0",
+    "source": "flickr",
+    "provider": "flickr",
+    "creator": "Philippe Vieux-Jeanton",
+    "creatorUrl": "https://www.flickr.com/photos/11234074@N05",
+    "originalUrl": "https://live.staticflickr.com/4789/40647701032_199dbf95d9_b.jpg",
+    "landingPageUrl": "https://www.flickr.com/photos/11234074@N05/40647701032",
+    "attributionText": "Creator: Philippe Vieux-Jeanton",
+    "verifiedAt": "2026-08-17T19:52:19.655Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://live.staticflickr.com/4789/40647701032_199dbf95d9_b.jpg",
+  "downloadedAt": "2026-08-17T19:52:20.197Z",
+  "processedAt": "2026-08-17T19:52:20.197Z",
+  "verifiedAt": "2026-08-17T19:52:19.655Z",
+  "sha256Hash": "b5724bcfafb46decdea8f7db750ff717730bd7cb41446c424d20527f31646250",
+  "sourceWidth": 708,
+  "sourceHeight": 1023,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/countries/TR/flag-128.webp",
+      "publicUrl": "/media/football/countries/TR/flag-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 4890,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/countries/TR/flag-256.webp",
+      "publicUrl": "/media/football/countries/TR/flag-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 17958,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/countries/TR/flag-512.webp",
+      "publicUrl": "/media/football/countries/TR/flag-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 70526,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/countries/TR/flag.webp",
+  "primaryPublicUrl": "/media/football/countries/TR/flag.webp",
+  "createdAt": "2026-08-17T19:52:20.197Z",
+  "updatedAt": "2026-08-17T19:52:20.197Z"
+}

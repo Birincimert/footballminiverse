@@ -1,0 +1,62 @@
+{
+  "id": "country-BE-country_flag",
+  "entityType": "COUNTRY",
+  "entityId": "BE",
+  "assetKind": "COUNTRY_FLAG",
+  "status": "READY",
+  "license": {
+    "licenseType": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "DimiTalen",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Belgian_flag_hanging_from_a_window_during_UEFA_Euro_2024%2C_Schellebelle%2C_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Belgian_flag_hanging_from_a_window_during_UEFA_Euro_2024,_Schellebelle,_2024.jpg",
+    "attributionText": "Creator: DimiTalen",
+    "verifiedAt": "2026-08-17T19:52:03.503Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Belgian_flag_hanging_from_a_window_during_UEFA_Euro_2024%2C_Schellebelle%2C_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T19:52:07.985Z",
+  "processedAt": "2026-08-17T19:52:07.985Z",
+  "verifiedAt": "2026-08-17T19:52:03.503Z",
+  "sha256Hash": "867fa16b4c150c3c6b034315975b95b9524eab81f6efc32bf7205374cccde6d8",
+  "sourceWidth": 3934,
+  "sourceHeight": 5917,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/countries/BE/flag-128.webp",
+      "publicUrl": "/media/football/countries/BE/flag-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 3520,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/countries/BE/flag-256.webp",
+      "publicUrl": "/media/football/countries/BE/flag-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 12422,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/countries/BE/flag-512.webp",
+      "publicUrl": "/media/football/countries/BE/flag-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 38718,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/countries/BE/flag.webp",
+  "primaryPublicUrl": "/media/football/countries/BE/flag.webp",
+  "createdAt": "2026-08-17T19:52:07.985Z",
+  "updatedAt": "2026-08-17T19:52:07.985Z"
+}

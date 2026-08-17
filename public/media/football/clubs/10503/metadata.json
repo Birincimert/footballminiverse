@@ -1,0 +1,62 @@
+{
+  "id": "club-10503-club_logo",
+  "entityType": "CLUB",
+  "entityId": "10503",
+  "assetKind": "CLUB_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Deportes Tolima",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Escudo_del_Deportes_Tolima.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Escudo_del_Deportes_Tolima.svg",
+    "attributionText": "Creator: Deportes Tolima",
+    "verifiedAt": "2026-08-17T16:35:54.463Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Escudo_del_Deportes_Tolima.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T16:35:54.700Z",
+  "processedAt": "2026-08-17T16:35:54.700Z",
+  "verifiedAt": "2026-08-17T16:35:54.463Z",
+  "sha256Hash": "300e1212134f3502d27018e546c1cc2417a976d42b9ac999bb63c0e958c7c34c",
+  "sourceWidth": 1774,
+  "sourceHeight": 2186,
+  "sourceMimeType": "image/svg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/clubs/10503/logo-128.webp",
+      "publicUrl": "/media/football/clubs/10503/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 4086,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/clubs/10503/logo-256.webp",
+      "publicUrl": "/media/football/clubs/10503/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 8642,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/clubs/10503/logo-512.webp",
+      "publicUrl": "/media/football/clubs/10503/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 18296,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/clubs/10503/logo.webp",
+  "primaryPublicUrl": "/media/football/clubs/10503/logo.webp",
+  "createdAt": "2026-08-17T16:35:54.700Z",
+  "updatedAt": "2026-08-17T16:35:54.700Z"
+}

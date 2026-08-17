@@ -1,0 +1,62 @@
+{
+  "id": "country-NO-country_flag",
+  "entityType": "COUNTRY",
+  "entityId": "NO",
+  "assetKind": "COUNTRY_FLAG",
+  "status": "READY",
+  "license": {
+    "licenseType": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "David40226543",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Norwegian_flag_Meltzer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Norwegian_flag_Meltzer.jpg",
+    "attributionText": "Creator: David40226543",
+    "verifiedAt": "2026-08-17T19:53:16.474Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Norwegian_flag_Meltzer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T19:53:17.469Z",
+  "processedAt": "2026-08-17T19:53:17.469Z",
+  "verifiedAt": "2026-08-17T19:53:16.474Z",
+  "sha256Hash": "6dc9f2aa85c9ad205da905b19cdd435d28d3561f14d6844f752fcd97b644453d",
+  "sourceWidth": 1800,
+  "sourceHeight": 1471,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/countries/NO/flag-128.webp",
+      "publicUrl": "/media/football/countries/NO/flag-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 1380,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/countries/NO/flag-256.webp",
+      "publicUrl": "/media/football/countries/NO/flag-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 4556,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/countries/NO/flag-512.webp",
+      "publicUrl": "/media/football/countries/NO/flag-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 18684,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/countries/NO/flag.webp",
+  "primaryPublicUrl": "/media/football/countries/NO/flag.webp",
+  "createdAt": "2026-08-17T19:53:17.469Z",
+  "updatedAt": "2026-08-17T19:53:17.469Z"
+}

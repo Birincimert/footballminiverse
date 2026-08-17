@@ -1,0 +1,62 @@
+{
+  "id": "country-JP-country_flag",
+  "entityType": "COUNTRY",
+  "entityId": "JP",
+  "assetKind": "COUNTRY_FLAG",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "HuChoFlag",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Rising_sun_flag%28Construction_sheet%29.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Rising_sun_flag(Construction_sheet).svg",
+    "attributionText": "Creator: HuChoFlag",
+    "verifiedAt": "2026-08-17T19:53:20.760Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Rising_sun_flag%28Construction_sheet%29.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T19:53:21.066Z",
+  "processedAt": "2026-08-17T19:53:21.066Z",
+  "verifiedAt": "2026-08-17T19:53:20.760Z",
+  "sha256Hash": "5f04b4a60f2f37cec11912f01ccbf69e16142a9c7f73634108aeab5c006ab00d",
+  "sourceWidth": 425,
+  "sourceHeight": 283,
+  "sourceMimeType": "image/svg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/countries/JP/flag-128.webp",
+      "publicUrl": "/media/football/countries/JP/flag-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 2550,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/countries/JP/flag-256.webp",
+      "publicUrl": "/media/football/countries/JP/flag-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 6938,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/countries/JP/flag-512.webp",
+      "publicUrl": "/media/football/countries/JP/flag-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 16974,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/countries/JP/flag.webp",
+  "primaryPublicUrl": "/media/football/countries/JP/flag.webp",
+  "createdAt": "2026-08-17T19:53:21.066Z",
+  "updatedAt": "2026-08-17T19:53:21.066Z"
+}

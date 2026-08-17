@@ -1,0 +1,62 @@
+{
+  "id": "club-131-club_logo",
+  "entityType": "CLUB",
+  "entityId": "131",
+  "assetKind": "CLUB_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "licenseVersion": "1.0",
+    "source": "rawpixel",
+    "provider": "rawpixel",
+    "creator": null,
+    "creatorUrl": null,
+    "originalUrl": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZnJiYXJjZWxvbmFfZm9vdGJhbGxfZ3Jhc3NfbGluZS1pbWFnZS1rejJkemY4ci5qcGc.jpg",
+    "landingPageUrl": "https://www.rawpixel.com/image/6111603/photo-image-public-domain-logo-line",
+    "attributionText": null,
+    "verifiedAt": "2026-08-17T19:46:01.621Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZnJiYXJjZWxvbmFfZm9vdGJhbGxfZ3Jhc3NfbGluZS1pbWFnZS1rejJkemY4ci5qcGc.jpg",
+  "downloadedAt": "2026-08-17T19:46:03.793Z",
+  "processedAt": "2026-08-17T19:46:03.793Z",
+  "verifiedAt": "2026-08-17T19:46:01.621Z",
+  "sha256Hash": "2573b4de63024ea91c8383b3e6c78328db46c81e9a4247927ca468fed1785d2c",
+  "sourceWidth": 1024,
+  "sourceHeight": 680,
+  "sourceMimeType": "image/webp",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/clubs/131/logo-128.webp",
+      "publicUrl": "/media/football/clubs/131/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 3522,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/clubs/131/logo-256.webp",
+      "publicUrl": "/media/football/clubs/131/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 16708,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/clubs/131/logo-512.webp",
+      "publicUrl": "/media/football/clubs/131/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 81800,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/clubs/131/logo.webp",
+  "primaryPublicUrl": "/media/football/clubs/131/logo.webp",
+  "createdAt": "2026-08-17T19:46:03.793Z",
+  "updatedAt": "2026-08-17T19:46:03.793Z"
+}

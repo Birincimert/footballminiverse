@@ -1,0 +1,62 @@
+{
+  "id": "club-631-club_logo",
+  "entityType": "CLUB",
+  "entityId": "631",
+  "assetKind": "CLUB_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "WikipedyjniAK (derivative by S.A. Julio)",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Kit_body_chelsea2526H.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Kit_body_chelsea2526H.png",
+    "attributionText": "Creator: WikipedyjniAK (derivative by S.A. Julio)",
+    "verifiedAt": "2026-08-17T19:49:46.000Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Kit_body_chelsea2526H.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T19:49:46.276Z",
+  "processedAt": "2026-08-17T19:49:46.276Z",
+  "verifiedAt": "2026-08-17T19:49:46.000Z",
+  "sha256Hash": "445b6df0207bb986225f28df952bb6766928001ff26dbfd4035bbbd16152cfd8",
+  "sourceWidth": 38,
+  "sourceHeight": 59,
+  "sourceMimeType": "image/png",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/clubs/631/logo-128.webp",
+      "publicUrl": "/media/football/clubs/631/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 1780,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/clubs/631/logo-256.webp",
+      "publicUrl": "/media/football/clubs/631/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 4286,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/clubs/631/logo-512.webp",
+      "publicUrl": "/media/football/clubs/631/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 10124,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/clubs/631/logo.webp",
+  "primaryPublicUrl": "/media/football/clubs/631/logo.webp",
+  "createdAt": "2026-08-17T19:49:46.276Z",
+  "updatedAt": "2026-08-17T19:49:46.276Z"
+}

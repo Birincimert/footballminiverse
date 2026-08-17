@@ -1,0 +1,62 @@
+{
+  "id": "club-1003-club_logo",
+  "entityType": "CLUB",
+  "entityId": "1003",
+  "assetKind": "CLUB_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "flickr",
+    "provider": "flickr",
+    "creator": "boloveselvis",
+    "creatorUrl": "https://www.flickr.com/photos/28863643@N06",
+    "originalUrl": "https://live.staticflickr.com/6062/6041610993_55491f59ae_b.jpg",
+    "landingPageUrl": "https://www.flickr.com/photos/28863643@N06/6041610993",
+    "attributionText": "Creator: boloveselvis",
+    "verifiedAt": "2026-08-17T15:23:10.437Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://live.staticflickr.com/6062/6041610993_55491f59ae_b.jpg",
+  "downloadedAt": "2026-08-17T15:23:11.157Z",
+  "processedAt": "2026-08-17T15:23:11.157Z",
+  "verifiedAt": "2026-08-17T15:23:10.437Z",
+  "sha256Hash": "fc5f166e7d1ff2b8994a3a1230c0a7aad4341b060efbaeb6f050795922699186",
+  "sourceWidth": 768,
+  "sourceHeight": 1024,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/clubs/1003/logo-128.webp",
+      "publicUrl": "/media/football/clubs/1003/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 6280,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/clubs/1003/logo-256.webp",
+      "publicUrl": "/media/football/clubs/1003/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 19338,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/clubs/1003/logo-512.webp",
+      "publicUrl": "/media/football/clubs/1003/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 56298,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/clubs/1003/logo.webp",
+  "primaryPublicUrl": "/media/football/clubs/1003/logo.webp",
+  "createdAt": "2026-08-17T15:23:11.157Z",
+  "updatedAt": "2026-08-17T15:23:11.157Z"
+}

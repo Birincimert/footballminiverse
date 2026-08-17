@@ -1,0 +1,62 @@
+{
+  "id": "country-FR-country_flag",
+  "entityType": "COUNTRY",
+  "entityId": "FR",
+  "assetKind": "COUNTRY_FLAG",
+  "status": "READY",
+  "license": {
+    "licenseType": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "DimiTalen",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/RF_emblem_with_French_flags%2C_Palais_des_Ducs%2C_Dijon%2C_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:RF_emblem_with_French_flags,_Palais_des_Ducs,_Dijon,_2026.jpg",
+    "attributionText": "Creator: DimiTalen",
+    "verifiedAt": "2026-08-17T19:51:30.307Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/RF_emblem_with_French_flags%2C_Palais_des_Ducs%2C_Dijon%2C_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T19:51:31.670Z",
+  "processedAt": "2026-08-17T19:51:31.670Z",
+  "verifiedAt": "2026-08-17T19:51:30.307Z",
+  "sha256Hash": "e29e7e45ac60619ca0431b3814f69d310fb75ad7c9fb2670f9752f78e71fe5c4",
+  "sourceWidth": 4173,
+  "sourceHeight": 3132,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/countries/FR/flag-128.webp",
+      "publicUrl": "/media/football/countries/FR/flag-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 4284,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/countries/FR/flag-256.webp",
+      "publicUrl": "/media/football/countries/FR/flag-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 13916,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/countries/FR/flag-512.webp",
+      "publicUrl": "/media/football/countries/FR/flag-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 45416,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/countries/FR/flag.webp",
+  "primaryPublicUrl": "/media/football/countries/FR/flag.webp",
+  "createdAt": "2026-08-17T19:51:31.670Z",
+  "updatedAt": "2026-08-17T19:51:31.670Z"
+}

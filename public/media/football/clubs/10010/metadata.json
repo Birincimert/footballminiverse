@@ -1,0 +1,62 @@
+{
+  "id": "club-10010-club_logo",
+  "entityType": "CLUB",
+  "entityId": "10010",
+  "assetKind": "CLUB_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Esporte Clube Bahia",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Logo_of_Esporte_Clube_Bahia_%282004%29.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Logo_of_Esporte_Clube_Bahia_(2004).svg",
+    "attributionText": "Creator: Esporte Clube Bahia",
+    "verifiedAt": "2026-08-17T16:34:07.933Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Logo_of_Esporte_Clube_Bahia_%282004%29.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T16:34:08.139Z",
+  "processedAt": "2026-08-17T16:34:08.139Z",
+  "verifiedAt": "2026-08-17T16:34:07.933Z",
+  "sha256Hash": "90d7c0532931b782ba4a8dc50fb6c930e81adefd2614b25fa05424bd1dcce6d2",
+  "sourceWidth": 492,
+  "sourceHeight": 593,
+  "sourceMimeType": "image/svg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/clubs/10010/logo-128.webp",
+      "publicUrl": "/media/football/clubs/10010/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 7342,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/clubs/10010/logo-256.webp",
+      "publicUrl": "/media/football/clubs/10010/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 19706,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/clubs/10010/logo-512.webp",
+      "publicUrl": "/media/football/clubs/10010/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 46190,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/clubs/10010/logo.webp",
+  "primaryPublicUrl": "/media/football/clubs/10010/logo.webp",
+  "createdAt": "2026-08-17T16:34:08.139Z",
+  "updatedAt": "2026-08-17T16:34:08.139Z"
+}

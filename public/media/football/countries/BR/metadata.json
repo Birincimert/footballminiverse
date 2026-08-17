@@ -1,0 +1,62 @@
+{
+  "id": "country-BR-country_flag",
+  "entityType": "COUNTRY",
+  "entityId": "BR",
+  "assetKind": "COUNTRY_FLAG",
+  "status": "READY",
+  "license": {
+    "licenseType": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "GumSkyloard",
+    "creatorUrl": "https://commons.wikimedia.org/wiki/User:GumSkyloard",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/56/Flag_of_Brazil_%28Baron_of_Rio_Branco%27s_proposal%29.svg",
+    "landingPageUrl": "https://commons.wikimedia.org/w/index.php?curid=157142492",
+    "attributionText": "Creator: GumSkyloard",
+    "verifiedAt": "2026-08-17T19:51:20.606Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/56/Flag_of_Brazil_%28Baron_of_Rio_Branco%27s_proposal%29.svg",
+  "downloadedAt": "2026-08-17T19:51:21.716Z",
+  "processedAt": "2026-08-17T19:51:21.716Z",
+  "verifiedAt": "2026-08-17T19:51:20.606Z",
+  "sha256Hash": "a61d6ea3abc2e2611e50a799b4f14cd1e84885bed869be6362b7c9e359adc861",
+  "sourceWidth": 1575,
+  "sourceHeight": 1050,
+  "sourceMimeType": "image/svg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/countries/BR/flag-128.webp",
+      "publicUrl": "/media/football/countries/BR/flag-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 2412,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/countries/BR/flag-256.webp",
+      "publicUrl": "/media/football/countries/BR/flag-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 7040,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/countries/BR/flag-512.webp",
+      "publicUrl": "/media/football/countries/BR/flag-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 20640,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/countries/BR/flag.webp",
+  "primaryPublicUrl": "/media/football/countries/BR/flag.webp",
+  "createdAt": "2026-08-17T19:51:21.716Z",
+  "updatedAt": "2026-08-17T19:51:21.716Z"
+}

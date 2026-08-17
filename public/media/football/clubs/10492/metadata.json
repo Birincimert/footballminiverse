@@ -1,0 +1,62 @@
+{
+  "id": "club-10492-club_logo",
+  "entityType": "CLUB",
+  "entityId": "10492",
+  "assetKind": "CLUB_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Blackcat",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/31/600px_White_background_HEX-2E832B_rays.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:600px_White_background_HEX-2E832B_rays.svg",
+    "attributionText": "Creator: Blackcat",
+    "verifiedAt": "2026-08-17T16:35:40.215Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/31/600px_White_background_HEX-2E832B_rays.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T16:35:40.568Z",
+  "processedAt": "2026-08-17T16:35:40.568Z",
+  "verifiedAt": "2026-08-17T16:35:40.215Z",
+  "sha256Hash": "e3c1ab4c1feb2791397f467dc104555ffec31d40e70ebc9a9f2bfd6cfb7e5c91",
+  "sourceWidth": 600,
+  "sourceHeight": 400,
+  "sourceMimeType": "image/svg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/clubs/10492/logo-128.webp",
+      "publicUrl": "/media/football/clubs/10492/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 1962,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/clubs/10492/logo-256.webp",
+      "publicUrl": "/media/football/clubs/10492/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 3928,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/clubs/10492/logo-512.webp",
+      "publicUrl": "/media/football/clubs/10492/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 8034,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/clubs/10492/logo.webp",
+  "primaryPublicUrl": "/media/football/clubs/10492/logo.webp",
+  "createdAt": "2026-08-17T16:35:40.568Z",
+  "updatedAt": "2026-08-17T16:35:40.568Z"
+}

@@ -1,0 +1,62 @@
+{
+  "id": "player-626724-player_portrait",
+  "entityType": "PLAYER",
+  "entityId": "626724",
+  "assetKind": "PLAYER_PORTRAIT",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "DHSgov",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Jo%C3%A3o_Pedro%2C_2025_FIFA_Club_World_Cup_final_%2854654843615%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Jo%C3%A3o_Pedro,_2025_FIFA_Club_World_Cup_final_(54654843615).jpg",
+    "attributionText": "Creator: DHSgov",
+    "verifiedAt": "2026-08-17T19:56:45.131Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Jo%C3%A3o_Pedro%2C_2025_FIFA_Club_World_Cup_final_%2854654843615%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-17T19:56:45.747Z",
+  "processedAt": "2026-08-17T19:56:45.747Z",
+  "verifiedAt": "2026-08-17T19:56:45.131Z",
+  "sha256Hash": "e724f04c1863dcd8f5621efd477bbb671a2ac40c0c9e8c60f5662aa914619eb3",
+  "sourceWidth": 146,
+  "sourceHeight": 179,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/players/626724/portrait-128.webp",
+      "publicUrl": "/media/football/players/626724/portrait-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 4280,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/players/626724/portrait-256.webp",
+      "publicUrl": "/media/football/players/626724/portrait-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 10968,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/players/626724/portrait-512.webp",
+      "publicUrl": "/media/football/players/626724/portrait-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 26206,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/players/626724/portrait.webp",
+  "primaryPublicUrl": "/media/football/players/626724/portrait.webp",
+  "createdAt": "2026-08-17T19:56:45.747Z",
+  "updatedAt": "2026-08-17T19:56:45.747Z"
+}

@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 
 export interface PlayerAvatarProps {
+  playerId?: string | null;
   src?: string | null;
   name: string;
   initials?: string;
@@ -50,6 +51,7 @@ function getPlayerGradient(name: string): string {
  * 4. Zero layout shifts with explicit aspect ratio
  */
 export function PlayerAvatar({
+  playerId,
   src,
   name,
   initials,
@@ -78,7 +80,14 @@ export function PlayerAvatar({
   const roundedClass = shape === "circle" ? "rounded-full" : "rounded-xl";
   const gradientClass = getPlayerGradient(name);
 
-  const shouldShowImage = src && !hasError;
+  // Resolve local image path if playerId is supplied
+  const effectiveSrc =
+    src ||
+    (playerId
+      ? `/media/football/players/${playerId.replace(/[^a-zA-Z0-9_\-]/g, "_")}/portrait-256.webp`
+      : null);
+
+  const shouldShowImage = effectiveSrc && !hasError;
 
   return (
     <div
@@ -99,7 +108,7 @@ export function PlayerAvatar({
               </div>
             )}
             <img
-              src={src}
+              src={effectiveSrc}
               alt={name}
               loading="lazy"
               onLoad={() => setIsLoaded(true)}

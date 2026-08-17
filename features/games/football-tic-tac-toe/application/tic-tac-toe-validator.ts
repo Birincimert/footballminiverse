@@ -7,6 +7,7 @@ import type { GameAnswer, IAnswerValidator, ValidationFeedback } from "../../cor
 import type { TicTacToeQueryService } from "../../../football-data/application/tic-tac-toe-query-service";
 import {
   calculateGameStats,
+  calculateTicTacToeStats,
   evaluateCompletedLines,
   checkPlayerEligibleForCell,
   isBoardFullyClaimed,
@@ -162,12 +163,15 @@ export class TicTacToeValidator
     const baseIncorrect = currentStats?.incorrectMoves ?? 0;
     const currentStreak = currentStats?.score?.streakBonus ? 1 : 0;
 
-    const updatedStats = calculateGameStats(
-      baseCorrect,
-      baseIncorrect,
-      0,
-      currentStreak
-    );
+    const updatedStats = calculateTicTacToeStats({
+      correctMoves: baseCorrect,
+      incorrectMoves: baseIncorrect,
+      completedLines: completedLines.length,
+      claimedCount: baseCorrect,
+      difficulty: "medium",
+      hintsUsed: 0,
+      currentStreak: baseCorrect,
+    });
 
     return {
       isValid: true,
