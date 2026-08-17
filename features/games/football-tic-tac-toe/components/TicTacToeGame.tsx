@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import type { GameDifficulty, GameMode, GameSeed } from "../../core";
-import { DIFFICULTY_CONFIGS } from "../../core";
 import type {
   CandidatePlayerDto,
   TicTacToeBoard,
@@ -118,8 +117,17 @@ export function TicTacToeGame() {
 
   // Initial load
   useEffect(() => {
-    loadBoard(difficulty, mode);
-  }, []);
+    let ignore = false;
+    const init = async () => {
+      if (!ignore) {
+        await loadBoard("medium", "single-player");
+      }
+    };
+    init();
+    return () => {
+      ignore = true;
+    };
+  }, [loadBoard]);
 
   // Mode Switch
   const handleSwitchMode = (newMode: GameMode) => {
@@ -319,7 +327,7 @@ export function TicTacToeGame() {
       : null;
 
   return (
-    <div className="flex flex-col items-center w-full max-w-5xl mx-auto px-4 py-8 select-none">
+    <div className="flex flex-col items-center w-full max-w-4xl mx-auto px-2 sm:px-4 py-4 sm:py-6 select-none">
       {/* 1. Header & Controls */}
       <GameHeader
         title={session.board.title}
@@ -341,15 +349,20 @@ export function TicTacToeGame() {
         <div
           role="status"
           aria-live="polite"
-          className={`w-full max-w-2xl px-4 py-3 rounded-xl mb-4 text-center font-medium text-sm border backdrop-blur-md transition-all duration-300 ${
+          className={`w-full max-w-2xl px-4 py-2.5 rounded-xl sm:rounded-2xl mb-3 text-center font-bold text-xs sm:text-sm border backdrop-blur-md transition-all duration-200 ${
             feedback.type === "success"
-              ? "bg-emerald-950/80 border-emerald-500/50 text-emerald-300 shadow-lg shadow-emerald-950/40"
+              ? "bg-emerald-950/80 border-emerald-500/50 text-emerald-300 shadow-lg shadow-emerald-950/40 animate-cell-pop"
               : feedback.type === "error"
-              ? "bg-rose-950/80 border-rose-500/50 text-rose-300 shadow-lg shadow-rose-950/40"
-              : "bg-cyan-950/80 border-cyan-500/50 text-cyan-300 shadow-lg shadow-cyan-950/40"
+              ? "bg-rose-950/80 border-rose-500/50 text-rose-300 shadow-lg shadow-rose-950/40 animate-shake-x"
+              : "bg-cyan-950/80 border-cyan-500/50 text-cyan-300 shadow-lg shadow-cyan-950/40 animate-cell-pop"
           }`}
         >
-          {feedback.message}
+          <div className="flex items-center justify-center gap-2">
+            <span>
+              {feedback.type === "success" ? "⚽" : feedback.type === "error" ? "❌" : "ℹ️"}
+            </span>
+            <span>{feedback.message}</span>
+          </div>
         </div>
       )}
 
@@ -358,17 +371,19 @@ export function TicTacToeGame() {
         <div
           role="status"
           aria-live="polite"
-          className="w-full max-w-2xl px-4 py-2.5 rounded-xl mb-4 bg-amber-950/60 border border-amber-500/40 text-amber-200 text-sm flex items-center justify-between gap-3 shadow-md"
+          className="w-full max-w-2xl px-4 py-2.5 rounded-xl sm:rounded-2xl mb-3 bg-amber-950/70 border border-amber-500/40 text-amber-200 text-xs sm:text-sm flex items-center justify-between gap-3 shadow-md animate-cell-pop"
         >
-          <div className="flex items-center gap-2">
-            <span className="text-lg">💡</span>
-            <span>
-              <strong className="text-amber-400">Hint L{hintLevel}:</strong> {hintMessage}
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="text-base sm:text-lg shrink-0">💡</span>
+            <span className="truncate">
+              <strong className="text-amber-400 font-black">Level {hintLevel} Clue:</strong>{" "}
+              {hintMessage}
             </span>
           </div>
           <button
+            type="button"
             onClick={() => setHintMessage(null)}
-            className="text-xs text-amber-400 hover:text-amber-200 px-2 py-1 rounded bg-amber-900/40"
+            className="text-xs text-amber-400 hover:text-amber-200 px-2.5 py-1 rounded-lg bg-amber-900/50 font-bold shrink-0 cursor-pointer"
           >
             Dismiss
           </button>
@@ -376,7 +391,7 @@ export function TicTacToeGame() {
       )}
 
       {/* 5. Main 3x3 Tic-Tac-Toe Board */}
-      <div className="relative my-4">
+      <div className="w-full relative my-2">
         <TicTacToeBoardView
           board={session.board}
           grid={session.board.grid}
@@ -387,16 +402,18 @@ export function TicTacToeGame() {
 
       {/* 6. Context Action Bar (Hint button when cell is selected) */}
       {selectedCellCoords && (
-        <div className="flex items-center gap-3 mt-4 animate-fade-in">
+        <div className="flex items-center gap-2.5 mt-3 animate-cell-pop">
           <button
+            type="button"
             onClick={handleRequestHint}
-            className="px-4 py-2 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer shadow-xs active:scale-95"
           >
-            <span>💡 Request Hint ({3 - hintLevel} left)</span>
+            <span>💡 Request Clue ({3 - hintLevel} remaining)</span>
           </button>
           <button
+            type="button"
             onClick={() => setSelectedCellCoords(null)}
-            className="px-3 py-2 rounded-lg bg-slate-800/60 hover:bg-slate-700/60 text-slate-400 text-xs font-medium transition-all cursor-pointer"
+            className="px-3.5 py-2 rounded-xl bg-surface-elevated hover:bg-surface-overlay text-muted-foreground hover:text-foreground text-xs font-bold transition-all cursor-pointer active:scale-95"
           >
             Cancel Selection
           </button>
@@ -404,10 +421,10 @@ export function TicTacToeGame() {
       )}
 
       {/* 7. Instructions */}
-      <div className="mt-8 text-center text-xs text-slate-400 max-w-md leading-relaxed">
+      <div className="mt-6 text-center text-xs text-muted-foreground/80 max-w-md leading-relaxed px-2">
         <p>
-          Click any cell to search for a player who played for <strong>both</strong> intersected
-          teams/criteria. Try to score 3-in-a-row lines!
+          Click any cell to pick a footballer who represented <strong>both</strong> intersected
+          teams/criteria. Connect 3-in-a-row for bonus points!
         </p>
       </div>
 

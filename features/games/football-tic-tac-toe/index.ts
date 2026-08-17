@@ -64,3 +64,5 @@ export { GameHeader } from "./components/GameHeader";
 export { GameStats } from "./components/GameStats";
 export { GameCompletionModal } from "./components/GameCompletionModal";
 export { GridCellView } from "./components/GridCellView";
+export { PlayerAvatar, type PlayerAvatarProps } from "./components/PlayerAvatar";
+

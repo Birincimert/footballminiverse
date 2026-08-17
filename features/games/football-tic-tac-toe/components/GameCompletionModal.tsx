@@ -1,7 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import type { GridCell, TicTacToeStats } from "../domain/types";
+import { PlayerAvatar } from "./PlayerAvatar";
 
 interface GameCompletionModalProps {
   isOpen: boolean;
@@ -18,59 +19,86 @@ export function GameCompletionModal({
   onRestart,
   onSwitchBoard,
 }: GameCompletionModalProps) {
+  const [copied, setCopied] = useState(false);
+
   if (!isOpen) return null;
 
   const scoreValue = typeof stats.score === "number" ? stats.score : stats.score?.totalScore ?? 0;
-  const allClaimedPlayers = grid.flatMap((row) =>
-    row.map((cell) => cell.occupiedBy).filter((p): p is NonNullable<typeof p> => p !== null)
-  );
+
+  const handleShare = async () => {
+    const gridEmoji = grid
+      .map((row) => row.map((c) => (c.occupiedBy ? "🟩" : "⬜")).join(""))
+      .join("\n");
+
+    const shareText = `⚽ FootballMiniverse Tic-Tac-Toe\n🏆 Score: ${scoreValue} pts | Accuracy: ${
+      stats.accuracy ?? 100
+    }%\n\n${gridEmoji}\n\nPlay at: footballminiverse.com`;
+
+    try {
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(shareText);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2500);
+      }
+    } catch {
+      // Fallback
+    }
+  };
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/85 backdrop-blur-md animate-in fade-in duration-300"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-background/90 backdrop-blur-md animate-in fade-in duration-300"
       role="dialog"
       aria-modal="true"
       aria-labelledby="completion-modal-title"
     >
-      <div className="relative w-full max-w-lg rounded-2xl border border-primary/40 bg-surface-elevated shadow-2xl shadow-primary/20 p-6 sm:p-8 text-center animate-in zoom-in-95 duration-300">
+      <div className="relative w-full max-w-lg rounded-2xl sm:rounded-3xl border border-primary/50 bg-surface-elevated shadow-2xl shadow-primary/20 p-5 sm:p-7 text-center animate-modal-in max-h-[92vh] overflow-y-auto">
         {/* Celebration Trophy Icon */}
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 border border-primary/30 text-primary shadow-lg shadow-primary/10 mb-4">
-          <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+        <div className="mx-auto flex h-16 w-16 sm:h-18 sm:w-18 items-center justify-center rounded-2xl sm:rounded-3xl bg-primary/15 border border-primary/40 text-primary shadow-xl shadow-primary/20 mb-3 animate-cell-pop">
+          <svg className="w-8 h-8 sm:w-9 sm:h-9" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"
+            />
           </svg>
         </div>
 
-        <span className="text-xs font-bold uppercase tracking-widest text-primary">
-          Grid Conquered!
+        <span className="text-[11px] font-black uppercase tracking-widest text-primary drop-shadow-xs">
+          Tactical Masterclass!
         </span>
-        <h2 id="completion-modal-title" className="text-2xl sm:text-3xl font-extrabold text-foreground mt-1">
-          Tactical Mastery Completed
+        <h2
+          id="completion-modal-title"
+          className="text-2xl sm:text-3xl font-black text-foreground tracking-tight mt-0.5"
+        >
+          Grid Conquered
         </h2>
-        <p className="text-xs sm:text-sm text-muted-foreground mt-2 max-w-sm mx-auto">
-          You successfully solved all 9 intersections across Europe&apos;s elite clubs and football powerhouses.
+        <p className="text-xs text-muted-foreground mt-1 max-w-sm mx-auto leading-relaxed">
+          You matched world-class footballers across all 9 intersections.
         </p>
 
         {/* Stats Summary Box */}
-        <div className="grid grid-cols-3 gap-2 sm:gap-3 my-6 p-4 rounded-xl bg-surface border border-border">
+        <div className="grid grid-cols-3 gap-2 sm:gap-3 my-4 sm:my-5 p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-surface/90 border border-border/80 shadow-xs">
           <div className="flex flex-col">
-            <span className="text-[10px] sm:text-[11px] font-semibold text-muted-foreground uppercase">
+            <span className="text-[10px] sm:text-[11px] font-extrabold text-muted-foreground uppercase">
               Final Score
             </span>
             <span className="text-xl sm:text-2xl font-black text-primary tabular-nums mt-0.5">
               {scoreValue}
             </span>
           </div>
-          <div className="flex flex-col border-x border-border">
-            <span className="text-[10px] sm:text-[11px] font-semibold text-muted-foreground uppercase">
+          <div className="flex flex-col border-x border-border/80">
+            <span className="text-[10px] sm:text-[11px] font-extrabold text-muted-foreground uppercase">
               Accuracy
             </span>
             <span className="text-xl sm:text-2xl font-black text-foreground tabular-nums mt-0.5">
-              {stats.accuracy !== null ? `${stats.accuracy}%` : "—"}
+              {stats.accuracy !== null ? `${stats.accuracy}%` : "100%"}
             </span>
           </div>
           <div className="flex flex-col">
-            <span className="text-[10px] sm:text-[11px] font-semibold text-muted-foreground uppercase">
-              Completed Lines
+            <span className="text-[10px] sm:text-[11px] font-extrabold text-muted-foreground uppercase">
+              Lines Formed
             </span>
             <span className="text-xl sm:text-2xl font-black text-foreground tabular-nums mt-0.5">
               {stats.completedLines}
@@ -78,44 +106,89 @@ export function GameCompletionModal({
           </div>
         </div>
 
-        {/* Mini Player Roster Grid */}
-        <div className="mb-6 text-left">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block mb-2">
-            Your Winning Grid Lineup
+        {/* 3x3 Winning Squad Lineup Grid */}
+        <div className="mb-5 text-left">
+          <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-muted-foreground block mb-2">
+            Winning 3&times;3 Grid Lineup
           </span>
-          <div className="grid grid-cols-3 gap-1.5 p-2 rounded-xl bg-surface/50 border border-border text-xs">
-            {allClaimedPlayers.map((player, idx) => (
-              <div
-                key={`${player.id}-${idx}`}
-                className="p-1.5 rounded-lg bg-surface border border-border/80 flex items-center gap-1.5 truncate"
-              >
-                <span>{player.nationality.flagEmoji}</span>
-                <span className="truncate font-semibold text-foreground text-[11px]">
-                  {player.displayName}
-                </span>
-              </div>
-            ))}
+          <div className="grid grid-cols-3 gap-1.5 p-2 rounded-xl sm:rounded-2xl bg-surface/60 border border-border/70">
+            {grid.map((row, rIdx) =>
+              row.map((cell, cIdx) => {
+                const player = cell.occupiedBy;
+                if (!player) return null;
+                return (
+                  <div
+                    key={`winning-${rIdx}-${cIdx}`}
+                    className="p-1.5 sm:p-2 rounded-lg sm:rounded-xl bg-surface-elevated border border-primary/30 flex items-center gap-2 overflow-hidden shadow-xs"
+                  >
+                    <PlayerAvatar
+                      src={player.avatarUrl}
+                      name={player.displayName}
+                      initials={player.avatarInitial}
+                      size="xs"
+                      shape="circle"
+                    />
+                    <div className="min-w-0">
+                      <p className="font-extrabold text-foreground text-[10px] sm:text-xs truncate">
+                        {player.displayName}
+                      </p>
+                      <p className="text-[8px] sm:text-[9px] text-muted-foreground truncate">
+                        {player.nationality.flagEmoji} {player.specificPosition}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })
+            )}
           </div>
         </div>
 
         {/* Actions */}
-        <div className="flex flex-col sm:flex-row items-center gap-3">
+        <div className="flex flex-col gap-2">
+          <div className="flex flex-col sm:flex-row items-center gap-2.5">
+            <button
+              type="button"
+              onClick={onRestart}
+              className="w-full sm:flex-1 inline-flex h-11 items-center justify-center rounded-xl sm:rounded-2xl bg-surface-elevated px-4 text-xs font-black text-foreground border border-border hover:border-primary/50 hover:bg-surface transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-primary active:scale-98"
+            >
+              Replay Grid
+            </button>
+            <button
+              type="button"
+              onClick={onSwitchBoard}
+              className="w-full sm:flex-1 inline-flex h-11 items-center justify-center rounded-xl sm:rounded-2xl bg-primary px-4 text-xs font-black text-primary-foreground shadow-lg shadow-primary/25 hover:brightness-110 active:scale-98 transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              New Challenge &rarr;
+            </button>
+          </div>
+
+          {/* Share button */}
           <button
             type="button"
-            onClick={onRestart}
-            className="w-full sm:flex-1 inline-flex h-11 items-center justify-center rounded-xl bg-primary px-4 text-sm font-bold text-primary-foreground shadow-md shadow-primary/20 hover:brightness-110 active:scale-[0.98] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            onClick={handleShare}
+            className="w-full inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-surface/70 border border-border/80 text-xs font-bold text-muted-foreground hover:text-foreground hover:bg-surface-elevated transition-all cursor-pointer active:scale-98"
           >
-            Play Again
-          </button>
-          <button
-            type="button"
-            onClick={onSwitchBoard}
-            className="w-full sm:flex-1 inline-flex h-11 items-center justify-center rounded-xl bg-surface-elevated px-4 text-sm font-bold text-foreground border border-border hover:border-primary/50 hover:bg-surface transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-          >
-            New Grid Challenge &rarr;
+            {copied ? (
+              <span className="text-primary font-black flex items-center gap-1">
+                ✓ Copied grid summary to clipboard!
+              </span>
+            ) : (
+              <span className="flex items-center gap-1.5">
+                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"
+                  />
+                </svg>
+                Share Result
+              </span>
+            )}
           </button>
         </div>
       </div>
     </div>
   );
 }
+
