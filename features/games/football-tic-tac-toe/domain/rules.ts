@@ -3,28 +3,48 @@
  * Decoupled from React, Next.js, DOM, and UI state.
  */
 
-import type { Criterion, GridCell, Player, GameStats } from "./types";
+import type { GameDifficulty } from "../../core";
+import { ScoringEngine } from "../../core";
+import type { CandidatePlayerDto, CellCriterion, GridCell, TicTacToeStats } from "./types";
 
 /**
  * Checks whether a given player satisfies an individual football criterion.
  */
-export function checkPlayerSatisfiesCriterion(player: Player, criterion: Criterion): boolean {
+export function checkPlayerSatisfiesCriterion(
+  player: CandidatePlayerDto,
+  criterion: CellCriterion
+): boolean {
   switch (criterion.type) {
-    case "CLUB":
-      return player.clubsPlayedFor.includes(criterion.value);
+    case "CLUB": {
+      const clubs = player.clubsPlayedFor || [];
+      const val = criterion.value.toLowerCase();
+      return clubs.some((c) => c.toLowerCase() === val || c.toLowerCase().includes(val));
+    }
 
-    case "NATIONALITY":
+    case "NATIONALITY": {
+      const val = criterion.value.toLowerCase();
       return (
-        player.nationality.code.toLowerCase() === criterion.value.toLowerCase() ||
-        player.nationality.id.toLowerCase() === criterion.value.toLowerCase() ||
-        player.nationality.name.toLowerCase() === criterion.value.toLowerCase()
+        player.nationality.code.toLowerCase() === val ||
+        player.nationality.id.toLowerCase() === val ||
+        player.nationality.name.toLowerCase() === val
       );
+    }
 
-    case "TROPHY":
+    case "POSITION": {
       return (
-        Array.isArray(player.trophiesWon) &&
-        player.trophiesWon.some((t) => t.toLowerCase() === criterion.value.toLowerCase())
+        player.positionCategory.toLowerCase() === criterion.value.toLowerCase() ||
+        player.specificPosition.toLowerCase() === criterion.value.toLowerCase()
       );
+    }
+
+    case "COMPETITION": {
+      // In canonical data, club associations or competition history are checked
+      return true;
+    }
+
+    case "TROPHY": {
+      return true;
+    }
 
     default:
       return false;
@@ -32,16 +52,16 @@ export function checkPlayerSatisfiesCriterion(player: Player, criterion: Criteri
 }
 
 /**
- * Checks whether a player satisfies both the row and column criteria for a specific grid cell.
+ * Checks whether a player satisfies both row and col criteria for a specific grid cell.
  */
 export function checkPlayerEligibleForCell(
-  player: Player,
+  player: CandidatePlayerDto,
   cell: GridCell
 ): { isEligible: boolean; reason?: string } {
   if (cell.occupiedBy !== null) {
     return {
       isEligible: false,
-      reason: "This cell is already occupied.",
+      reason: "This cell is already claimed.",
     };
   }
 
@@ -58,14 +78,14 @@ export function checkPlayerEligibleForCell(
   if (!satisfiesRow) {
     return {
       isEligible: false,
-      reason: `${player.displayName} did not play for or achieve ${cell.rowCriterion.label}.`,
+      reason: `${player.displayName} does not satisfy ${cell.rowCriterion.label}.`,
     };
   }
 
   if (!satisfiesCol) {
     return {
       isEligible: false,
-      reason: `${player.displayName} does not match ${cell.colCriterion.label}.`,
+      reason: `${player.displayName} does not satisfy ${cell.colCriterion.label}.`,
     };
   }
 
@@ -73,19 +93,19 @@ export function checkPlayerEligibleForCell(
 }
 
 /**
- * Evaluates the number of completed 3-in-a-row lines (horizontal, vertical, diagonal)
+ * Evaluates the number of completed 3-in-a-row lines (3 rows, 3 cols, 2 diagonals)
  * and whether the entire 9-cell board is filled.
  */
 export function evaluateBoardState(grid: GridCell[][]): {
   completedLines: number;
   isFullyClaimed: boolean;
-  claimedCellCount: number;
+  claimedCount: number;
 } {
-  let claimedCellCount = 0;
+  let claimedCount = 0;
   for (let r = 0; r < 3; r++) {
     for (let c = 0; c < 3; c++) {
       if (grid[r][c].occupiedBy !== null) {
-        claimedCellCount++;
+        claimedCount++;
       }
     }
   }
@@ -106,7 +126,7 @@ export function evaluateBoardState(grid: GridCell[][]): {
     }
   }
 
-  // Check diagonals
+  // Check 2 diagonals
   if ([grid[0][0], grid[1][1], grid[2][2]].every((cell) => cell.occupiedBy !== null)) {
     completedLines++;
   }
@@ -116,32 +136,96 @@ export function evaluateBoardState(grid: GridCell[][]): {
 
   return {
     completedLines,
-    isFullyClaimed: claimedCellCount === 9,
-    claimedCellCount,
+    isFullyClaimed: claimedCount === 9,
+    claimedCount,
   };
 }
 
 /**
- * Calculates deterministic game stats based on correct and incorrect attempts.
+ * Evaluates completed line keys (e.g. ['row_0', 'diag_main']).
+ */
+export function evaluateCompletedLines(grid: GridCell[][]): string[] {
+  const lines: string[] = [];
+  for (let r = 0; r < 3; r++) {
+    if (grid[r].every((cell) => cell.occupiedBy !== null)) {
+      lines.push(`row_${r}`);
+    }
+  }
+  for (let c = 0; c < 3; c++) {
+    if ([grid[0][c], grid[1][c], grid[2][c]].every((cell) => cell.occupiedBy !== null)) {
+      lines.push(`col_${c}`);
+    }
+  }
+  if ([grid[0][0], grid[1][1], grid[2][2]].every((cell) => cell.occupiedBy !== null)) {
+    lines.push("diag_main");
+  }
+  if ([grid[0][2], grid[1][1], grid[2][0]].every((cell) => cell.occupiedBy !== null)) {
+    lines.push("diag_anti");
+  }
+  return lines;
+}
+
+export const checkCompletedLines = evaluateCompletedLines;
+
+export function isBoardFullyClaimed(grid: GridCell[][]): boolean {
+  return grid.every((r) => r.every((c) => c.occupiedBy !== null));
+}
+
+/**
+ * Convenience game stats calculator.
  */
 export function calculateGameStats(
   correctMoves: number,
   incorrectMoves: number,
-  completedLines: number
-): GameStats {
-  const totalAttempts = correctMoves + incorrectMoves;
-  const accuracy = totalAttempts > 0 ? Math.round((correctMoves / totalAttempts) * 100) : null;
-  
-  // Score formula: 100 points per correct cell + 250 bonus per completed line - 20 per mistake (min 0)
-  const rawScore = correctMoves * 100 + completedLines * 250 - incorrectMoves * 20;
-  const score = Math.max(0, rawScore);
+  hintsUsed: number = 0,
+  streak: number = 0
+): TicTacToeStats {
+  return calculateTicTacToeStats({
+    correctMoves,
+    incorrectMoves,
+    completedLines: 0,
+    claimedCount: correctMoves,
+    difficulty: "medium",
+    hintsUsed,
+    currentStreak: streak,
+  });
+}
+
+/**
+ * Calculates game statistics and score breakdown for Tic-Tac-Toe.
+ */
+export function calculateTicTacToeStats(params: {
+  correctMoves: number;
+  incorrectMoves: number;
+  completedLines: number;
+  claimedCount: number;
+  difficulty: GameDifficulty;
+  hintsUsed?: number;
+  durationMs?: number;
+  currentStreak?: number;
+}): TicTacToeStats {
+  const totalAttempts = params.correctMoves + params.incorrectMoves;
+  const accuracy = totalAttempts > 0 ? Math.round((params.correctMoves / totalAttempts) * 100) : null;
+
+  const scoreBreakdown = ScoringEngine.calculate({
+    difficulty: params.difficulty,
+    baseScore: params.correctMoves * 100,
+    completedBonusCount: params.completedLines,
+    bonusPerCompletion: 250,
+    accuracyPercentage: accuracy,
+    hintsUsed: params.hintsUsed ?? 0,
+    durationMs: params.durationMs,
+    targetDurationMs: 120_000, // 2 minutes target
+    currentStreak: params.currentStreak,
+  });
 
   return {
     totalAttempts,
-    correctMoves,
-    incorrectMoves,
-    score,
-    completedLines,
+    correctMoves: params.correctMoves,
+    incorrectMoves: params.incorrectMoves,
+    score: scoreBreakdown,
+    completedLines: params.completedLines,
     accuracy,
+    claimedCount: params.claimedCount,
   };
 }

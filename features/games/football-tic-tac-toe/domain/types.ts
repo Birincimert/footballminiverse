@@ -1,114 +1,130 @@
 /**
- * Football Domain & Game Domain Models for Football Tic-Tac-Toe
- * Strict adherence to docs/handbook/08_GAME_ENGINE.md and 09_FOOTBALL_DOMAIN.md
+ * Football Tic-Tac-Toe Domain Types
+ * Strict adherence to docs/handbook/04_ARCHITECTURE.md, 08_GAME_ENGINE.md, and 09_FOOTBALL_DOMAIN.md
  */
 
-// ==========================================
-// 1. CANONICAL FOOTBALL DOMAIN TYPES
-// ==========================================
-
-export type PositionCategory = "Goalkeeper" | "Defender" | "Midfielder" | "Forward";
-
-export interface Club {
-  id: string;
-  name: string;
-  shortName: string;
-  country: string;
-  logoText?: string;
-  primaryColor?: string;
-}
-
-export interface Country {
-  id: string;
-  name: string;
-  code: string;
-  flagEmoji: string;
-}
-
-export interface CareerEntry {
-  clubId: string;
-  clubName: string;
-  startYear: number;
-  endYear?: number;
-}
-
-export interface Player {
-  id: string;
-  fullName: string;
-  displayName: string;
-  knownAs?: string;
-  nationality: Country;
-  positionCategory: PositionCategory;
-  specificPosition: string;
-  clubsPlayedFor: string[]; // Club IDs
-  trophiesWon?: string[];
-  avatarInitial?: string;
-}
+import type {
+  GameDifficulty,
+  GameMode,
+  GameSeed,
+  ScoreBreakdown,
+  SessionStatus,
+} from "../../core";
 
 // ==========================================
-// 2. GAME CRITERIA & BOARD DOMAIN TYPES
+// 1. CANONICAL CRITERIA TYPES
 // ==========================================
 
-export type CriterionType = "CLUB" | "NATIONALITY" | "TROPHY";
+export type CriterionType =
+  | "CLUB"
+  | "NATIONALITY"
+  | "POSITION"
+  | "COMPETITION"
+  | "TROPHY";
 
-export interface Criterion {
+export interface CellCriterion {
   id: string;
   type: CriterionType;
   label: string;
   sublabel?: string;
-  value: string; // clubId or countryCode or trophyKey
+  value: string; // club slug/id, nationality code/id, position category, or competition id
   badgeIcon?: string;
+  metadata?: {
+    countryCode?: string;
+    flagEmoji?: string;
+    primaryColor?: string;
+    competitionType?: string;
+  };
 }
+
+// ==========================================
+// 2. CANDIDATE PLAYER DTO (Client Safe)
+// ==========================================
+
+export interface CandidatePlayerDto {
+  id: string;
+  fullName: string;
+  displayName: string;
+  slug: string;
+  avatarUrl?: string | null;
+  avatarInitial?: string;
+  nationality: {
+    id: string;
+    name: string;
+    code: string;
+    flagEmoji: string;
+  };
+  positionCategory: string;
+  specificPosition: string;
+  clubsPlayedFor?: string[];
+}
+
+// ==========================================
+// 3. GRID & BOARD DOMAIN TYPES
+// ==========================================
+
+export type CellStatus = "EMPTY" | "OCCUPIED" | "CORRECT_ANIMATING";
 
 export interface GridCell {
   row: number;
   col: number;
-  rowCriterion: Criterion;
-  colCriterion: Criterion;
-  occupiedBy: Player | null;
-  status: "EMPTY" | "OCCUPIED" | "CORRECT_ANIMATING";
+  rowCriterion: CellCriterion;
+  colCriterion: CellCriterion;
+  occupiedBy: CandidatePlayerDto | null;
+  status: CellStatus;
+  candidateCountEstimate?: number;
 }
 
-export interface BoardConfig {
+export interface TicTacToeBoard {
   id: string;
   title: string;
   description: string;
-  rowCriteria: [Criterion, Criterion, Criterion];
-  colCriteria: [Criterion, Criterion, Criterion];
+  seed: GameSeed;
+  difficulty: GameDifficulty;
+  rowCriteria: [CellCriterion, CellCriterion, CellCriterion];
+  colCriteria: [CellCriterion, CellCriterion, CellCriterion];
+  grid: GridCell[][];
+  totalPossibleSolutions?: number;
 }
 
 // ==========================================
-// 3. GAME SESSION & STATE TYPES
+// 4. MOVE & STATS
 // ==========================================
 
-export type SessionStatus = "INITIALIZED" | "RUNNING" | "COMPLETED";
-
-export interface MoveAttempt {
+export interface TicTacToeMove {
   timestamp: number;
   row: number;
   col: number;
-  player: Player;
+  player: CandidatePlayerDto;
   isValid: boolean;
   rejectionReason?: string;
 }
 
-export interface GameStats {
+export interface TicTacToeStats {
   totalAttempts: number;
   correctMoves: number;
   incorrectMoves: number;
-  score: number;
+  score: ScoreBreakdown;
   completedLines: number;
   accuracy: number | null;
+  claimedCount: number;
 }
+
+// ==========================================
+// 5. SESSION MODEL
+// ==========================================
 
 export interface TicTacToeSession {
   sessionId: string;
-  gameId: "football-tic-tac-toe";
+  gameType: "football-tic-tac-toe";
+  mode: GameMode;
+  difficulty: GameDifficulty;
+  seed: GameSeed;
   status: SessionStatus;
   startedAt: number;
   completedAt?: number;
-  boardConfig: BoardConfig;
-  grid: GridCell[][];
-  moveHistory: MoveAttempt[];
-  stats: GameStats;
+  board: TicTacToeBoard;
+  moveHistory: TicTacToeMove[];
+  stats: TicTacToeStats;
+  hintsUsed: number;
 }

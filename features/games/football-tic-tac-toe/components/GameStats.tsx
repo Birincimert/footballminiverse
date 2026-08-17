@@ -1,11 +1,13 @@
 import React from "react";
-import type { GameStats as GameStatsType } from "../domain/types";
+import type { TicTacToeStats } from "../domain/types";
 
 interface GameStatsProps {
-  stats: GameStatsType;
+  stats: TicTacToeStats;
 }
 
 export function GameStats({ stats }: GameStatsProps) {
+  const scoreValue = typeof stats.score === "number" ? stats.score : stats.score?.totalScore ?? 0;
+
   return (
     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
       {/* Cells Solved */}
@@ -28,7 +30,7 @@ export function GameStats({ stats }: GameStatsProps) {
         </span>
         <div className="mt-1 flex items-baseline gap-1.5">
           <span className="text-xl sm:text-2xl font-bold text-primary tabular-nums">
-            {stats.score}
+            {scoreValue}
           </span>
           <span className="text-xs text-muted-foreground font-medium">pts</span>
         </div>

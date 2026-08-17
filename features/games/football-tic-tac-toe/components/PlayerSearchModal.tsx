@@ -1,12 +1,13 @@
+"use client";
+
 import React, { useState, useEffect, useRef } from "react";
-import type { Criterion, Player } from "../domain/types";
-import { playerRepository } from "../infrastructure/player-repository";
+import type { CandidatePlayerDto, CellCriterion } from "../domain/types";
 
 interface PlayerSearchModalProps {
   isOpen: boolean;
-  rowCriterion: Criterion;
-  colCriterion: Criterion;
-  onSelectPlayer: (player: Player) => void;
+  rowCriterion: CellCriterion;
+  colCriterion: CellCriterion;
+  onSelectPlayer: (player: CandidatePlayerDto) => void;
   onClose: () => void;
 }
 
@@ -18,7 +19,8 @@ export function PlayerSearchModal({
   onClose,
 }: PlayerSearchModalProps) {
   const [searchQuery, setSearchQuery] = useState("");
-  const [candidates, setCandidates] = useState<Player[]>([]);
+  const [candidates, setCandidates] = useState<CandidatePlayerDto[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
   const [highlightedIndex, setHighlightedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -26,38 +28,74 @@ export function PlayerSearchModal({
   useEffect(() => {
     if (isOpen) {
       inputRef.current?.focus();
+      setSearchQuery("");
+      setCandidates([]);
+      setHighlightedIndex(0);
     }
   }, [isOpen]);
 
-  // Update candidate list reactively when query or criteria change
+  // Fetch search results from live database API
   useEffect(() => {
     let isCurrent = true;
     const trimmedQuery = searchQuery.trim();
 
     if (!trimmedQuery) {
-      // When query is empty, show eligible players for the selected cell
-      playerRepository
-        .getEligiblePlayers(rowCriterion, colCriterion, 10)
-        .then((res) => {
-          if (isCurrent) {
-            setCandidates(res);
-            setHighlightedIndex(0);
-          }
-        });
-    } else {
-      // When query is not empty, search strictly by player name
-      playerRepository.searchPlayers(trimmedQuery, 10).then((res) => {
-        if (isCurrent) {
-          setCandidates(res);
+      setCandidates([]);
+      return;
+    }
+
+    setIsLoading(true);
+    const controller = new AbortController();
+
+    const fetchPlayers = async () => {
+      try {
+        const res = await fetch(
+          `/api/players/search?q=${encodeURIComponent(trimmedQuery)}&limit=15`,
+          { signal: controller.signal }
+        );
+        if (!res.ok) throw new Error("Search failed");
+        const json = await res.json();
+        if (isCurrent && json.success && Array.isArray(json.data)) {
+          const mapped: CandidatePlayerDto[] = json.data.map((item: any) => {
+            const p = item.player || item;
+            return {
+              id: p.id,
+              fullName: p.fullName || p.displayName,
+              displayName: p.displayName || p.fullName,
+              slug: p.slug,
+              avatarUrl: p.avatarUrl,
+              avatarInitial: (p.displayName || p.fullName || "FB").slice(0, 2).toUpperCase(),
+              nationality: {
+                id: p.nationality?.id || p.nationalityId || "unknown",
+                name: p.nationality?.name || "International",
+                code: p.nationality?.code || "GL",
+                flagEmoji: p.nationality?.flagEmoji || "🌐",
+              },
+              positionCategory: p.positionCategory || "Forward",
+              specificPosition: p.specificPosition || p.positionCategory || "Player",
+              clubsPlayedFor: p.clubHistory?.map((ch: any) => ch.clubId) || [],
+            };
+          });
+          setCandidates(mapped);
           setHighlightedIndex(0);
         }
-      });
-    }
+      } catch (err: any) {
+        if (err.name !== "AbortError" && isCurrent) {
+          setCandidates([]);
+        }
+      } finally {
+        if (isCurrent) setIsLoading(false);
+      }
+    };
+
+    const timer = setTimeout(fetchPlayers, 150);
 
     return () => {
       isCurrent = false;
+      clearTimeout(timer);
+      controller.abort();
     };
-  }, [searchQuery, rowCriterion, colCriterion]);
+  }, [searchQuery]);
 
   // Keyboard navigation
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -126,16 +164,20 @@ export function PlayerSearchModal({
           {/* Search Input */}
           <div className="relative mt-3">
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-muted-foreground">
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
+              {isLoading ? (
+                <div className="w-4 h-4 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+              ) : (
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+              )}
             </div>
             <input
               ref={inputRef}
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search player name (e.g. Ronaldo, Messi, Zidane)..."
+              placeholder="Search by name (e.g. Ronaldo, Messi, Zidane, Özil)..."
               className="w-full pl-9 pr-4 py-2.5 text-sm bg-background border border-border rounded-xl text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all"
             />
           </div>
@@ -200,13 +242,18 @@ export function PlayerSearchModal({
                 </div>
               );
             })
+          ) : searchQuery.trim() ? (
+            <div className="p-8 text-center text-muted-foreground">
+              <p className="text-sm font-semibold text-foreground">No footballers found for "{searchQuery}"</p>
+              <p className="text-xs mt-1">Check spelling or try a different name.</p>
+            </div>
           ) : (
             <div className="p-8 text-center text-muted-foreground">
               <svg className="w-8 h-8 mx-auto mb-2 text-muted-foreground/50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
               </svg>
-              <p className="text-sm font-semibold text-foreground">No footballers found</p>
-              <p className="text-xs mt-1">Try another search term or check spelling.</p>
+              <p className="text-sm font-semibold text-foreground">Type a footballer's name to search</p>
+              <p className="text-xs mt-1">Searching across 50,000+ real players.</p>
             </div>
           )}
         </div>

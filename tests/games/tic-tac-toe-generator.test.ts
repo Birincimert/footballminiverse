@@ -1,0 +1,67 @@
+import { describe, expect, it } from "vitest";
+import {
+  TicTacToeGenerator,
+  hashSeed,
+} from "../../features/games/football-tic-tac-toe";
+
+describe("TicTacToeGenerator (Deterministic Board Generation)", () => {
+  const generator = new TicTacToeGenerator();
+
+  it("produces identical board criteria and grid for the exact same seed", async () => {
+    const seed = "daily-challenge-2026-08-17";
+    const boardA = await generator.generate({ seed, difficulty: "medium" }, { skipCandidateValidation: true });
+    const boardB = await generator.generate({ seed, difficulty: "medium" }, { skipCandidateValidation: true });
+
+    expect(boardA.content.rowCriteria).toEqual(boardB.content.rowCriteria);
+    expect(boardA.content.colCriteria).toEqual(boardB.content.colCriteria);
+    expect(boardA.content.grid.length).toBe(3);
+    expect(boardA.content.grid[0].length).toBe(3);
+  });
+
+  it("produces distinct boards for different seeds", async () => {
+    const board1 = await generator.generate({ seed: "seed-alpha", difficulty: "medium" }, { skipCandidateValidation: true });
+    const board2 = await generator.generate({ seed: "seed-beta", difficulty: "medium" }, { skipCandidateValidation: true });
+
+    const rowLabels1 = board1.content.rowCriteria.map((c) => c.label).join(",");
+    const rowLabels2 = board2.content.rowCriteria.map((c) => c.label).join(",");
+
+    expect(rowLabels1).not.toBe(rowLabels2);
+  });
+
+  it("ensures no criterion is repeated across both rows and columns in the same board", async () => {
+    const seeds = ["seed-1", "seed-2", "seed-3", "seed-4", "seed-5"];
+
+    for (const seed of seeds) {
+      const q = await generator.generate({ seed, difficulty: "easy" }, { skipCandidateValidation: true });
+      const rowVals = new Set(q.content.rowCriteria.map((c) => c.value));
+      const colVals = new Set(q.content.colCriteria.map((c) => c.value));
+
+      // No intersection between row criteria and column criteria
+      for (const val of colVals) {
+        expect(rowVals.has(val)).toBe(false);
+      }
+    }
+  });
+
+  it("supports all 4 difficulty levels (easy, medium, hard, expert)", async () => {
+    const difficulties = ["easy", "medium", "hard", "expert"] as const;
+
+    for (const diff of difficulties) {
+      const q = await generator.generate({ seed: "diff-test-seed", difficulty: diff }, { skipCandidateValidation: true });
+      expect(q.difficulty).toBe(diff);
+      expect(q.content.difficulty).toBe(diff);
+      expect(q.content.grid).toHaveLength(3);
+      expect(q.content.grid[0]).toHaveLength(3);
+    }
+  });
+
+  it("hashes seeds deterministically", () => {
+    const hash1 = hashSeed("hello-world");
+    const hash2 = hashSeed("hello-world");
+    const hash3 = hashSeed("different-seed");
+
+    expect(hash1).toBe(hash2);
+    expect(hash1).not.toBe(hash3);
+    expect(typeof hash1).toBe("number");
+  });
+});

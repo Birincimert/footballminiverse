@@ -1,230 +1,197 @@
 /**
  * Application Service for Football Tic-Tac-Toe
- * Coordinates domain rules, session state transitions, and move validation.
+ * Coordinates board generation, move submission, hint retrieval, and session lifecycle.
  * Decoupled from React and Next.js presentation.
  */
 
+import type { GameDifficulty, GameMode, GameSeed } from "../../core";
+import { calculateTicTacToeStats, evaluateBoardState } from "../domain/rules";
 import type {
-  BoardConfig,
+  CandidatePlayerDto,
   GridCell,
-  Player,
+  TicTacToeBoard,
+  TicTacToeMove,
   TicTacToeSession,
-  MoveAttempt,
 } from "../domain/types";
-import {
-  checkPlayerEligibleForCell,
-  evaluateBoardState,
-  calculateGameStats,
-} from "../domain/rules";
-import { DEFAULT_BOARD_PRESETS } from "../infrastructure/dataset";
+import { TicTacToeGenerator } from "./tic-tac-toe-generator";
+import { TicTacToeValidator } from "./tic-tac-toe-validator";
 
-/**
- * Creates an empty 3x3 grid matching the given board configuration.
- */
-export function createEmptyGrid(config: BoardConfig): GridCell[][] {
-  const grid: GridCell[][] = [];
-
-  for (let r = 0; r < 3; r++) {
-    const rowCells: GridCell[] = [];
-    for (let c = 0; c < 3; c++) {
-      rowCells.push({
-        row: r,
-        col: c,
-        rowCriterion: config.rowCriteria[r],
-        colCriterion: config.colCriteria[c],
-        occupiedBy: null,
-        status: "EMPTY",
-      });
-    }
-    grid.push(rowCells);
-  }
-
-  return grid;
-}
-
-/**
- * Initializes a new deterministic game session.
- */
-export function createInitialSession(configIndex: number = 0): TicTacToeSession {
-  const selectedConfig = DEFAULT_BOARD_PRESETS[configIndex % DEFAULT_BOARD_PRESETS.length];
-  const grid = createEmptyGrid(selectedConfig);
-
-  return {
-    sessionId: `session_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
-    gameId: "football-tic-tac-toe",
-    status: "RUNNING",
-    startedAt: Date.now(),
-    boardConfig: selectedConfig,
-    grid,
-    moveHistory: [],
-    stats: {
-      totalAttempts: 0,
-      correctMoves: 0,
-      incorrectMoves: 0,
-      score: 0,
-      completedLines: 0,
-      accuracy: null,
-    },
-  };
-}
-
-export interface MoveResult {
+export interface SubmitMoveResult {
   session: TicTacToeSession;
   isSuccess: boolean;
   message: string;
   isGameOver: boolean;
 }
 
-/**
- * Submits a player choice for a targeted grid cell.
- * Validates against domain rules and updates state immutably.
- */
-export function submitPlayerMove(
-  session: TicTacToeSession,
-  row: number,
-  col: number,
-  player: Player
-): MoveResult {
-  // Boundary check
-  if (row < 0 || row > 2 || col < 0 || col > 2) {
+export class TicTacToeService {
+  private readonly generator: TicTacToeGenerator;
+  private readonly validator: TicTacToeValidator;
+
+  constructor(generator: TicTacToeGenerator, validator: TicTacToeValidator) {
+    this.generator = generator;
+    this.validator = validator;
+  }
+
+  /**
+   * Initializes a new deterministic game session for the specified difficulty and seed.
+   */
+  async createSession(params: {
+    difficulty?: GameDifficulty;
+    seed?: GameSeed;
+    mode?: GameMode;
+    board?: TicTacToeBoard;
+  } = {}): Promise<TicTacToeSession> {
+    const difficulty = params.difficulty || "medium";
+    const seed = params.seed || `seed_${Date.now()}`;
+    const mode = params.mode || "single-player";
+
+    let board = params.board;
+    if (!board) {
+      const question = await this.generator.generate({
+        seed,
+        difficulty,
+        mode,
+      });
+      board = question.content;
+    }
+
+    const initialStats = calculateTicTacToeStats({
+      correctMoves: 0,
+      incorrectMoves: 0,
+      completedLines: 0,
+      claimedCount: 0,
+      difficulty,
+    });
+
     return {
-      session,
-      isSuccess: false,
-      message: "Invalid cell coordinates.",
-      isGameOver: session.status === "COMPLETED",
+      sessionId: `session_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
+      gameType: "football-tic-tac-toe",
+      mode,
+      difficulty,
+      seed,
+      status: "RUNNING",
+      startedAt: Date.now(),
+      board,
+      moveHistory: [],
+      stats: initialStats,
+      hintsUsed: 0,
     };
   }
 
-  const targetCell = session.grid[row][col];
+  /**
+   * Submits a player choice for a targeted grid cell.
+   */
+  async submitMove(
+    session: TicTacToeSession,
+    row: number,
+    col: number,
+    player: CandidatePlayerDto
+  ): Promise<SubmitMoveResult> {
+    if (session.status === "COMPLETED") {
+      return {
+        session,
+        isSuccess: false,
+        message: "Game is already completed.",
+        isGameOver: true,
+      };
+    }
 
-  // Already occupied check
-  if (targetCell.occupiedBy !== null) {
-    return {
-      session,
-      isSuccess: false,
-      message: `Cell is already occupied by ${targetCell.occupiedBy.displayName}.`,
-      isGameOver: session.status === "COMPLETED",
-    };
-  }
+    const validation = await this.validator.validate({
+      questionId: session.board.id,
+      timestamp: Date.now(),
+      payload: {
+        row,
+        col,
+        player,
+        currentGrid: session.board.grid,
+      },
+    });
 
-  // Duplicate player check: A player cannot be placed on more than one cell per session
-  const alreadyUsed = session.grid.some((r) =>
-    r.some((cell) => cell.occupiedBy?.id === player.id)
-  );
+    if (!validation.isValid) {
+      const invalidMove: TicTacToeMove = {
+        timestamp: Date.now(),
+        row,
+        col,
+        player,
+        isValid: false,
+        rejectionReason: validation.message,
+      };
 
-  if (alreadyUsed) {
-    const invalidAttempt: MoveAttempt = {
+      const newIncorrect = session.stats.incorrectMoves + 1;
+      const newStats = calculateTicTacToeStats({
+        correctMoves: session.stats.correctMoves,
+        incorrectMoves: newIncorrect,
+        completedLines: session.stats.completedLines,
+        claimedCount: session.stats.claimedCount,
+        difficulty: session.difficulty,
+        hintsUsed: session.hintsUsed,
+      });
+
+      return {
+        session: {
+          ...session,
+          moveHistory: [...session.moveHistory, invalidMove],
+          stats: newStats,
+        },
+        isSuccess: false,
+        message: validation.message,
+        isGameOver: false,
+      };
+    }
+
+    // Valid move! Create updated immutable grid
+    const newGrid: GridCell[][] = session.board.grid.map((r, rIdx) =>
+      r.map((cell, cIdx) => {
+        if (rIdx === row && cIdx === col) {
+          return {
+            ...cell,
+            occupiedBy: player,
+            status: "OCCUPIED" as const,
+          };
+        }
+        return cell;
+      })
+    );
+
+    const evaluation = evaluateBoardState(newGrid);
+    const newCorrect = session.stats.correctMoves + 1;
+    const isGameOver = evaluation.isFullyClaimed;
+
+    const newStats = calculateTicTacToeStats({
+      correctMoves: newCorrect,
+      incorrectMoves: session.stats.incorrectMoves,
+      completedLines: evaluation.completedLines,
+      claimedCount: evaluation.claimedCount,
+      difficulty: session.difficulty,
+      hintsUsed: session.hintsUsed,
+      durationMs: Date.now() - session.startedAt,
+    });
+
+    const validMove: TicTacToeMove = {
       timestamp: Date.now(),
       row,
       col,
       player,
-      isValid: false,
-      rejectionReason: `${player.displayName} is already placed on the board. You cannot use the same player twice.`,
+      isValid: true,
     };
-
-    const newIncorrect = session.stats.incorrectMoves + 1;
-    const newStats = calculateGameStats(
-      session.stats.correctMoves,
-      newIncorrect,
-      session.stats.completedLines
-    );
 
     const updatedSession: TicTacToeSession = {
       ...session,
-      moveHistory: [...session.moveHistory, invalidAttempt],
+      board: {
+        ...session.board,
+        grid: newGrid,
+      },
+      status: isGameOver ? "COMPLETED" : "RUNNING",
+      completedAt: isGameOver ? Date.now() : undefined,
+      moveHistory: [...session.moveHistory, validMove],
       stats: newStats,
     };
 
     return {
       session: updatedSession,
-      isSuccess: false,
-      message: invalidAttempt.rejectionReason!,
-      isGameOver: false,
+      isSuccess: true,
+      message: validation.message,
+      isGameOver,
     };
   }
-
-  // Validate player eligibility for cell criteria
-  const eligibility = checkPlayerEligibleForCell(player, targetCell);
-
-  if (!eligibility.isEligible) {
-    const invalidAttempt: MoveAttempt = {
-      timestamp: Date.now(),
-      row,
-      col,
-      player,
-      isValid: false,
-      rejectionReason: eligibility.reason || "Player does not satisfy both cell criteria.",
-    };
-
-    const newIncorrect = session.stats.incorrectMoves + 1;
-    const newStats = calculateGameStats(
-      session.stats.correctMoves,
-      newIncorrect,
-      session.stats.completedLines
-    );
-
-    const updatedSession: TicTacToeSession = {
-      ...session,
-      moveHistory: [...session.moveHistory, invalidAttempt],
-      stats: newStats,
-    };
-
-    return {
-      session: updatedSession,
-      isSuccess: false,
-      message: invalidAttempt.rejectionReason!,
-      isGameOver: false,
-    };
-  }
-
-  // Successful move! Create updated immutable grid
-  const newGrid: GridCell[][] = session.grid.map((r, rIdx) =>
-    r.map((cell, cIdx) => {
-      if (rIdx === row && cIdx === col) {
-        return {
-          ...cell,
-          occupiedBy: player,
-          status: "OCCUPIED" as const,
-        };
-      }
-      return cell;
-    })
-  );
-
-  const evaluation = evaluateBoardState(newGrid);
-  const newCorrect = session.stats.correctMoves + 1;
-  const newStats = calculateGameStats(newCorrect, session.stats.incorrectMoves, evaluation.completedLines);
-
-  const isGameOver = evaluation.isFullyClaimed;
-
-  const validAttempt: MoveAttempt = {
-    timestamp: Date.now(),
-    row,
-    col,
-    player,
-    isValid: true,
-  };
-
-  const updatedSession: TicTacToeSession = {
-    ...session,
-    grid: newGrid,
-    status: isGameOver ? "COMPLETED" : "RUNNING",
-    completedAt: isGameOver ? Date.now() : undefined,
-    moveHistory: [...session.moveHistory, validAttempt],
-    stats: newStats,
-  };
-
-  return {
-    session: updatedSession,
-    isSuccess: true,
-    message: `Great knowledge! ${player.displayName} fits perfectly!`,
-    isGameOver,
-  };
-}
-
-/**
- * Restarts or cycles to a new board preset session.
- */
-export function restartSession(configIndex: number = 0): TicTacToeSession {
-  return createInitialSession(configIndex);
 }

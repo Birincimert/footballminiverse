@@ -1,0 +1,9 @@
+{
+  "release_version": "2026.08.15",
+  "data_date": "2026-08-15T00:00:00.000Z",
+  "source_provider": "transfermarkt",
+  "source_version": "2026-summer-v1",
+  "notes": "FootballMiniverse Official Foundation Release (Summer 2026 Update)",
+  "snapshot_path": "data/fixtures/transfermarkt-sample/dataset.json",
+  "status": "ACTIVE"
+}

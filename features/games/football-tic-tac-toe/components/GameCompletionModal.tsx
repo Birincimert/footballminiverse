@@ -1,9 +1,11 @@
+"use client";
+
 import React from "react";
-import type { GameStats, GridCell } from "../domain/types";
+import type { GridCell, TicTacToeStats } from "../domain/types";
 
 interface GameCompletionModalProps {
   isOpen: boolean;
-  stats: GameStats;
+  stats: TicTacToeStats;
   grid: GridCell[][];
   onRestart: () => void;
   onSwitchBoard: () => void;
@@ -18,6 +20,7 @@ export function GameCompletionModal({
 }: GameCompletionModalProps) {
   if (!isOpen) return null;
 
+  const scoreValue = typeof stats.score === "number" ? stats.score : stats.score?.totalScore ?? 0;
   const allClaimedPlayers = grid.flatMap((row) =>
     row.map((cell) => cell.occupiedBy).filter((p): p is NonNullable<typeof p> => p !== null)
   );
@@ -54,7 +57,7 @@ export function GameCompletionModal({
               Final Score
             </span>
             <span className="text-xl sm:text-2xl font-black text-primary tabular-nums mt-0.5">
-              {stats.score}
+              {scoreValue}
             </span>
           </div>
           <div className="flex flex-col border-x border-border">
@@ -109,7 +112,7 @@ export function GameCompletionModal({
             onClick={onSwitchBoard}
             className="w-full sm:flex-1 inline-flex h-11 items-center justify-center rounded-xl bg-surface-elevated px-4 text-sm font-bold text-foreground border border-border hover:border-primary/50 hover:bg-surface transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
-            Next Board Challenge &rarr;
+            New Grid Challenge &rarr;
           </button>
         </div>
       </div>

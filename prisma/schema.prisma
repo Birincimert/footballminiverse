@@ -1,0 +1,412 @@
+// FootballMiniverse Prisma Schema
+// Authoritative source: docs/handbook/07_DATABASE.md
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Country {
+  id           String   @id
+  name         String
+  code         String   @unique
+  flagEmoji    String
+  flagUrl      String?
+  continent    String?
+  subContinent String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  clubs         Club[]
+  players       Player[]
+  nationalTeams NationalTeam[]
+  competitions  Competition[]
+
+  @@map("countries")
+}
+
+model NationalTeam {
+  id            String   @id
+  countryId     String
+  name          String
+  shortName     String
+  gender        String   @default("MALE")
+  confederation String?
+  continent     String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  country Country              @relation(fields: [countryId], references: [id], onDelete: Cascade)
+  players PlayerNationalTeam[]
+
+  @@map("national_teams")
+}
+
+model Competition {
+  id                    String   @id
+  code                  String?
+  name                  String
+  subType               String?
+  type                  String?
+  countryId             String?
+  countryName           String?
+  domesticLeagueCode    String?
+  confederation         String?
+  isMajorNationalLeague Boolean  @default(false)
+  url                   String?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  country     Country?     @relation(fields: [countryId], references: [id], onDelete: SetNull)
+  clubs       Club[]
+  games       Game[]
+  appearances Appearance[]
+
+  @@index([countryId])
+  @@map("competitions")
+}
+
+model Club {
+  id                    String   @id
+  name                  String
+  shortName             String?
+  countryId             String
+  domesticCompetitionId String?
+  logoUrl               String?
+  foundedYear           Int?
+  stadium               String?
+  stadiumSeats          Int?
+  totalMarketValue      Float?
+  squadSize             Int?
+  primaryColor          String?
+  isStub                Boolean  @default(false)
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  country             Country      @relation(fields: [countryId], references: [id])
+  domesticCompetition Competition? @relation(fields: [domesticCompetitionId], references: [id], onDelete: SetNull)
+  playerClubs         PlayerClub[]
+  outgoingTransfers   Transfer[]   @relation("FromClubTransfers")
+  incomingTransfers   Transfer[]   @relation("ToClubTransfers")
+  homeGames           Game[]       @relation("HomeClubGames")
+  awayGames           Game[]       @relation("AwayClubGames")
+  clubGames           ClubGame[]
+  gameEvents          GameEvent[]
+  gameLineups         GameLineup[]
+
+  @@index([countryId])
+  @@index([domesticCompetitionId])
+  @@map("clubs")
+}
+
+model Player {
+  id                    String    @id
+  slug                  String    @unique
+  firstName             String?
+  lastName              String?
+  fullName              String
+  displayName           String
+  knownAs               String?
+  dateOfBirth           DateTime?
+  countryOfBirth        String?
+  cityOfBirth           String?
+  nationalityId         String
+  heightCm              Int?
+  preferredFoot         String    @default("Unknown")
+  positionCategory      String
+  specificPosition      String?
+  avatarUrl             String?
+  currentClubId         String?
+  marketValueEur        Float?
+  highestMarketValueEur Float?
+  isRetired             Boolean   @default(false)
+  trophiesWon           String[]  @default([])
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  nationality           Country              @relation(fields: [nationalityId], references: [id])
+  playerClubs           PlayerClub[]
+  nationalTeamHistories PlayerNationalTeam[]
+  transfers             Transfer[]
+  valuations            PlayerValuation[]
+  appearances           Appearance[]
+  gameEvents            GameEvent[]
+  gameLineups           GameLineup[]
+
+  @@index([nationalityId])
+  @@index([positionCategory])
+  @@index([displayName])
+  @@index([fullName])
+  @@map("players")
+}
+
+model PlayerClub {
+  id          String    @id @default(uuid())
+  playerId    String
+  clubId      String
+  startDate   DateTime?
+  endDate     DateTime?
+  startYear   Int
+  endYear     Int?
+  shirtNumber Int?
+  isCurrent   Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  club   Club   @relation(fields: [clubId], references: [id], onDelete: Cascade)
+
+  @@unique([playerId, clubId, startYear])
+  @@index([playerId])
+  @@index([clubId])
+  @@map("player_clubs")
+}
+
+model PlayerNationalTeam {
+  id             String    @id @default(uuid())
+  playerId       String
+  nationalTeamId String
+  caps           Int       @default(0)
+  goals          Int       @default(0)
+  startDate      DateTime?
+  endDate        DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  player       Player       @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  nationalTeam NationalTeam @relation(fields: [nationalTeamId], references: [id], onDelete: Cascade)
+
+  @@unique([playerId, nationalTeamId])
+  @@index([playerId])
+  @@index([nationalTeamId])
+  @@map("player_national_teams")
+}
+
+model Transfer {
+  id           String    @id @default(uuid())
+  playerId     String
+  fromClubId   String?
+  toClubId     String
+  transferDate DateTime?
+  transferYear Int
+  feeAmount    Float?
+  feeCurrency  String    @default("EUR")
+  isLoan       Boolean   @default(false)
+  isFree       Boolean   @default(false)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  player   Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  fromClub Club?  @relation("FromClubTransfers", fields: [fromClubId], references: [id], onDelete: SetNull)
+  toClub   Club   @relation("ToClubTransfers", fields: [toClubId], references: [id], onDelete: Cascade)
+
+  @@index([playerId])
+  @@index([fromClubId])
+  @@index([toClubId])
+  @@map("transfers")
+}
+
+model PlayerValuation {
+  id              String   @id @default(uuid())
+  playerId        String
+  valuationDate   DateTime
+  valuationAmount Float
+  currency        String   @default("EUR")
+  createdAt       DateTime @default(now())
+
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@index([playerId])
+  @@map("player_valuations")
+}
+
+model Game {
+  id                  String   @id
+  competitionId       String
+  season              Int
+  round               String?
+  date                DateTime
+  homeClubId          String
+  awayClubId          String
+  homeClubGoals       Int      @default(0)
+  awayClubGoals       Int      @default(0)
+  homeClubPosition    Int?
+  awayClubPosition    Int?
+  homeClubManagerName String?
+  awayClubManagerName String?
+  stadium             String?
+  attendance          Int?
+  referee             String?
+  url                 String?
+  homeClubName        String?
+  awayClubName        String?
+  aggregate           String?
+  competitionType     String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  competition Competition  @relation(fields: [competitionId], references: [id], onDelete: Cascade)
+  homeClub    Club         @relation("HomeClubGames", fields: [homeClubId], references: [id], onDelete: Cascade)
+  awayClub    Club         @relation("AwayClubGames", fields: [awayClubId], references: [id], onDelete: Cascade)
+  clubGames   ClubGame[]
+  appearances Appearance[]
+  gameEvents  GameEvent[]
+  gameLineups GameLineup[]
+
+  @@index([competitionId])
+  @@index([date])
+  @@index([homeClubId])
+  @@index([awayClubId])
+  @@map("games")
+}
+
+model ClubGame {
+  id                  String   @id @default(uuid())
+  gameId              String
+  clubId              String
+  ownGoals            Int      @default(0)
+  ownPosition         Int?
+  ownManagerName      String?
+  opponentId          String
+  opponentGoals       Int      @default(0)
+  opponentPosition    Int?
+  opponentManagerName String?
+  hosting             String?
+  isWin               Int      @default(0)
+  createdAt           DateTime @default(now())
+
+  game Game @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  club Club @relation(fields: [clubId], references: [id], onDelete: Cascade)
+
+  @@index([gameId])
+  @@index([clubId])
+  @@map("club_games")
+}
+
+model Appearance {
+  id                  String    @id
+  gameId              String
+  playerId            String
+  playerClubId        String
+  playerCurrentClubId String?
+  date                DateTime?
+  competitionId       String
+  yellowCards         Int       @default(0)
+  redCards            Int       @default(0)
+  goals               Int       @default(0)
+  assists             Int       @default(0)
+  minutesPlayed       Int       @default(0)
+  createdAt           DateTime  @default(now())
+
+  game        Game        @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  player      Player      @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  competition Competition @relation(fields: [competitionId], references: [id], onDelete: Cascade)
+
+  @@index([gameId])
+  @@index([playerId])
+  @@index([competitionId])
+  @@index([date])
+  @@map("appearances")
+}
+
+model GameEvent {
+  id             String    @id
+  gameId         String
+  date           DateTime?
+  minute         Int?
+  type           String
+  clubId         String
+  playerId       String
+  description    String?
+  playerInId     String?
+  playerAssistId String?
+  createdAt      DateTime  @default(now())
+
+  game   Game   @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  club   Club   @relation(fields: [clubId], references: [id], onDelete: Cascade)
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@index([gameId])
+  @@index([clubId])
+  @@index([playerId])
+  @@map("game_events")
+}
+
+model GameLineup {
+  id          String    @id
+  gameId      String
+  date        DateTime?
+  playerId    String
+  clubId      String
+  playerName  String?
+  type        String?
+  position    String?
+  number      Int?
+  teamCaptain Int       @default(0)
+  createdAt   DateTime  @default(now())
+
+  game   Game   @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  club   Club   @relation(fields: [clubId], references: [id], onDelete: Cascade)
+
+  @@index([gameId])
+  @@index([playerId])
+  @@index([clubId])
+  @@map("game_lineups")
+}
+
+model ExternalIdentity {
+  id         String   @id @default(uuid())
+  entityType String
+  internalId String
+  provider   String
+  externalId String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([provider, entityType, externalId])
+  @@index([internalId])
+  @@map("external_identities")
+}
+
+model DataRelease {
+  id                String   @id @default(uuid())
+  version           String   @unique
+  dataDate          DateTime
+  importedDate      DateTime @default(now())
+  sourceProvider    String
+  sourceVersion     String?
+  playerCount       Int      @default(0)
+  clubCount         Int      @default(0)
+  transferCount     Int      @default(0)
+  countryCount      Int      @default(0)
+  status            String   @default("DRAFT")
+  notes             String?
+  previousReleaseId String?
+  checksum          String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@map("data_releases")
+}
+
+model MediaAsset {
+  id                      String   @id @default(uuid())
+  entityType              String
+  entityId                String
+  assetType               String
+  url                     String
+  provider                String
+  licenseType             String   @default("EDITORIAL")
+  attribution             String?
+  isApprovedForProduction Boolean  @default(true)
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+
+  @@unique([entityType, entityId, assetType])
+  @@index([entityId])
+  @@map("media_assets")
+}
