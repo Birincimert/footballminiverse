@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import type { CandidatePlayerDto, CellCriterion } from "../domain/types";
 import { PlayerAvatar } from "./PlayerAvatar";
+import { CURATED_FALLBACK_PLAYERS } from "../../../football-data/infrastructure/persistence/curated-fallback-data";
 
 interface PlayerSearchModalProps {
   isOpen: boolean;
@@ -104,7 +105,33 @@ export function PlayerSearchModal({
         }
       } catch (err: unknown) {
         if ((err as Error)?.name !== "AbortError" && isCurrent) {
-          setCandidates([]);
+          const qLower = trimmedQuery.toLowerCase();
+          const localMatches = CURATED_FALLBACK_PLAYERS.filter(
+            (p) =>
+              p.displayName.toLowerCase().includes(qLower) ||
+              p.fullName.toLowerCase().includes(qLower) ||
+              p.slug.includes(qLower)
+          ).slice(0, 15);
+
+          setCandidates(
+            localMatches.map((p) => ({
+              id: p.id,
+              fullName: p.fullName,
+              displayName: p.displayName,
+              slug: p.slug,
+              avatarUrl: p.avatarUrl,
+              avatarInitial: (p.displayName || "FB").slice(0, 2).toUpperCase(),
+              nationality: {
+                id: p.nationality?.id || p.nationalityId || "unknown",
+                name: p.nationality?.name || "International",
+                code: p.nationality?.code || "GL",
+                flagEmoji: p.nationality?.flagEmoji || "🌐",
+              },
+              positionCategory: p.positionCategory,
+              specificPosition: p.specificPosition || p.positionCategory,
+              clubsPlayedFor: p.clubHistory?.map((ch) => ch.clubId) || [],
+            }))
+          );
         }
       } finally {
         if (isCurrent) setIsLoading(false);

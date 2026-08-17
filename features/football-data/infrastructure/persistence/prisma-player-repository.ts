@@ -31,6 +31,8 @@ import type { PositionCategory, PreferredFoot } from "../../domain/value-objects
 import type { RandomSource } from "../../domain/random-source";
 import { defaultRandomSource } from "../../domain/random-source";
 import { calculatePlayerMatchRank } from "../search/text-normalizer";
+import { InMemoryPlayerRepository } from "./in-memory-player-repository";
+import { CURATED_FALLBACK_PLAYERS } from "./curated-fallback-data";
 
 type PrismaPlayerWithRelations = PrismaPlayer & {
   nationality?: PrismaCountry | null;
@@ -40,10 +42,17 @@ type PrismaPlayerWithRelations = PrismaPlayer & {
 export class PrismaPlayerRepository implements IPlayerRepository {
   private readonly db: PrismaClient;
   private readonly randomSource: RandomSource;
+  private readonly fallbackRepo: InMemoryPlayerRepository;
 
   constructor(db: PrismaClient, randomSource: RandomSource = defaultRandomSource) {
     this.db = db;
     this.randomSource = randomSource;
+    this.fallbackRepo = new InMemoryPlayerRepository(
+      CURATED_FALLBACK_PLAYERS,
+      [],
+      [],
+      randomSource
+    );
   }
 
   private mapPrismaPlayer(record: PrismaPlayerWithRelations): Player {
@@ -115,166 +124,190 @@ export class PrismaPlayerRepository implements IPlayerRepository {
   }
 
   async getById(id: string): Promise<Player | null> {
-    const record = await this.db.player.findUnique({
-      where: { id },
-      include: {
-        nationality: true,
-        playerClubs: {
-          include: { club: true },
-          orderBy: { startYear: "asc" },
+    try {
+      const record = await this.db.player.findUnique({
+        where: { id },
+        include: {
+          nationality: true,
+          playerClubs: {
+            include: { club: true },
+            orderBy: { startYear: "asc" },
+          },
         },
-      },
-    });
+      });
 
-    if (!record) return null;
-    return this.mapPrismaPlayer(record);
+      if (!record) return this.fallbackRepo.getById(id);
+      return this.mapPrismaPlayer(record);
+    } catch {
+      return this.fallbackRepo.getById(id);
+    }
   }
 
   async getBySlug(slug: string): Promise<Player | null> {
-    const record = await this.db.player.findUnique({
-      where: { slug },
-      include: {
-        nationality: true,
-        playerClubs: {
-          include: { club: true },
-          orderBy: { startYear: "asc" },
+    try {
+      const record = await this.db.player.findUnique({
+        where: { slug },
+        include: {
+          nationality: true,
+          playerClubs: {
+            include: { club: true },
+            orderBy: { startYear: "asc" },
+          },
         },
-      },
-    });
+      });
 
-    if (!record) return null;
-    return this.mapPrismaPlayer(record);
+      if (!record) return this.fallbackRepo.getBySlug(slug);
+      return this.mapPrismaPlayer(record);
+    } catch {
+      return this.fallbackRepo.getBySlug(slug);
+    }
   }
 
   async search(query: string, options: PlayerSearchOptions = {}): Promise<PlayerSearchResult[]> {
-    const limit = Math.min(options.limit ?? 20, 50);
-    const offset = options.offset ?? 0;
-    const trimmed = query.trim();
+    try {
+      const limit = Math.min(options.limit ?? 20, 50);
+      const offset = options.offset ?? 0;
+      const trimmed = query.trim();
 
-    const where: Prisma.PlayerWhereInput = {};
-    if (options.positionCategory) {
-      where.positionCategory = options.positionCategory;
-    }
-    if (options.nationalityId) {
-      where.nationalityId = options.nationalityId;
-    }
-    if (options.clubId) {
-      where.playerClubs = {
-        some: { clubId: options.clubId },
-      };
-    }
-    if (options.isRetired !== undefined) {
-      where.isRetired = options.isRetired;
-    }
+      const where: Prisma.PlayerWhereInput = {};
+      if (options.positionCategory) {
+        where.positionCategory = options.positionCategory;
+      }
+      if (options.nationalityId) {
+        where.nationalityId = options.nationalityId;
+      }
+      if (options.clubId) {
+        where.playerClubs = {
+          some: { clubId: options.clubId },
+        };
+      }
+      if (options.isRetired !== undefined) {
+        where.isRetired = options.isRetired;
+      }
 
-    if (trimmed) {
-      where.OR = [
-        { displayName: { contains: trimmed, mode: "insensitive" } },
-        { fullName: { contains: trimmed, mode: "insensitive" } },
-        { slug: { contains: trimmed, mode: "insensitive" } },
-        { firstName: { contains: trimmed, mode: "insensitive" } },
-        { lastName: { contains: trimmed, mode: "insensitive" } },
-      ];
-    }
+      if (trimmed) {
+        where.OR = [
+          { displayName: { contains: trimmed, mode: "insensitive" } },
+          { fullName: { contains: trimmed, mode: "insensitive" } },
+          { slug: { contains: trimmed, mode: "insensitive" } },
+          { firstName: { contains: trimmed, mode: "insensitive" } },
+          { lastName: { contains: trimmed, mode: "insensitive" } },
+        ];
+      }
 
-    // Fetch candidate records
-    const records = await this.db.player.findMany({
-      where,
-      include: {
-        nationality: true,
-        playerClubs: {
-          include: { club: true },
+      // Fetch candidate records
+      const records = await this.db.player.findMany({
+        where,
+        include: {
+          nationality: true,
+          playerClubs: {
+            include: { club: true },
+          },
         },
-      },
-      take: trimmed ? 100 : limit,
-      skip: trimmed ? 0 : offset,
-      orderBy: { displayName: "asc" },
-    });
+        take: trimmed ? 100 : limit,
+        skip: trimmed ? 0 : offset,
+        orderBy: { displayName: "asc" },
+      });
 
-    const players = records.map((r) => this.mapPrismaPlayer(r));
+      const players = records.map((r) => this.mapPrismaPlayer(r));
 
-    if (!trimmed) {
-      return players.map((player) => ({
-        player,
-        matchRank: 4,
-        relevanceScore: 0.5,
-      }));
-    }
+      if (players.length === 0 && this.fallbackRepo) {
+        return this.fallbackRepo.search(query, options);
+      }
 
-    const ranked: PlayerSearchResult[] = [];
-
-    for (const player of players) {
-      const match = calculatePlayerMatchRank(player, trimmed);
-      if (match) {
-        ranked.push({
+      if (!trimmed) {
+        return players.map((player) => ({
           player,
-          matchRank: match.rank,
-          relevanceScore: match.score,
-        });
+          matchRank: 4,
+          relevanceScore: 0.5,
+        }));
       }
+
+      const ranked: PlayerSearchResult[] = [];
+
+      for (const player of players) {
+        const match = calculatePlayerMatchRank(player, trimmed);
+        if (match) {
+          ranked.push({
+            player,
+            matchRank: match.rank,
+            relevanceScore: match.score,
+          });
+        }
+      }
+
+      // Sort by rank ascending (1 is best), then relevanceScore desc, then displayName
+      ranked.sort((a, b) => {
+        if (a.matchRank !== b.matchRank) {
+          return a.matchRank - b.matchRank;
+        }
+        if (a.relevanceScore !== b.relevanceScore) {
+          return b.relevanceScore - a.relevanceScore;
+        }
+        return a.player.displayName.localeCompare(b.player.displayName);
+      });
+
+      return ranked.slice(offset, offset + limit);
+    } catch {
+      return this.fallbackRepo.search(query, options);
     }
-
-    // Sort by rank ascending (1 is best), then relevanceScore desc, then displayName
-    ranked.sort((a, b) => {
-      if (a.matchRank !== b.matchRank) {
-        return a.matchRank - b.matchRank;
-      }
-      if (a.relevanceScore !== b.relevanceScore) {
-        return b.relevanceScore - a.relevanceScore;
-      }
-      return a.player.displayName.localeCompare(b.player.displayName);
-    });
-
-    return ranked.slice(offset, offset + limit);
   }
 
   async getEligiblePlayers(filter: PlayerEligibilityFilter, limit: number = 20): Promise<Player[]> {
-    const boundedLimit = Math.min(limit, 50);
-    const where: Prisma.PlayerWhereInput = {};
+    try {
+      const boundedLimit = Math.min(limit, 50);
+      const where: Prisma.PlayerWhereInput = {};
 
-    if (filter.positionCategories && filter.positionCategories.length > 0) {
-      where.positionCategory = { in: filter.positionCategories };
-    }
+      if (filter.positionCategories && filter.positionCategories.length > 0) {
+        where.positionCategory = { in: filter.positionCategories };
+      }
 
-    if (filter.nationalityIds && filter.nationalityIds.length > 0) {
-      where.OR = [
-        { nationalityId: { in: filter.nationalityIds } },
-        { countryOfBirth: { in: filter.nationalityIds, mode: "insensitive" } },
-      ];
-    }
+      if (filter.nationalityIds && filter.nationalityIds.length > 0) {
+        where.OR = [
+          { nationalityId: { in: filter.nationalityIds } },
+          { countryOfBirth: { in: filter.nationalityIds, mode: "insensitive" } },
+        ];
+      }
 
-    if (filter.nationalityCodes && filter.nationalityCodes.length > 0) {
-      where.nationality = {
-        code: { in: filter.nationalityCodes },
-      };
-    }
+      if (filter.nationalityCodes && filter.nationalityCodes.length > 0) {
+        where.nationality = {
+          code: { in: filter.nationalityCodes },
+        };
+      }
 
-    if (filter.clubIds && filter.clubIds.length > 0) {
-      where.playerClubs = {
-        some: {
-          clubId: { in: filter.clubIds },
+      if (filter.clubIds && filter.clubIds.length > 0) {
+        where.playerClubs = {
+          some: {
+            clubId: { in: filter.clubIds },
+          },
+        };
+      }
+
+      if (filter.trophiesWon && filter.trophiesWon.length > 0) {
+        where.trophiesWon = {
+          hasSome: filter.trophiesWon,
+        };
+      }
+
+      const records = await this.db.player.findMany({
+        where,
+        include: {
+          nationality: true,
+          playerClubs: {
+            include: { club: true },
+          },
         },
-      };
+        take: boundedLimit,
+      });
+
+      if (records.length === 0 && this.fallbackRepo) {
+        return this.fallbackRepo.getEligiblePlayers(filter, limit);
+      }
+
+      return records.map((r) => this.mapPrismaPlayer(r));
+    } catch {
+      return this.fallbackRepo.getEligiblePlayers(filter, limit);
     }
-
-    if (filter.trophiesWon && filter.trophiesWon.length > 0) {
-      where.trophiesWon = {
-        hasSome: filter.trophiesWon,
-      };
-    }
-
-    const records = await this.db.player.findMany({
-      where,
-      include: {
-        nationality: true,
-        playerClubs: {
-          include: { club: true },
-        },
-      },
-      take: boundedLimit,
-    });
-
-    return records.map((r) => this.mapPrismaPlayer(r));
   }
 
   async getClubHistory(playerId: string): Promise<PlayerClubHistory[]> {
@@ -396,59 +429,63 @@ export class PrismaPlayerRepository implements IPlayerRepository {
   }
 
   async getRandomPlayers(criteria: RandomPlayerCriteria = {}): Promise<Player[]> {
-    const count = Math.min(criteria.count ?? 1, 50);
-    const where: Prisma.PlayerWhereInput = {};
+    try {
+      const count = Math.min(criteria.count ?? 1, 50);
+      const where: Prisma.PlayerWhereInput = {};
 
-    if (criteria.positionCategory) {
-      where.positionCategory = criteria.positionCategory;
-    }
-    if (criteria.nationalityId) {
-      where.nationalityId = criteria.nationalityId;
-    }
-    if (criteria.clubId) {
-      where.playerClubs = {
-        some: { clubId: criteria.clubId },
-      };
-    }
-    if (criteria.isRetired !== undefined) {
-      where.isRetired = criteria.isRetired;
-    }
-    if (criteria.minMarketValueEur != null) {
-      where.marketValueEur = { gte: criteria.minMarketValueEur };
-    }
+      if (criteria.positionCategory) {
+        where.positionCategory = criteria.positionCategory;
+      }
+      if (criteria.nationalityId) {
+        where.nationalityId = criteria.nationalityId;
+      }
+      if (criteria.clubId) {
+        where.playerClubs = {
+          some: { clubId: criteria.clubId },
+        };
+      }
+      if (criteria.isRetired !== undefined) {
+        where.isRetired = criteria.isRetired;
+      }
+      if (criteria.minMarketValueEur != null) {
+        where.marketValueEur = { gte: criteria.minMarketValueEur };
+      }
 
-    const totalCount = await this.db.player.count({ where });
-    if (totalCount === 0) return [];
+      const totalCount = await this.db.player.count({ where });
+      if (totalCount === 0) return this.fallbackRepo.getRandomPlayers(criteria);
 
-    if (totalCount <= count) {
-      const records = await this.db.player.findMany({
+      if (totalCount <= count) {
+        const records = await this.db.player.findMany({
+          where,
+          include: { nationality: true, playerClubs: { include: { club: true } } },
+          take: count,
+        });
+        return this.randomSource.shuffle(records.map((r) => this.mapPrismaPlayer(r)));
+      }
+
+      // High performance offset-sampling strategy without ORDER BY RANDOM()
+      const poolSize = Math.min(count * 5, totalCount);
+      const maxSkip = Math.max(0, totalCount - poolSize);
+      const randomSkip = this.randomSource.nextInt(0, maxSkip);
+
+      const candidateRecords = await this.db.player.findMany({
         where,
-        include: { nationality: true, playerClubs: { include: { club: true } } },
-        take: count,
-      });
-      return this.randomSource.shuffle(records.map((r) => this.mapPrismaPlayer(r)));
-    }
-
-    // High performance offset-sampling strategy without ORDER BY RANDOM()
-    const poolSize = Math.min(count * 5, totalCount);
-    const maxSkip = Math.max(0, totalCount - poolSize);
-    const randomSkip = this.randomSource.nextInt(0, maxSkip);
-
-    const candidateRecords = await this.db.player.findMany({
-      where,
-      include: {
-        nationality: true,
-        playerClubs: {
-          include: { club: true },
+        include: {
+          nationality: true,
+          playerClubs: {
+            include: { club: true },
+          },
         },
-      },
-      skip: randomSkip,
-      take: poolSize,
-    });
+        skip: randomSkip,
+        take: poolSize,
+      });
 
-    const mapped = candidateRecords.map((r) => this.mapPrismaPlayer(r));
-    const shuffled = this.randomSource.shuffle(mapped);
-    return shuffled.slice(0, count);
+      const mapped = candidateRecords.map((r) => this.mapPrismaPlayer(r));
+      const shuffled = this.randomSource.shuffle(mapped);
+      return shuffled.slice(0, count);
+    } catch {
+      return this.fallbackRepo.getRandomPlayers(criteria);
+    }
   }
 
   async getPlayersPlayedForBothClubs(
@@ -456,45 +493,61 @@ export class PrismaPlayerRepository implements IPlayerRepository {
     clubIdB: string,
     limit: number = 20
   ): Promise<Player[]> {
-    const boundedLimit = Math.min(limit, 50);
-    const records = await this.db.player.findMany({
-      where: {
-        AND: [
-          { playerClubs: { some: { clubId: clubIdA } } },
-          { playerClubs: { some: { clubId: clubIdB } } },
-        ],
-      },
-      include: {
-        nationality: true,
-        playerClubs: {
-          include: { club: true },
+    try {
+      const boundedLimit = Math.min(limit, 50);
+      const records = await this.db.player.findMany({
+        where: {
+          AND: [
+            { playerClubs: { some: { clubId: clubIdA } } },
+            { playerClubs: { some: { clubId: clubIdB } } },
+          ],
         },
-      },
-      take: boundedLimit,
-      orderBy: { marketValueEur: "desc" },
-    });
+        include: {
+          nationality: true,
+          playerClubs: {
+            include: { club: true },
+          },
+        },
+        take: boundedLimit,
+        orderBy: { marketValueEur: "desc" },
+      });
 
-    return records.map((r) => this.mapPrismaPlayer(r));
+      if (records.length === 0 && this.fallbackRepo) {
+        return this.fallbackRepo.getPlayersPlayedForBothClubs(clubIdA, clubIdB, limit);
+      }
+
+      return records.map((r) => this.mapPrismaPlayer(r));
+    } catch {
+      return this.fallbackRepo.getPlayersPlayedForBothClubs(clubIdA, clubIdB, limit);
+    }
   }
 
   async getPlayersByClub(clubId: string, limit: number = 20, offset: number = 0): Promise<Player[]> {
-    const boundedLimit = Math.min(limit, 50);
-    const records = await this.db.player.findMany({
-      where: {
-        playerClubs: { some: { clubId } },
-      },
-      include: {
-        nationality: true,
-        playerClubs: {
-          include: { club: true },
+    try {
+      const boundedLimit = Math.min(limit, 50);
+      const records = await this.db.player.findMany({
+        where: {
+          playerClubs: { some: { clubId } },
         },
-      },
-      take: boundedLimit,
-      skip: offset,
-      orderBy: { displayName: "asc" },
-    });
+        include: {
+          nationality: true,
+          playerClubs: {
+            include: { club: true },
+          },
+        },
+        take: boundedLimit,
+        skip: offset,
+        orderBy: { displayName: "asc" },
+      });
 
-    return records.map((r) => this.mapPrismaPlayer(r));
+      if (records.length === 0 && this.fallbackRepo) {
+        return this.fallbackRepo.getPlayersByClub(clubId, limit, offset);
+      }
+
+      return records.map((r) => this.mapPrismaPlayer(r));
+    } catch {
+      return this.fallbackRepo.getPlayersByClub(clubId, limit, offset);
+    }
   }
 
   async getPlayersByNationality(
@@ -502,21 +555,29 @@ export class PrismaPlayerRepository implements IPlayerRepository {
     limit: number = 20,
     offset: number = 0
   ): Promise<Player[]> {
-    const boundedLimit = Math.min(limit, 50);
-    const records = await this.db.player.findMany({
-      where: { nationalityId },
-      include: {
-        nationality: true,
-        playerClubs: {
-          include: { club: true },
+    try {
+      const boundedLimit = Math.min(limit, 50);
+      const records = await this.db.player.findMany({
+        where: { nationalityId },
+        include: {
+          nationality: true,
+          playerClubs: {
+            include: { club: true },
+          },
         },
-      },
-      take: boundedLimit,
-      skip: offset,
-      orderBy: { marketValueEur: "desc" },
-    });
+        take: boundedLimit,
+        skip: offset,
+        orderBy: { marketValueEur: "desc" },
+      });
 
-    return records.map((r) => this.mapPrismaPlayer(r));
+      if (records.length === 0 && this.fallbackRepo) {
+        return this.fallbackRepo.getPlayersByNationality(nationalityId, limit, offset);
+      }
+
+      return records.map((r) => this.mapPrismaPlayer(r));
+    } catch {
+      return this.fallbackRepo.getPlayersByNationality(nationalityId, limit, offset);
+    }
   }
 
   async getPlayersByCompetition(
@@ -524,29 +585,37 @@ export class PrismaPlayerRepository implements IPlayerRepository {
     limit: number = 20,
     offset: number = 0
   ): Promise<Player[]> {
-    const boundedLimit = Math.min(limit, 50);
-    const records = await this.db.player.findMany({
-      where: {
-        playerClubs: {
-          some: {
-            club: {
-              domesticCompetitionId: competitionId,
+    try {
+      const boundedLimit = Math.min(limit, 50);
+      const records = await this.db.player.findMany({
+        where: {
+          playerClubs: {
+            some: {
+              club: {
+                domesticCompetitionId: competitionId,
+              },
             },
           },
         },
-      },
-      include: {
-        nationality: true,
-        playerClubs: {
-          include: { club: true },
+        include: {
+          nationality: true,
+          playerClubs: {
+            include: { club: true },
+          },
         },
-      },
-      take: boundedLimit,
-      skip: offset,
-      orderBy: { marketValueEur: "desc" },
-    });
+        take: boundedLimit,
+        skip: offset,
+        orderBy: { marketValueEur: "desc" },
+      });
 
-    return records.map((r) => this.mapPrismaPlayer(r));
+      if (records.length === 0 && this.fallbackRepo) {
+        return this.fallbackRepo.getPlayersByCompetition(competitionId, limit, offset);
+      }
+
+      return records.map((r) => this.mapPrismaPlayer(r));
+    } catch {
+      return this.fallbackRepo.getPlayersByCompetition(competitionId, limit, offset);
+    }
   }
 
   async getAll(limit: number = 50, offset: number = 0): Promise<Player[]> {
