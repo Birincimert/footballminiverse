@@ -68,6 +68,7 @@ export function GridCellView({
         <div className="flex justify-center my-auto py-0.5">
           <PlayerAvatar
             playerId={player.id}
+            slug={player.slug}
             src={player.avatarUrl}
             name={player.displayName}
             initials={player.avatarInitial}

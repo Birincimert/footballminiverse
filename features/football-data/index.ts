@@ -55,6 +55,13 @@ export {
   type ValuationAroundTransfer,
   type ValuationRangeStats,
 } from "./domain/services/market-value-engine";
+export {
+  KNOWN_PLAYER_MAPPINGS,
+  getPlayerCandidateMediaKeys,
+  getPlayerIdForSlug,
+  getSlugForPlayerId,
+  type PlayerMediaMapping,
+} from "./domain/player-id-slug-mapper";
 
 // Repository Contracts
 export type {

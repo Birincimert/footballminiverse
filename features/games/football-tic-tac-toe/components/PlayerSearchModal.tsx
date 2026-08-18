@@ -317,6 +317,7 @@ export function PlayerSearchModal({
                   <div className="flex items-center gap-3 min-w-0">
                     <PlayerAvatar
                       playerId={player.id}
+                      slug={player.slug}
                       src={player.avatarUrl}
                       name={player.displayName}
                       initials={player.avatarInitial}

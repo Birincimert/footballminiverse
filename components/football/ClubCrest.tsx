@@ -54,6 +54,8 @@ export function ClubCrest({
       list.push(`/media/football/clubs/${safeId}/logo-256.webp`);
       list.push(`/media/football/clubs/${safeId}/logo.webp`);
       list.push(`/media/football/clubs/${safeId}/logo-128.webp`);
+      list.push(`https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/clubs/${safeId}/logo-256.webp`);
+      list.push(`https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/clubs/${safeId}/logo.webp`);
     }
     return list;
   }, [src, clubId]);

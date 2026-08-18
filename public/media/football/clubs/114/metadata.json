@@ -1,0 +1,44 @@
+{
+  "id": "club-114-club_logo",
+  "entityType": "CLUB",
+  "entityId": "114",
+  "assetKind": "CLUB_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Besiktas JK",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/da/BesiktasJK-Logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/da/BesiktasJK-Logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "verifiedAt": "2026-08-18T12:31:09.553Z",
+    "verificationMethod": "CURATED_OFFICIAL_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/da/BesiktasJK-Logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-18T12:31:09.554Z",
+  "processedAt": "2026-08-18T12:31:09.554Z",
+  "verifiedAt": "2026-08-18T12:31:09.554Z",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "publicUrl": "/media/football/clubs/114/logo-128.webp",
+      "width": 128,
+      "height": 128
+    },
+    "medium": {
+      "size": 256,
+      "publicUrl": "/media/football/clubs/114/logo-256.webp",
+      "width": 256,
+      "height": 256
+    },
+    "large": {
+      "size": 512,
+      "publicUrl": "/media/football/clubs/114/logo-512.webp",
+      "width": 512,
+      "height": 512
+    }
+  },
+  "primaryPublicUrl": "/media/football/clubs/114/logo.webp",
+  "createdAt": "2026-08-18T12:31:09.554Z",
+  "updatedAt": "2026-08-18T12:31:09.554Z"
+}

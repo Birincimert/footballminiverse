@@ -4,6 +4,7 @@ import React, { useState } from "react";
 
 export interface PlayerAvatarProps {
   playerId?: string | null;
+  slug?: string | null;
   src?: string | null;
   name: string;
   initials?: string;
@@ -42,15 +43,39 @@ function getPlayerGradient(name: string): string {
   return palettes[Math.abs(hash) % palettes.length];
 }
 
+const R2_MEDIA_BASE = "https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev";
+
+const KNOWN_ID_SLUGS: Record<string, string> = {
+  "28003": "lionel-messi",
+  "8198": "cristiano-ronaldo",
+  "28282": "luka-modric",
+  "3207": "thierry-henry",
+  "139208": "virgil-van-dijk",
+  "357662": "declan-rice",
+  "655488": "gabriel-martinelli",
+  "502821": "gabriel-martinelli",
+  "480692": "luis-diaz",
+  "412363": "rodrygo",
+  "478573": "rodrygo",
+  "405398": "takefusa-kubo",
+  "455661": "takefusa-kubo",
+  "401530": "victor-osimhen",
+  "598577": "victor-osimhen",
+  "495666": "william-saliba",
+  "566723": "william-saliba",
+};
+
 /**
  * Universal Production Player Avatar Component
  * 
  * Resolution Priority:
- * 1. Verified Production Media (R2/S3/local WebP variant)
- * 2. Generated FootballMiniverse Athletic Monogram Fallback (Zero broken images)
+ * 1. Explicit `src` URL if provided
+ * 2. Verified Local & R2 Production Media (checking both slug and numeric ID keys)
+ * 3. Generated FootballMiniverse Athletic Monogram Fallback (Zero broken images)
  */
 export function PlayerAvatar({
   playerId,
+  slug,
   src,
   name,
   initials,
@@ -79,18 +104,43 @@ export function PlayerAvatar({
   const roundedClass = shape === "circle" ? "rounded-full" : "rounded-xl";
   const gradientClass = getPlayerGradient(name);
 
+  // Derive candidate keys (e.g. numeric ID, canonical slug, normalized name slug)
+  const candidateKeys = React.useMemo(() => {
+    const keys = new Set<string>();
+    if (slug) keys.add(slug.replace(/[^a-zA-Z0-9_\-]/g, "_"));
+    if (playerId) {
+      const safeId = playerId.replace(/[^a-zA-Z0-9_\-]/g, "_");
+      keys.add(safeId);
+      if (KNOWN_ID_SLUGS[safeId]) keys.add(KNOWN_ID_SLUGS[safeId]);
+    }
+    if (name) {
+      const nameSlug = name
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/(^-|-$)/g, "");
+      if (nameSlug) keys.add(nameSlug);
+    }
+    return Array.from(keys);
+  }, [slug, playerId, name]);
+
   // Resolve candidate image paths
   const candidateUrls = React.useMemo(() => {
     const list: string[] = [];
     if (src) list.push(src);
-    if (playerId) {
-      const safeId = playerId.replace(/[^a-zA-Z0-9_\-]/g, "_");
-      list.push(`/media/football/players/${safeId}/portrait-256.webp`);
-      list.push(`/media/football/players/${safeId}/portrait.webp`);
-      list.push(`/media/football/players/${safeId}/portrait-128.webp`);
+
+    for (const key of candidateKeys) {
+      // Local WebP paths
+      list.push(`/media/football/players/${key}/portrait-256.webp`);
+      list.push(`/media/football/players/${key}/portrait.webp`);
+      list.push(`/media/football/players/${key}/portrait-128.webp`);
+      // R2 CDN paths
+      list.push(`${R2_MEDIA_BASE}/football/players/${key}/portrait-256.webp`);
+      list.push(`${R2_MEDIA_BASE}/football/players/${key}/portrait.webp`);
     }
     return list;
-  }, [src, playerId]);
+  }, [src, candidateKeys]);
 
   const currentSrc = attemptIndex < candidateUrls.length ? candidateUrls[attemptIndex] : null;
 

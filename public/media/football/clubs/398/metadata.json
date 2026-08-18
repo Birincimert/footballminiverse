@@ -1,0 +1,58 @@
+{
+  "id": "club-398-club_logo",
+  "entityType": "CLUB",
+  "entityId": "398",
+  "assetKind": "CLUB_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "SS Lazio",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/en/c/ce/S.S._Lazio_badge.svg",
+    "landingPageUrl": "https://upload.wikimedia.org/wikipedia/en/c/ce/S.S._Lazio_badge.svg",
+    "attributionText": "Creator: SS Lazio",
+    "verifiedAt": "2026-08-18T12:30:35.919Z",
+    "verificationMethod": "CURATED_OFFICIAL_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/en/c/ce/S.S._Lazio_badge.svg",
+  "downloadedAt": "2026-08-18T12:30:35.919Z",
+  "processedAt": "2026-08-18T12:30:35.919Z",
+  "verifiedAt": "2026-08-18T12:30:35.919Z",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/clubs/398/logo-128.webp",
+      "publicUrl": "/media/football/clubs/398/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 4352,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/clubs/398/logo-256.webp",
+      "publicUrl": "/media/football/clubs/398/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 10082,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/clubs/398/logo-512.webp",
+      "publicUrl": "/media/football/clubs/398/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 22794,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/clubs/398/logo.webp",
+  "primaryPublicUrl": "/media/football/clubs/398/logo.webp",
+  "createdAt": "2026-08-18T12:30:35.919Z",
+  "updatedAt": "2026-08-18T12:30:35.919Z"
+}

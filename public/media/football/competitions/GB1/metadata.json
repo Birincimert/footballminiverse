@@ -1,5 +1,5 @@
 {
-  "id": "competition-GB1-competition_logo",
+  "id": "comp-GB1-competition_logo",
   "entityType": "COMPETITION",
   "entityId": "GB1",
   "assetKind": "COMPETITION_LOGO",
@@ -10,22 +10,18 @@
     "licenseVersion": "1.0",
     "source": "wikimedia",
     "provider": "wikimedia",
-    "creator": "Midwest Premier League",
+    "creator": "Premier League",
     "creatorUrl": null,
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/Midwest_Premier_League_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Midwest_Premier_League_logo.png",
-    "attributionText": "Creator: Midwest Premier League",
-    "verifiedAt": "2026-08-18T11:13:24.955Z",
-    "verificationMethod": "STRICT_METADATA_MATCH"
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/en/f/f2/Premier_League_Logo.svg",
+    "landingPageUrl": "https://upload.wikimedia.org/wikipedia/en/f/f2/Premier_League_Logo.svg",
+    "attributionText": "Creator: Premier League",
+    "verifiedAt": "2026-08-18T12:30:36.397Z",
+    "verificationMethod": "CURATED_OFFICIAL_MATCH"
   },
-  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/Midwest_Premier_League_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "downloadedAt": "2026-08-18T11:13:25.685Z",
-  "processedAt": "2026-08-18T11:13:25.685Z",
-  "verifiedAt": "2026-08-18T11:13:24.955Z",
-  "sha256Hash": "6bd305d15e760556da31a829aefe2dbb9066a16110c041f78049e640671ebb6d",
-  "sourceWidth": 858,
-  "sourceHeight": 858,
-  "sourceMimeType": "image/png",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/en/f/f2/Premier_League_Logo.svg",
+  "downloadedAt": "2026-08-18T12:30:36.397Z",
+  "processedAt": "2026-08-18T12:30:36.397Z",
+  "verifiedAt": "2026-08-18T12:30:36.397Z",
   "variants": {
     "thumb": {
       "size": 128,
@@ -33,7 +29,7 @@
       "publicUrl": "/media/football/competitions/GB1/logo-128.webp",
       "width": 128,
       "height": 128,
-      "fileSizeBytes": 6702,
+      "fileSizeBytes": 3206,
       "mimeType": "image/webp"
     },
     "medium": {
@@ -42,7 +38,7 @@
       "publicUrl": "/media/football/competitions/GB1/logo-256.webp",
       "width": 256,
       "height": 256,
-      "fileSizeBytes": 15768,
+      "fileSizeBytes": 6914,
       "mimeType": "image/webp"
     },
     "large": {
@@ -51,12 +47,12 @@
       "publicUrl": "/media/football/competitions/GB1/logo-512.webp",
       "width": 512,
       "height": 512,
-      "fileSizeBytes": 33110,
+      "fileSizeBytes": 14954,
       "mimeType": "image/webp"
     }
   },
   "primaryRelativePath": "football/competitions/GB1/logo.webp",
   "primaryPublicUrl": "/media/football/competitions/GB1/logo.webp",
-  "createdAt": "2026-08-18T11:13:25.685Z",
-  "updatedAt": "2026-08-18T11:13:25.685Z"
+  "createdAt": "2026-08-18T12:30:36.397Z",
+  "updatedAt": "2026-08-18T12:30:36.397Z"
 }

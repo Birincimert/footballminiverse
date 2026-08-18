@@ -1,0 +1,41 @@
+{
+  "id": "club-1041-club_logo",
+  "entityType": "CLUB",
+  "entityId": "1041",
+  "assetKind": "CLUB_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "source": "vector_curated",
+    "provider": "vector_curated",
+    "creator": "Olympique Lyonnais",
+    "verifiedAt": "2026-08-18T12:31:47.637Z",
+    "verificationMethod": "CURATED_OFFICIAL_MATCH"
+  },
+  "downloadedAt": "2026-08-18T12:31:47.637Z",
+  "processedAt": "2026-08-18T12:31:47.637Z",
+  "verifiedAt": "2026-08-18T12:31:47.637Z",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "publicUrl": "/media/football/clubs/1041/logo-128.webp",
+      "width": 128,
+      "height": 128
+    },
+    "medium": {
+      "size": 256,
+      "publicUrl": "/media/football/clubs/1041/logo-256.webp",
+      "width": 256,
+      "height": 256
+    },
+    "large": {
+      "size": 512,
+      "publicUrl": "/media/football/clubs/1041/logo-512.webp",
+      "width": 512,
+      "height": 512
+    }
+  },
+  "primaryPublicUrl": "/media/football/clubs/1041/logo.webp",
+  "createdAt": "2026-08-18T12:31:47.637Z",
+  "updatedAt": "2026-08-18T12:31:47.637Z"
+}

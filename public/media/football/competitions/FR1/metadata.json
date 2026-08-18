@@ -1,62 +1,41 @@
 {
-  "id": "competition-FR1-competition_logo",
+  "id": "comp-FR1-competition_logo",
   "entityType": "COMPETITION",
   "entityId": "FR1",
   "assetKind": "COMPETITION_LOGO",
   "status": "READY",
   "license": {
-    "licenseType": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "licenseVersion": "1.0",
-    "source": "wikimedia",
-    "provider": "wikimedia",
-    "creator": "FFF / Dragon Rouge Creative",
-    "creatorUrl": null,
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Logo_de_la_Ligue_3.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Logo_de_la_Ligue_3.svg",
-    "attributionText": "Creator: FFF / Dragon Rouge Creative",
-    "verifiedAt": "2026-08-18T11:13:10.265Z",
-    "verificationMethod": "STRICT_METADATA_MATCH"
+    "licenseType": "PDM",
+    "source": "vector_curated",
+    "provider": "vector_curated",
+    "creator": "Ligue 1",
+    "verifiedAt": "2026-08-18T12:31:47.795Z",
+    "verificationMethod": "CURATED_OFFICIAL_MATCH"
   },
-  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Logo_de_la_Ligue_3.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "downloadedAt": "2026-08-18T11:13:10.510Z",
-  "processedAt": "2026-08-18T11:13:10.510Z",
-  "verifiedAt": "2026-08-18T11:13:10.265Z",
-  "sha256Hash": "3e7089a4788d59754ae3d49ab9de5148666ea8389158b419d0ad970e07ac6445",
-  "sourceWidth": 332,
-  "sourceHeight": 500,
-  "sourceMimeType": "image/svg",
+  "downloadedAt": "2026-08-18T12:31:47.795Z",
+  "processedAt": "2026-08-18T12:31:47.795Z",
+  "verifiedAt": "2026-08-18T12:31:47.795Z",
   "variants": {
     "thumb": {
       "size": 128,
-      "relativePath": "football/competitions/FR1/logo-128.webp",
       "publicUrl": "/media/football/competitions/FR1/logo-128.webp",
       "width": 128,
-      "height": 128,
-      "fileSizeBytes": 2200,
-      "mimeType": "image/webp"
+      "height": 128
     },
     "medium": {
       "size": 256,
-      "relativePath": "football/competitions/FR1/logo-256.webp",
       "publicUrl": "/media/football/competitions/FR1/logo-256.webp",
       "width": 256,
-      "height": 256,
-      "fileSizeBytes": 4326,
-      "mimeType": "image/webp"
+      "height": 256
     },
     "large": {
       "size": 512,
-      "relativePath": "football/competitions/FR1/logo-512.webp",
       "publicUrl": "/media/football/competitions/FR1/logo-512.webp",
       "width": 512,
-      "height": 512,
-      "fileSizeBytes": 8788,
-      "mimeType": "image/webp"
+      "height": 512
     }
   },
-  "primaryRelativePath": "football/competitions/FR1/logo.webp",
   "primaryPublicUrl": "/media/football/competitions/FR1/logo.webp",
-  "createdAt": "2026-08-18T11:13:10.510Z",
-  "updatedAt": "2026-08-18T11:13:10.510Z"
+  "createdAt": "2026-08-18T12:31:47.795Z",
+  "updatedAt": "2026-08-18T12:31:47.795Z"
 }

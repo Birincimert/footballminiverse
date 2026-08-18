@@ -1,0 +1,58 @@
+{
+  "id": "club-383-club_logo",
+  "entityType": "CLUB",
+  "entityId": "383",
+  "assetKind": "CLUB_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "PSV Eindhoven",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/en/0/05/PSV_Eindhoven.svg",
+    "landingPageUrl": "https://upload.wikimedia.org/wikipedia/en/0/05/PSV_Eindhoven.svg",
+    "attributionText": "Creator: PSV Eindhoven",
+    "verifiedAt": "2026-08-18T12:30:36.050Z",
+    "verificationMethod": "CURATED_OFFICIAL_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/en/0/05/PSV_Eindhoven.svg",
+  "downloadedAt": "2026-08-18T12:30:36.050Z",
+  "processedAt": "2026-08-18T12:30:36.050Z",
+  "verifiedAt": "2026-08-18T12:30:36.050Z",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/clubs/383/logo-128.webp",
+      "publicUrl": "/media/football/clubs/383/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 5864,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/clubs/383/logo-256.webp",
+      "publicUrl": "/media/football/clubs/383/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 13874,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/clubs/383/logo-512.webp",
+      "publicUrl": "/media/football/clubs/383/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 30992,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/clubs/383/logo.webp",
+  "primaryPublicUrl": "/media/football/clubs/383/logo.webp",
+  "createdAt": "2026-08-18T12:30:36.050Z",
+  "updatedAt": "2026-08-18T12:30:36.050Z"
+}

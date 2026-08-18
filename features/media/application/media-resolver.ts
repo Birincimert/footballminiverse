@@ -6,6 +6,7 @@
 
 import type { IMediaAssetRegistry } from "../domain/contracts";
 import type { MediaAssetKind, MediaEntityType } from "../domain/value-objects";
+import { getSlugForPlayerId } from "../../football-data/domain/player-id-slug-mapper";
 
 export interface MediaVariantOptions {
   variant?: "thumb" | "medium" | "large";
@@ -28,7 +29,8 @@ export class MediaResolver {
    * Deterministic local public URL pattern helper
    */
   static getLocalPlayerUrl(playerId: string, variant: "thumb" | "medium" | "large" = "medium"): string {
-    const safeId = playerId.replace(/[^a-zA-Z0-9_\-]/g, "_");
+    const mappedSlug = getSlugForPlayerId(playerId);
+    const safeId = (mappedSlug || playerId).replace(/[^a-zA-Z0-9_\-]/g, "_");
     const suffix = variant === "thumb" ? "-128" : variant === "large" ? "-512" : "-256";
     return `/media/football/players/${safeId}/portrait${suffix}.webp`;
   }

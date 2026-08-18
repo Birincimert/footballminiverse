@@ -1,0 +1,41 @@
+{
+  "id": "club-405-club_logo",
+  "entityType": "CLUB",
+  "entityId": "405",
+  "assetKind": "CLUB_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "source": "vector_curated",
+    "provider": "vector_curated",
+    "creator": "Aston Villa FC",
+    "verifiedAt": "2026-08-18T12:31:47.535Z",
+    "verificationMethod": "CURATED_OFFICIAL_MATCH"
+  },
+  "downloadedAt": "2026-08-18T12:31:47.535Z",
+  "processedAt": "2026-08-18T12:31:47.535Z",
+  "verifiedAt": "2026-08-18T12:31:47.535Z",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "publicUrl": "/media/football/clubs/405/logo-128.webp",
+      "width": 128,
+      "height": 128
+    },
+    "medium": {
+      "size": 256,
+      "publicUrl": "/media/football/clubs/405/logo-256.webp",
+      "width": 256,
+      "height": 256
+    },
+    "large": {
+      "size": 512,
+      "publicUrl": "/media/football/clubs/405/logo-512.webp",
+      "width": 512,
+      "height": 512
+    }
+  },
+  "primaryPublicUrl": "/media/football/clubs/405/logo.webp",
+  "createdAt": "2026-08-18T12:31:47.535Z",
+  "updatedAt": "2026-08-18T12:31:47.535Z"
+}

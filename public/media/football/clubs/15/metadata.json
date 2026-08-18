@@ -1,0 +1,58 @@
+{
+  "id": "club-15-club_logo",
+  "entityType": "CLUB",
+  "entityId": "15",
+  "assetKind": "CLUB_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Bayer 04 Leverkusen",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/en/5/59/Bayer_04_Leverkusen_logo.svg",
+    "landingPageUrl": "https://upload.wikimedia.org/wikipedia/en/5/59/Bayer_04_Leverkusen_logo.svg",
+    "attributionText": "Creator: Bayer 04 Leverkusen",
+    "verifiedAt": "2026-08-18T12:30:34.535Z",
+    "verificationMethod": "CURATED_OFFICIAL_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/en/5/59/Bayer_04_Leverkusen_logo.svg",
+  "downloadedAt": "2026-08-18T12:30:34.535Z",
+  "processedAt": "2026-08-18T12:30:34.535Z",
+  "verifiedAt": "2026-08-18T12:30:34.535Z",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/clubs/15/logo-128.webp",
+      "publicUrl": "/media/football/clubs/15/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 7218,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/clubs/15/logo-256.webp",
+      "publicUrl": "/media/football/clubs/15/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 17710,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/clubs/15/logo-512.webp",
+      "publicUrl": "/media/football/clubs/15/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 41056,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/clubs/15/logo.webp",
+  "primaryPublicUrl": "/media/football/clubs/15/logo.webp",
+  "createdAt": "2026-08-18T12:30:34.535Z",
+  "updatedAt": "2026-08-18T12:30:34.535Z"
+}

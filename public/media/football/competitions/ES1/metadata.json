@@ -1,0 +1,58 @@
+{
+  "id": "comp-ES1-competition_logo",
+  "entityType": "COMPETITION",
+  "entityId": "ES1",
+  "assetKind": "COMPETITION_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "LaLiga",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/LaLiga_logo_2023.svg",
+    "landingPageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/LaLiga_logo_2023.svg",
+    "attributionText": "Creator: LaLiga",
+    "verifiedAt": "2026-08-18T12:30:37.250Z",
+    "verificationMethod": "CURATED_OFFICIAL_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/LaLiga_logo_2023.svg",
+  "downloadedAt": "2026-08-18T12:30:37.250Z",
+  "processedAt": "2026-08-18T12:30:37.250Z",
+  "verifiedAt": "2026-08-18T12:30:37.250Z",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/competitions/ES1/logo-128.webp",
+      "publicUrl": "/media/football/competitions/ES1/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 6080,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/competitions/ES1/logo-256.webp",
+      "publicUrl": "/media/football/competitions/ES1/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 14488,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/competitions/ES1/logo-512.webp",
+      "publicUrl": "/media/football/competitions/ES1/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 34502,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/competitions/ES1/logo.webp",
+  "primaryPublicUrl": "/media/football/competitions/ES1/logo.webp",
+  "createdAt": "2026-08-18T12:30:37.250Z",
+  "updatedAt": "2026-08-18T12:30:37.250Z"
+}
