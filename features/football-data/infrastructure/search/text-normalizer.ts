@@ -52,20 +52,22 @@ export function calculatePlayerMatchRank(player: Player, rawQuery: string): Sear
   const query = normalizeSearchText(rawQuery);
   if (!query) return null;
 
+  const fullName = normalizeSearchText(player.fullName);
+  const slug = normalizeSearchText(player.slug);
+  const slugWithSpaces = slug.replace(/[\-_]+/g, " ").trim();
+
   const primaryNames = [
     player.displayName,
     player.knownAs,
     player.lastName,
     player.firstName && player.lastName ? `${player.firstName} ${player.lastName}` : null,
     player.firstName,
+    slugWithSpaces,
   ]
     .filter((n): n is string => Boolean(n))
     .map(normalizeSearchText);
 
-  const fullName = normalizeSearchText(player.fullName);
-  const slug = normalizeSearchText(player.slug);
-
-  const allNames = Array.from(new Set([...primaryNames, fullName, slug].filter(Boolean)));
+  const allNames = Array.from(new Set([...primaryNames, fullName, slug, slugWithSpaces].filter(Boolean)));
   if (allNames.length === 0) return null;
 
   // 1. Exact match against any primary name, knownAs, full name, or slug

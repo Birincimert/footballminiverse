@@ -211,10 +211,14 @@ export class PrismaPlayerRepository implements IPlayerRepository {
         }));
       }
 
+      const rawNorm = normalizeSearchText(trimmed);
+      const slugVariant = rawNorm.replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
       const searchVariants = Array.from(
         new Set([
           trimmed,
-          normalizeSearchText(trimmed),
+          rawNorm,
+          slugVariant,
           trimmed.normalize("NFD").replace(/[\u0300-\u036f]/g, ""),
           trimmed
             .replace(/ç/gi, "c")
@@ -224,103 +228,63 @@ export class PrismaPlayerRepository implements IPlayerRepository {
             .replace(/ö/gi, "o")
             .replace(/ş/gi, "s")
             .replace(/ü/gi, "u"),
+          trimmed
+            .replace(/ç/gi, "c")
+            .replace(/ğ/gi, "g")
+            .replace(/ı/gi, "i")
+            .replace(/İ/g, "i")
+            .replace(/ö/gi, "o")
+            .replace(/ş/gi, "s")
+            .replace(/ü/gi, "u")
+            .replace(/[^a-z0-9]+/gi, "-"),
         ].filter(Boolean))
       );
 
-      // Tier 1 & 2: Prefix Matches across all search variants
-      const prefixOR: Prisma.PlayerWhereInput[] = [];
+      const allSearchOR: Prisma.PlayerWhereInput[] = [];
+
+      if (slugVariant) {
+        allSearchOR.push(
+          { slug: { startsWith: slugVariant, mode: "insensitive" } },
+          { slug: { contains: slugVariant, mode: "insensitive" } }
+        );
+      }
+
       for (const v of searchVariants) {
-        prefixOR.push(
+        allSearchOR.push(
           { displayName: { startsWith: v, mode: "insensitive" } },
           { lastName: { startsWith: v, mode: "insensitive" } },
           { knownAs: { startsWith: v, mode: "insensitive" } },
           { slug: { startsWith: v, mode: "insensitive" } },
           { slug: { contains: v, mode: "insensitive" } },
-          { fullName: { startsWith: v, mode: "insensitive" } }
-        );
-      }
-
-      const prefixWhere: Prisma.PlayerWhereInput = {
-        ...baseWhere,
-        OR: prefixOR,
-      };
-
-      // Tier 3: Token Prefix Matches (Word inside name starts with query, e.g. " Messi", " Ronaldo", " Pedersen")
-      const tokenOR: Prisma.PlayerWhereInput[] = [];
-      for (const v of searchVariants) {
-        tokenOR.push(
+          { fullName: { startsWith: v, mode: "insensitive" } },
           { displayName: { contains: ` ${v}`, mode: "insensitive" } },
           { fullName: { contains: ` ${v}`, mode: "insensitive" } },
           { displayName: { contains: `-${v}`, mode: "insensitive" } },
-          { slug: { contains: `-${v}`, mode: "insensitive" } },
-          { slug: { contains: v, mode: "insensitive" } }
+          { slug: { contains: `-${v}`, mode: "insensitive" } }
         );
+        if (v.length >= 3) {
+          allSearchOR.push({ displayName: { contains: v, mode: "insensitive" } });
+        }
       }
 
-      const tokenWhere: Prisma.PlayerWhereInput = {
+      const combinedWhere: Prisma.PlayerWhereInput = {
         ...baseWhere,
-        OR: tokenOR,
+        OR: allSearchOR,
       };
 
-      // Execute candidate queries with prioritization
-      const [prefixRecords, tokenRecords] = await Promise.all([
-        this.db.player.findMany({
-          where: prefixWhere,
-          include: {
-            nationality: true,
-            playerClubs: { include: { club: true } },
-          },
-          take: 80,
-          orderBy: [{ marketValueEur: "desc" }, { displayName: "asc" }],
-        }),
-        this.db.player.findMany({
-          where: tokenWhere,
-          include: {
-            nationality: true,
-            playerClubs: { include: { club: true } },
-          },
-          take: 80,
-          orderBy: [{ marketValueEur: "desc" }, { displayName: "asc" }],
-        }),
-      ]);
+      const candidateLimit = Math.min(Math.max((limit + offset) * 3, 30), 60);
 
-      // Combine and deduplicate candidates
-      const candidateMap = new Map<string, PrismaPlayerWithRelations>();
-      for (const r of prefixRecords) candidateMap.set(r.id, r);
-      for (const r of tokenRecords) {
-        if (!candidateMap.has(r.id)) candidateMap.set(r.id, r);
-      }
+      const candidateRecords = await this.db.player.findMany({
+        where: combinedWhere,
+        include: {
+          nationality: true,
+          playerClubs: { include: { club: true } },
+        },
+        take: candidateLimit,
+        orderBy: [{ marketValueEur: "desc" }, { displayName: "asc" }],
+      });
 
-      // If we still need more candidates and query is 3+ characters, fetch substring matches
-      if (candidateMap.size < limit + offset + 20 && trimmed.length >= 3) {
-        const subOR: Prisma.PlayerWhereInput[] = [];
-        for (const v of searchVariants) {
-          subOR.push(
-            { displayName: { contains: v, mode: "insensitive" } },
-            { fullName: { contains: v, mode: "insensitive" } },
-            { slug: { contains: v, mode: "insensitive" } }
-          );
-        }
-
-        const substringWhere: Prisma.PlayerWhereInput = {
-          ...baseWhere,
-          OR: subOR,
-        };
-        const subRecords = await this.db.player.findMany({
-          where: substringWhere,
-          include: {
-            nationality: true,
-            playerClubs: { include: { club: true } },
-          },
-          take: 60,
-          orderBy: [{ marketValueEur: "desc" }, { displayName: "asc" }],
-        });
-        for (const r of subRecords) {
-          if (!candidateMap.has(r.id)) candidateMap.set(r.id, r);
-        }
-      }
-
-      const players = Array.from(candidateMap.values()).map((r) => this.mapPrismaPlayer(r));
+      const players = candidateRecords.map((r) => this.mapPrismaPlayer(r));
 
       if (players.length === 0 && this.fallbackRepo) {
         return this.fallbackRepo.search(query, options);
