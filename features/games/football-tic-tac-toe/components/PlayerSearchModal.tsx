@@ -104,7 +104,7 @@ export function PlayerSearchModal({
                 fullName: p.fullName || p.displayName || "",
                 displayName: p.displayName || p.fullName || "",
                 slug: p.slug || "",
-                avatarUrl: p.avatarUrl,
+                avatarUrl: p.avatarUrl || item.avatarUrl || (item.media as Record<string, unknown>)?.url as string || (p as Record<string, unknown>).imageUrl as string || null,
                 avatarInitial: (p.displayName || p.fullName || "FB").slice(0, 2).toUpperCase(),
                 nationality: {
                   id: p.nationality?.id || p.nationalityId || "unknown",

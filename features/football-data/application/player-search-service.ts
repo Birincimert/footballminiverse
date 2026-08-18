@@ -21,6 +21,7 @@ export interface PlayerSearchDto {
   positionCategory: string;
   specificPosition: string;
   nationalityId: string;
+  avatarUrl?: string | null;
   nationality?: {
     id: string;
     name: string;
@@ -74,6 +75,7 @@ export class FootballPlayerSearchService {
         positionCategory: p.positionCategory,
         specificPosition: p.specificPosition || p.positionCategory,
         nationalityId: p.nationalityId,
+        avatarUrl: p.avatarUrl,
         nationality: p.nationality
           ? {
               id: p.nationality.id,
