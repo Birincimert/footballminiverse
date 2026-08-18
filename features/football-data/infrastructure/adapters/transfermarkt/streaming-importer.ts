@@ -19,6 +19,11 @@ import {
   normalizePreferredFoot,
   normalizeSpecificPosition,
 } from "./mapper";
+import {
+  CANONICAL_COUNTRIES,
+  COUNTRY_BY_ID,
+  resolveCanonicalCountry,
+} from "../../../domain/country-catalog";
 
 export interface IngestionStats {
   competitions: number;
@@ -306,25 +311,11 @@ export class StreamingTransfermarktImporter {
       const fallbackCountryId = "unknown";
       countryRows.push([fallbackCountryId, "Unknown Country", "XX", "🌐", null, "Unknown", "Unknown", now, now]);
       knownCountryIds.add(fallbackCountryId);
-      const usedCountryCodes = new Set<string>();
-      usedCountryCodes.add("XX");
 
-      await this.iterateCsvGz(join(dirPath, "countries.csv.gz"), (r) => {
-        const id = String(r.country_id || r.id).trim();
-        const name = r.name ? r.name.trim() : `Country ${id}`;
-        let code = r.code ? r.code.trim().toUpperCase() : `C${id}`;
-        if (code.length < 2) code = id.padEnd(2, "X").toUpperCase();
-        if (usedCountryCodes.has(code)) {
-          code = `C${id}`;
-        }
-        usedCountryCodes.add(code);
-        const emoji = r.flag_emoji || "🌐";
-        const continent = r.continent || null;
-        const subContinent = r.sub_continent || null;
-
-        countryRows.push([id, name, code, emoji, null, continent, subContinent, now, now]);
-        knownCountryIds.add(id);
-      });
+      for (const c of CANONICAL_COUNTRIES) {
+        countryRows.push([c.id, c.name, c.code, c.flagEmoji, null, c.continent || "Unknown", "Unknown", now, now]);
+        knownCountryIds.add(c.id);
+      }
 
       await this.batchInsert(
         "countries",
@@ -334,7 +325,7 @@ export class StreamingTransfermarktImporter {
         true
       );
       stats.countries = countryRows.length;
-      console.log(`   ✅ Ingested ${stats.countries} countries.`);
+      console.log(`   ✅ Ingested ${stats.countries} canonical countries.`);
 
       // 2. Competitions
       console.log(`🏆 Step 2/14: Ingesting Competitions...`);
@@ -545,10 +536,8 @@ export class StreamingTransfermarktImporter {
         const cityOfBirth = r.city_of_birth || null;
 
         // Nationality mapping
-        let nationalityId = fallbackCountryId;
-        if (r.country_of_citizenship && knownCountryIds.has(r.country_of_citizenship)) {
-          nationalityId = r.country_of_citizenship;
-        }
+        const resolvedCountry = resolveCanonicalCountry(r.country_of_citizenship || r.country_of_birth);
+        const nationalityId = COUNTRY_BY_ID.has(resolvedCountry.id) ? resolvedCountry.id : fallbackCountryId;
 
         const heightCm = r.height_in_cm ? parseInt(r.height_in_cm, 10) || null : null;
         const preferredFoot = normalizePreferredFoot(r.foot);

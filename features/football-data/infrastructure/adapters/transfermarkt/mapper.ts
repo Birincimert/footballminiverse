@@ -83,8 +83,10 @@ export function normalizePositionCategory(rawPosition: string): PositionCategory
  * Normalizes specific position details
  */
 export function normalizeSpecificPosition(rawPosition: string, subPosition?: string | null): SpecificPosition | string {
-  const candidate = (subPosition || rawPosition).toLowerCase();
+  const raw = (subPosition || rawPosition || "").trim();
+  const candidate = raw.toLowerCase();
 
+  if (!candidate || candidate === "missing" || candidate === "unknown") return "Midfielder";
   if (candidate.includes("goalkeeper") || candidate.includes("torwart")) return "Goalkeeper";
   if (candidate.includes("centre-back") || candidate.includes("center back") || candidate.includes("innenverteidiger")) return "Centre-Back";
   if (candidate.includes("left-back") || candidate.includes("linker verteidiger")) return "Left-Back";
@@ -97,7 +99,7 @@ export function normalizeSpecificPosition(rawPosition: string, subPosition?: str
   if (candidate.includes("second striker") || candidate.includes("hängende spitze")) return "Second Striker";
   if (candidate.includes("centre-forward") || candidate.includes("center forward") || candidate.includes("mittelstürmer") || candidate.includes("striker")) return "Centre-Forward";
 
-  return rawPosition.trim();
+  return raw;
 }
 
 /**

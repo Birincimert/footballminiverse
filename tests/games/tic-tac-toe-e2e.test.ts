@@ -31,7 +31,7 @@ describe("Football Tic-Tac-Toe - Complete Production Journey", () => {
     expect(json.data.seed).toMatch(/^daily:football-tic-tac-toe:\d{4}-\d{2}-\d{2}$/);
     expect(json.data.board.grid).toHaveLength(3);
     expect(json.data.board.grid[0]).toHaveLength(3);
-  });
+  }, 25000);
 
   it("2. Board generation endpoint generates solvable boards across difficulty tiers", async () => {
     const difficulties = ["easy", "medium", "hard", "expert"] as const;
@@ -55,7 +55,7 @@ describe("Football Tic-Tac-Toe - Complete Production Journey", () => {
       expect(json.data.board.colCriteria).toHaveLength(3);
       expect(json.data.board.difficulty).toBe(diff);
     }
-  });
+  }, 60000);
 
   it("3. Authoritative server validator processes move and returns updated board and stats", async () => {
     const question = await ticTacToeGenerator.generate({

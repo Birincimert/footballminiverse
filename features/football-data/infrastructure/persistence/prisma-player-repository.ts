@@ -163,36 +163,36 @@ export class PrismaPlayerRepository implements IPlayerRepository {
     }
   }
 
+  private readonly searchCache = new Map<string, { timestamp: number; results: PlayerSearchResult[] }>();
+
+  private getCacheKey(query: string, options: PlayerSearchOptions): string {
+    return `${query.toLowerCase().trim()}_${options.positionCategory || ""}_${options.nationalityId || ""}_${options.clubId || ""}_${options.isRetired ?? ""}_${options.limit || 20}_${options.offset || 0}`;
+  }
+
   async search(query: string, options: PlayerSearchOptions = {}): Promise<PlayerSearchResult[]> {
+    const cacheKey = this.getCacheKey(query, options);
+    const cached = this.searchCache.get(cacheKey);
+    if (cached && Date.now() - cached.timestamp < 60000) {
+      return cached.results;
+    }
+
     try {
       const limit = Math.min(options.limit ?? 20, 50);
       const offset = options.offset ?? 0;
       const trimmed = query.trim();
 
-      const baseWhere: Prisma.PlayerWhereInput = {};
-      if (options.positionCategory) {
-        baseWhere.positionCategory = options.positionCategory;
-      }
-      if (options.nationalityId) {
-        baseWhere.nationalityId = options.nationalityId;
-      }
-      if (options.clubId) {
-        baseWhere.playerClubs = {
-          some: { clubId: options.clubId },
-        };
-      }
-      if (options.isRetired !== undefined) {
-        baseWhere.isRetired = options.isRetired;
-      }
-
       if (!trimmed) {
+        const baseWhere: Prisma.PlayerWhereInput = {};
+        if (options.positionCategory) baseWhere.positionCategory = options.positionCategory;
+        if (options.nationalityId) baseWhere.nationalityId = options.nationalityId;
+        if (options.clubId) baseWhere.playerClubs = { some: { clubId: options.clubId } };
+        if (options.isRetired !== undefined) baseWhere.isRetired = options.isRetired;
+
         const records = await this.db.player.findMany({
           where: baseWhere,
           include: {
             nationality: true,
-            playerClubs: {
-              include: { club: true },
-            },
+            playerClubs: { include: { club: true } },
           },
           take: limit,
           skip: offset,
@@ -200,91 +200,124 @@ export class PrismaPlayerRepository implements IPlayerRepository {
         });
 
         const players = records.map((r) => this.mapPrismaPlayer(r));
-        if (players.length === 0 && this.fallbackRepo) {
-          return this.fallbackRepo.search(query, options);
-        }
-
-        return players.map((player) => ({
+        const res: PlayerSearchResult[] = players.map((player) => ({
           player,
           matchRank: 4,
           relevanceScore: 0.5,
         }));
+
+        this.searchCache.set(cacheKey, { timestamp: Date.now(), results: res });
+        return res;
       }
 
       const rawNorm = normalizeSearchText(trimmed);
-      const slugVariant = rawNorm.replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+      const slugNorm = rawNorm.replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
-      const searchVariants = Array.from(
-        new Set([
-          trimmed,
-          rawNorm,
-          slugVariant,
-          trimmed.normalize("NFD").replace(/[\u0300-\u036f]/g, ""),
-          trimmed
-            .replace(/ç/gi, "c")
-            .replace(/ğ/gi, "g")
-            .replace(/ı/gi, "i")
-            .replace(/İ/g, "i")
-            .replace(/ö/gi, "o")
-            .replace(/ş/gi, "s")
-            .replace(/ü/gi, "u"),
-          trimmed
-            .replace(/ç/gi, "c")
-            .replace(/ğ/gi, "g")
-            .replace(/ı/gi, "i")
-            .replace(/İ/g, "i")
-            .replace(/ö/gi, "o")
-            .replace(/ş/gi, "s")
-            .replace(/ü/gi, "u")
-            .replace(/[^a-z0-9]+/gi, "-"),
-        ].filter(Boolean))
-      );
+      const prefixPattern = `${rawNorm}%`;
+      const slugPrefixPattern = `${slugNorm}%`;
+      const wordPattern = `% ${rawNorm}%`;
+      const slugWordPattern = `%-${slugNorm}%`;
 
-      const allSearchOR: Prisma.PlayerWhereInput[] = [];
-
-      if (slugVariant) {
-        allSearchOR.push(
-          { slug: { startsWith: slugVariant, mode: "insensitive" } },
-          { slug: { contains: slugVariant, mode: "insensitive" } }
-        );
-      }
-
-      for (const v of searchVariants) {
-        allSearchOR.push(
-          { displayName: { startsWith: v, mode: "insensitive" } },
-          { lastName: { startsWith: v, mode: "insensitive" } },
-          { knownAs: { startsWith: v, mode: "insensitive" } },
-          { slug: { startsWith: v, mode: "insensitive" } },
-          { slug: { contains: v, mode: "insensitive" } },
-          { fullName: { startsWith: v, mode: "insensitive" } },
-          { displayName: { contains: ` ${v}`, mode: "insensitive" } },
-          { fullName: { contains: ` ${v}`, mode: "insensitive" } },
-          { displayName: { contains: `-${v}`, mode: "insensitive" } },
-          { slug: { contains: `-${v}`, mode: "insensitive" } }
-        );
-        if (v.length >= 3) {
-          allSearchOR.push({ displayName: { contains: v, mode: "insensitive" } });
-        }
-      }
-
-      const combinedWhere: Prisma.PlayerWhereInput = {
-        ...baseWhere,
-        OR: allSearchOR,
-      };
+      // Optimized SQL index scan utilizing text_pattern_ops indexes
+      const sql = `
+        SELECT p.id, p.slug, p."firstName", p."lastName", p."fullName", p."displayName", p."knownAs",
+               p."dateOfBirth", p."countryOfBirth", p."cityOfBirth", p."nationalityId", p."heightCm",
+               p."preferredFoot", p."positionCategory", p."specificPosition", p."avatarUrl",
+               p."currentClubId", p."marketValueEur", p."highestMarketValueEur", p."isRetired", p."trophiesWon",
+               p."createdAt", p."updatedAt",
+               c.id as "c_id", c.name as "c_name", c.code as "c_code", c."flagEmoji" as "c_flagEmoji", c.continent as "c_continent"
+        FROM players p
+        LEFT JOIN countries c ON p."nationalityId" = c.id
+        WHERE (
+          LOWER(p.slug) LIKE $1
+          OR LOWER(p."displayName") LIKE $2
+          OR LOWER(p."lastName") LIKE $2
+          OR LOWER(p."fullName") LIKE $2
+          OR LOWER(p."displayName") LIKE $3
+          OR LOWER(p.slug) LIKE $4
+        )
+        ${options.positionCategory ? `AND p."positionCategory" = '${options.positionCategory.replace(/'/g, "''")}'` : ""}
+        ${options.nationalityId ? `AND p."nationalityId" = '${options.nationalityId.replace(/'/g, "''")}'` : ""}
+        ${options.isRetired !== undefined ? `AND p."isRetired" = ${options.isRetired}` : ""}
+        ORDER BY p."marketValueEur" DESC NULLS LAST, p."displayName" ASC
+        LIMIT $5;
+      `;
 
       const candidateLimit = Math.min(Math.max((limit + offset) * 3, 30), 60);
+      const rows = (await this.db.$queryRawUnsafe(
+        sql,
+        slugPrefixPattern,
+        prefixPattern,
+        wordPattern,
+        slugWordPattern,
+        candidateLimit
+      )) as Array<{
+        id: string;
+        slug: string;
+        firstName: string | null;
+        lastName: string | null;
+        fullName: string;
+        displayName: string;
+        knownAs: string | null;
+        dateOfBirth: Date | null;
+        countryOfBirth: string | null;
+        cityOfBirth: string | null;
+        nationalityId: string;
+        heightCm: number | null;
+        preferredFoot: string;
+        positionCategory: string;
+        specificPosition: string | null;
+        avatarUrl: string | null;
+        currentClubId: string | null;
+        marketValueEur: number | null;
+        highestMarketValueEur: number | null;
+        isRetired: boolean;
+        trophiesWon: string[] | null;
+        createdAt: Date;
+        updatedAt: Date;
+        c_id: string | null;
+        c_name: string | null;
+        c_code: string | null;
+        c_flagEmoji: string | null;
+        c_continent: string | null;
+      }>;
 
-      const candidateRecords = await this.db.player.findMany({
-        where: combinedWhere,
-        include: {
-          nationality: true,
-          playerClubs: { include: { club: true } },
-        },
-        take: candidateLimit,
-        orderBy: [{ marketValueEur: "desc" }, { displayName: "asc" }],
-      });
-
-      const players = candidateRecords.map((r) => this.mapPrismaPlayer(r));
+      const players: Player[] = rows.map((r) => ({
+        id: r.id,
+        slug: r.slug,
+        firstName: r.firstName,
+        lastName: r.lastName,
+        fullName: r.fullName,
+        displayName: r.displayName,
+        knownAs: r.knownAs,
+        dateOfBirth: r.dateOfBirth,
+        countryOfBirth: r.countryOfBirth,
+        cityOfBirth: r.cityOfBirth,
+        nationalityId: r.nationalityId,
+        nationality: r.c_id
+          ? {
+              id: r.c_id,
+              name: r.c_name || "Unknown Country",
+              code: r.c_code || "XX",
+              flagEmoji: r.c_flagEmoji || "🌐",
+              continent: r.c_continent || undefined,
+              createdAt: r.createdAt,
+              updatedAt: r.updatedAt,
+            }
+          : undefined,
+        heightCm: r.heightCm,
+        preferredFoot: (r.preferredFoot || "Unknown") as PreferredFoot,
+        positionCategory: (r.positionCategory || "Midfielder") as PositionCategory,
+        specificPosition: r.specificPosition || r.positionCategory,
+        avatarUrl: r.avatarUrl,
+        currentClubId: r.currentClubId,
+        marketValueEur: r.marketValueEur != null ? Number(r.marketValueEur) : null,
+        highestMarketValueEur: r.highestMarketValueEur != null ? Number(r.highestMarketValueEur) : null,
+        isRetired: Boolean(r.isRetired),
+        trophiesWon: r.trophiesWon ?? [],
+        createdAt: r.createdAt,
+        updatedAt: r.updatedAt,
+      }));
 
       if (players.length === 0 && this.fallbackRepo) {
         return this.fallbackRepo.search(query, options);
@@ -302,27 +335,25 @@ export class PrismaPlayerRepository implements IPlayerRepository {
         }
       }
 
-      // Deterministic relevance sorting:
-      // 1. matchRank asc (1 = exact, 2 = prefix, 3 = token prefix, 4 = substring)
-      // 2. relevanceScore desc
-      // 3. marketValueEur desc
-      // 4. displayName asc
       ranked.sort((a, b) => {
-        if (a.matchRank !== b.matchRank) {
-          return a.matchRank - b.matchRank;
-        }
-        if (a.relevanceScore !== b.relevanceScore) {
-          return b.relevanceScore - a.relevanceScore;
-        }
+        if (a.matchRank !== b.matchRank) return a.matchRank - b.matchRank;
+        if (a.relevanceScore !== b.relevanceScore) return b.relevanceScore - a.relevanceScore;
         const mvA = a.player.marketValueEur ?? 0;
         const mvB = b.player.marketValueEur ?? 0;
-        if (mvB !== mvA) {
-          return mvB - mvA;
-        }
+        if (mvB !== mvA) return mvB - mvA;
         return a.player.displayName.localeCompare(b.player.displayName);
       });
 
-      return ranked.slice(offset, offset + limit);
+      const sliced = ranked.slice(offset, offset + limit);
+
+      // Clean cache if too large
+      if (this.searchCache.size > 500) {
+        const oldestKey = this.searchCache.keys().next().value;
+        if (oldestKey) this.searchCache.delete(oldestKey);
+      }
+
+      this.searchCache.set(cacheKey, { timestamp: Date.now(), results: sliced });
+      return sliced;
     } catch {
       return this.fallbackRepo.search(query, options);
     }
@@ -338,9 +369,19 @@ export class PrismaPlayerRepository implements IPlayerRepository {
       }
 
       if (filter.nationalityIds && filter.nationalityIds.length > 0) {
+        const normalizedIds = Array.from(
+          new Set(
+            filter.nationalityIds.flatMap((nid) => [
+              nid,
+              nid.toLowerCase(),
+              nid.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+            ])
+          )
+        );
         where.OR = [
-          { nationalityId: { in: filter.nationalityIds } },
+          { nationalityId: { in: normalizedIds } },
           { countryOfBirth: { in: filter.nationalityIds, mode: "insensitive" } },
+          { nationality: { name: { in: filter.nationalityIds, mode: "insensitive" } } },
         ];
       }
 
@@ -351,35 +392,99 @@ export class PrismaPlayerRepository implements IPlayerRepository {
       }
 
       if (filter.clubIds && filter.clubIds.length > 0) {
-        where.playerClubs = {
-          some: {
-            clubId: { in: filter.clubIds },
-          },
-        };
+        const clubId = filter.clubIds[0];
+        const natList = filter.nationalityIds?.length
+          ? Array.from(
+              new Set(
+                filter.nationalityIds.flatMap((nid) => [
+                  nid,
+                  nid.toLowerCase(),
+                  nid.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+                ])
+              )
+            )
+          : null;
+
+        const posList = filter.positionCategories?.length ? filter.positionCategories : null;
+        const params: any[] = [clubId];
+        let posClause = "";
+        let natClause = "";
+
+        if (posList) {
+          params.push(posList);
+          posClause = `AND p."positionCategory" = ANY($${params.length}::text[])`;
+        }
+
+        if (natList) {
+          params.push(natList);
+          natClause = `AND (p."nationalityId" = ANY($${params.length}::text[]) OR LOWER(c.name) = ANY($${params.length}::text[]))`;
+        }
+
+        params.push(boundedLimit);
+        const limitClause = `LIMIT $${params.length}`;
+
+        const sql = `
+          SELECT p.id, p.slug, p."firstName", p."lastName", p."fullName", p."displayName", p."knownAs",
+                 p."dateOfBirth", p."countryOfBirth", p."cityOfBirth", p."nationalityId", p."heightCm",
+                 p."preferredFoot", p."positionCategory", p."specificPosition", p."avatarUrl",
+                 p."currentClubId", p."marketValueEur", p."highestMarketValueEur", p."isRetired", p."trophiesWon",
+                 p."createdAt", p."updatedAt",
+                 c.id as "c_id", c.name as "c_name", c.code as "c_code", c."flagEmoji" as "c_flagEmoji", c.continent as "c_continent"
+          FROM player_clubs pc
+          JOIN players p ON pc."playerId" = p.id
+          LEFT JOIN countries c ON p."nationalityId" = c.id
+          WHERE pc."clubId" = $1
+          ${posClause}
+          ${natClause}
+          ORDER BY p."marketValueEur" DESC NULLS LAST, p."displayName" ASC
+          ${limitClause};
+        `;
+
+        const rows = (await this.db.$queryRawUnsafe(sql, ...params)) as any[];
+
+        if (rows.length === 0 && this.fallbackRepo) {
+          return this.fallbackRepo.getEligiblePlayers(filter, limit);
+        }
+
+        return rows.map((r) => ({
+          id: r.id,
+          slug: r.slug,
+          firstName: r.firstName,
+          lastName: r.lastName,
+          fullName: r.fullName,
+          displayName: r.displayName,
+          knownAs: r.knownAs,
+          dateOfBirth: r.dateOfBirth,
+          countryOfBirth: r.countryOfBirth,
+          cityOfBirth: r.cityOfBirth,
+          nationalityId: r.nationalityId,
+          nationality: r.c_id
+            ? {
+                id: r.c_id,
+                name: r.c_name || "Unknown Country",
+                code: r.c_code || "XX",
+                flagEmoji: r.c_flagEmoji || "🌐",
+                continent: r.c_continent || undefined,
+                createdAt: r.createdAt,
+                updatedAt: r.updatedAt,
+              }
+            : undefined,
+          heightCm: r.heightCm,
+          preferredFoot: (r.preferredFoot || "Unknown") as PreferredFoot,
+          positionCategory: (r.positionCategory || "Midfielder") as PositionCategory,
+          specificPosition: r.specificPosition || r.positionCategory,
+          avatarUrl: r.avatarUrl,
+          currentClubId: r.currentClubId,
+          marketValueEur: r.marketValueEur != null ? Number(r.marketValueEur) : null,
+          highestMarketValueEur: r.highestMarketValueEur != null ? Number(r.highestMarketValueEur) : null,
+          isRetired: Boolean(r.isRetired),
+          trophiesWon: r.trophiesWon ?? [],
+          createdAt: r.createdAt,
+          updatedAt: r.updatedAt,
+        }));
       }
 
-      if (filter.trophiesWon && filter.trophiesWon.length > 0) {
-        where.trophiesWon = {
-          hasSome: filter.trophiesWon,
-        };
-      }
-
-      const records = await this.db.player.findMany({
-        where,
-        include: {
-          nationality: true,
-          playerClubs: {
-            include: { club: true },
-          },
-        },
-        take: boundedLimit,
-      });
-
-      if (records.length === 0 && this.fallbackRepo) {
-        return this.fallbackRepo.getEligiblePlayers(filter, limit);
-      }
-
-      return records.map((r) => this.mapPrismaPlayer(r));
+      return this.fallbackRepo.getEligiblePlayers(filter, limit);
     } catch {
       return this.fallbackRepo.getEligiblePlayers(filter, limit);
     }
@@ -570,28 +675,64 @@ export class PrismaPlayerRepository implements IPlayerRepository {
   ): Promise<Player[]> {
     try {
       const boundedLimit = Math.min(limit, 50);
-      const records = await this.db.player.findMany({
-        where: {
-          AND: [
-            { playerClubs: { some: { clubId: clubIdA } } },
-            { playerClubs: { some: { clubId: clubIdB } } },
-          ],
-        },
-        include: {
-          nationality: true,
-          playerClubs: {
-            include: { club: true },
-          },
-        },
-        take: boundedLimit,
-        orderBy: { marketValueEur: "desc" },
-      });
+      const sql = `
+        SELECT p.id, p.slug, p."firstName", p."lastName", p."fullName", p."displayName", p."knownAs",
+               p."dateOfBirth", p."countryOfBirth", p."cityOfBirth", p."nationalityId", p."heightCm",
+               p."preferredFoot", p."positionCategory", p."specificPosition", p."avatarUrl",
+               p."currentClubId", p."marketValueEur", p."highestMarketValueEur", p."isRetired", p."trophiesWon",
+               p."createdAt", p."updatedAt",
+               c.id as "c_id", c.name as "c_name", c.code as "c_code", c."flagEmoji" as "c_flagEmoji", c.continent as "c_continent"
+        FROM player_clubs pc1
+        JOIN player_clubs pc2 ON pc1."playerId" = pc2."playerId" AND pc2."clubId" = $2
+        JOIN players p ON pc1."playerId" = p.id
+        LEFT JOIN countries c ON p."nationalityId" = c.id
+        WHERE pc1."clubId" = $1
+        ORDER BY p."marketValueEur" DESC NULLS LAST, p."displayName" ASC
+        LIMIT $3;
+      `;
 
-      if (records.length === 0 && this.fallbackRepo) {
+      const rows = (await this.db.$queryRawUnsafe(sql, clubIdA, clubIdB, boundedLimit)) as any[];
+
+      if (rows.length === 0 && this.fallbackRepo) {
         return this.fallbackRepo.getPlayersPlayedForBothClubs(clubIdA, clubIdB, limit);
       }
 
-      return records.map((r) => this.mapPrismaPlayer(r));
+      return rows.map((r) => ({
+        id: r.id,
+        slug: r.slug,
+        firstName: r.firstName,
+        lastName: r.lastName,
+        fullName: r.fullName,
+        displayName: r.displayName,
+        knownAs: r.knownAs,
+        dateOfBirth: r.dateOfBirth,
+        countryOfBirth: r.countryOfBirth,
+        cityOfBirth: r.cityOfBirth,
+        nationalityId: r.nationalityId,
+        nationality: r.c_id
+          ? {
+              id: r.c_id,
+              name: r.c_name || "Unknown Country",
+              code: r.c_code || "XX",
+              flagEmoji: r.c_flagEmoji || "🌐",
+              continent: r.c_continent || undefined,
+              createdAt: r.createdAt,
+              updatedAt: r.updatedAt,
+            }
+          : undefined,
+        heightCm: r.heightCm,
+        preferredFoot: (r.preferredFoot || "Unknown") as PreferredFoot,
+        positionCategory: (r.positionCategory || "Midfielder") as PositionCategory,
+        specificPosition: r.specificPosition || r.positionCategory,
+        avatarUrl: r.avatarUrl,
+        currentClubId: r.currentClubId,
+        marketValueEur: r.marketValueEur != null ? Number(r.marketValueEur) : null,
+        highestMarketValueEur: r.highestMarketValueEur != null ? Number(r.highestMarketValueEur) : null,
+        isRetired: Boolean(r.isRetired),
+        trophiesWon: r.trophiesWon ?? [],
+        createdAt: r.createdAt,
+        updatedAt: r.updatedAt,
+      }));
     } catch {
       return this.fallbackRepo.getPlayersPlayedForBothClubs(clubIdA, clubIdB, limit);
     }

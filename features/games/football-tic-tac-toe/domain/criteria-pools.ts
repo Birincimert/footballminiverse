@@ -124,7 +124,7 @@ export function getCriteriaPoolForDifficulty(difficulty: GameDifficulty): Criter
     case "easy":
       return {
         rowClubPool: TIER_1_CLUBS,
-        colPool: [...TIER_1_NATIONS.slice(0, 8), ...POSITION_CRITERIA.slice(0, 3), ...TIER_1_CLUBS.slice(0, 6)],
+        colPool: [...TIER_1_NATIONS.slice(0, 8), ...POSITION_CRITERIA.slice(0, 3)],
       };
     case "medium":
       return {
@@ -134,12 +134,12 @@ export function getCriteriaPoolForDifficulty(difficulty: GameDifficulty): Criter
     case "hard":
       return {
         rowClubPool: [...TIER_1_CLUBS, ...TIER_2_CLUBS],
-        colPool: [...TIER_1_CLUBS, ...TIER_2_CLUBS.slice(0, 12), ...TIER_1_NATIONS, ...TIER_2_NATIONS, ...POSITION_CRITERIA],
+        colPool: [...TIER_1_NATIONS, ...TIER_2_NATIONS, ...POSITION_CRITERIA, ...COMPETITION_CRITERIA, ...TIER_1_CLUBS.slice(0, 5)],
       };
     case "expert":
       return {
         rowClubPool: [...TIER_2_CLUBS, ...TIER_1_CLUBS],
-        colPool: [...TIER_2_CLUBS, ...TIER_2_NATIONS, ...POSITION_CRITERIA],
+        colPool: [...TIER_2_NATIONS, ...TIER_1_NATIONS, ...POSITION_CRITERIA, ...COMPETITION_CRITERIA, ...TIER_2_CLUBS.slice(0, 5)],
       };
     default:
       return {

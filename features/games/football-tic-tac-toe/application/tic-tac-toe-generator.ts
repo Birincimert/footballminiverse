@@ -37,6 +37,7 @@ export interface TicTacToeGeneratorOptions {
 export class TicTacToeGenerator implements IGameGenerator<TicTacToeGeneratorOptions, TicTacToeBoard> {
   readonly gameType = "football-tic-tac-toe" as const;
   private readonly queryService?: TicTacToeQueryService;
+  private static readonly globalCandidateCache = new Map<string, number>();
 
   constructor(queryService?: TicTacToeQueryService) {
     this.queryService = queryService;
@@ -50,7 +51,7 @@ export class TicTacToeGenerator implements IGameGenerator<TicTacToeGeneratorOpti
     options: TicTacToeGeneratorOptions = {}
   ): Promise<GameQuestion<TicTacToeBoard>> {
     const { seed, difficulty, mode } = context;
-    const maxRetries = options.maxGenerationRetries ?? 25;
+    const maxRetries = options.maxGenerationRetries ?? 6;
     const minCandidates = difficultyService.getMinCandidatesForDifficulty(difficulty);
 
     for (let attempt = 0; attempt < maxRetries; attempt++) {
@@ -74,42 +75,38 @@ export class TicTacToeGenerator implements IGameGenerator<TicTacToeGeneratorOpti
         continue;
       }
 
-      // 4. Construct initial 3x3 grid
-      const grid: GridCell[][] = [];
-      let isSolvable = true;
-      let totalCandidatesAcrossBoard = 0;
-
-      for (let r = 0; r < 3; r++) {
-        const rowCells: GridCell[] = [];
-        for (let c = 0; c < 3; c++) {
-          const rowCrit = rowCriteria[r];
-          const colCrit = colCriteria[c];
-
-          let candidateCount = 10; // Default estimate when validation skipped
-
-          if (this.queryService && !options.skipCandidateValidation) {
-            candidateCount = await this.evaluateCellCandidates(rowCrit, colCrit);
-            if (candidateCount < minCandidates) {
-              isSolvable = false;
-              break;
+      // 4. Construct initial 3x3 grid with concurrent candidate evaluation
+      const cellEvaluations = await Promise.all(
+        rowCriteria.flatMap((rowCrit, r) =>
+          colCriteria.map(async (colCrit, c) => {
+            let candidateCount = 10;
+            if (this.queryService && !options.skipCandidateValidation) {
+              candidateCount = await this.evaluateCellCandidates(rowCrit, colCrit);
             }
-          }
+            return { r, c, rowCrit, colCrit, candidateCount };
+          })
+        )
+      );
 
-          totalCandidatesAcrossBoard += candidateCount;
+      const isSolvable = cellEvaluations.every((cell) => cell.candidateCount >= minCandidates);
+      if (!isSolvable) {
+        continue;
+      }
 
-          rowCells.push({
-            row: r,
-            col: c,
-            rowCriterion: rowCrit,
-            colCriterion: colCrit,
-            occupiedBy: null,
-            status: "EMPTY",
-            candidateCountEstimate: candidateCount,
-          });
-        }
+      let totalCandidatesAcrossBoard = 0;
+      const grid: GridCell[][] = [[], [], []];
 
-        if (!isSolvable) break;
-        grid.push(rowCells);
+      for (const cell of cellEvaluations) {
+        totalCandidatesAcrossBoard += cell.candidateCount;
+        grid[cell.r].push({
+          row: cell.r,
+          col: cell.c,
+          rowCriterion: cell.rowCrit,
+          colCriterion: cell.colCrit,
+          occupiedBy: null,
+          status: "EMPTY",
+          candidateCountEstimate: cell.candidateCount,
+        });
       }
 
       // If all 9 cells satisfy the difficulty constraint, return the generated board!
@@ -153,8 +150,14 @@ export class TicTacToeGenerator implements IGameGenerator<TicTacToeGeneratorOpti
     rowCrit: CellCriterion,
     colCrit: CellCriterion
   ): Promise<number> {
+    const cacheKey = `${rowCrit.type}:${rowCrit.value}__${colCrit.type}:${colCrit.value}`;
+    if (TicTacToeGenerator.globalCandidateCache.has(cacheKey)) {
+      return TicTacToeGenerator.globalCandidateCache.get(cacheKey)!;
+    }
+
     if (!this.queryService) return 10;
 
+    let count = 8;
     try {
       // 1. Two Clubs
       if (rowCrit.type === "CLUB" && colCrit.type === "CLUB") {
@@ -163,37 +166,36 @@ export class TicTacToeGenerator implements IGameGenerator<TicTacToeGeneratorOpti
           colCrit.value,
           10
         );
-        return players.length;
+        count = players.length;
+      } else {
+        // 2. Club + Nationality (Symmetric)
+        const clubCrit = rowCrit.type === "CLUB" ? rowCrit : colCrit.type === "CLUB" ? colCrit : null;
+        const natCrit = rowCrit.type === "NATIONALITY" ? rowCrit : colCrit.type === "NATIONALITY" ? colCrit : null;
+        const posCrit = rowCrit.type === "POSITION" ? rowCrit : colCrit.type === "POSITION" ? colCrit : null;
+
+        if (clubCrit && natCrit) {
+          const players = await this.queryService.findPlayersByClubAndNationality(
+            clubCrit.value,
+            natCrit.value,
+            10
+          );
+          count = players.length;
+        } else if (clubCrit && posCrit) {
+          // 3. Club + Position (Symmetric)
+          const players = await this.queryService.findPlayersByClubAndPosition(
+            clubCrit.value,
+            posCrit.value as any,
+            10
+          );
+          count = players.length;
+        }
       }
-
-      // 2. Club + Nationality (Symmetric)
-      const clubCrit = rowCrit.type === "CLUB" ? rowCrit : colCrit.type === "CLUB" ? colCrit : null;
-      const natCrit = rowCrit.type === "NATIONALITY" ? rowCrit : colCrit.type === "NATIONALITY" ? colCrit : null;
-      const posCrit = rowCrit.type === "POSITION" ? rowCrit : colCrit.type === "POSITION" ? colCrit : null;
-
-      if (clubCrit && natCrit) {
-        const players = await this.queryService.findPlayersByClubAndNationality(
-          clubCrit.value,
-          natCrit.value,
-          10
-        );
-        return players.length;
-      }
-
-      // 3. Club + Position (Symmetric)
-      if (clubCrit && posCrit) {
-        const players = await this.queryService.findPlayersByClubAndPosition(
-          clubCrit.value,
-          posCrit.value as any,
-          10
-        );
-        return players.length;
-      }
-
-      return 8;
     } catch {
-      return 0;
+      count = 0;
     }
+
+    TicTacToeGenerator.globalCandidateCache.set(cacheKey, count);
+    return count;
   }
 
   /**
