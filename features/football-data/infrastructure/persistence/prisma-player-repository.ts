@@ -738,6 +738,106 @@ export class PrismaPlayerRepository implements IPlayerRepository {
     }
   }
 
+  async getPlayersByClubAndCompetition(
+    clubId: string,
+    competitionId: string,
+    limit: number = 20
+  ): Promise<Player[]> {
+    try {
+      const boundedLimit = Math.min(limit, 50);
+
+      // Check if club is already in this domestic competition
+      const club = await this.db.club.findUnique({
+        where: { id: clubId },
+        select: { domesticCompetitionId: true },
+      });
+
+      let sql = "";
+      let params: any[] = [];
+
+      if (club?.domesticCompetitionId === competitionId) {
+        sql = `
+          SELECT p.id, p.slug, p."firstName", p."lastName", p."fullName", p."displayName", p."knownAs",
+                 p."dateOfBirth", p."countryOfBirth", p."cityOfBirth", p."nationalityId", p."heightCm",
+                 p."preferredFoot", p."positionCategory", p."specificPosition", p."avatarUrl",
+                 p."currentClubId", p."marketValueEur", p."highestMarketValueEur", p."isRetired", p."trophiesWon",
+                 p."createdAt", p."updatedAt",
+                 c.id as "c_id", c.name as "c_name", c.code as "c_code", c."flagEmoji" as "c_flagEmoji", c.continent as "c_continent"
+          FROM player_clubs pc
+          JOIN players p ON pc."playerId" = p.id
+          LEFT JOIN countries c ON p."nationalityId" = c.id
+          WHERE pc."clubId" = $1
+          ORDER BY p."marketValueEur" DESC NULLS LAST, p."displayName" ASC
+          LIMIT $2;
+        `;
+        params = [clubId, boundedLimit];
+      } else {
+        sql = `
+          SELECT p.id, p.slug, p."firstName", p."lastName", p."fullName", p."displayName", p."knownAs",
+                 p."dateOfBirth", p."countryOfBirth", p."cityOfBirth", p."nationalityId", p."heightCm",
+                 p."preferredFoot", p."positionCategory", p."specificPosition", p."avatarUrl",
+                 p."currentClubId", p."marketValueEur", p."highestMarketValueEur", p."isRetired", p."trophiesWon",
+                 p."createdAt", p."updatedAt",
+                 c.id as "c_id", c.name as "c_name", c.code as "c_code", c."flagEmoji" as "c_flagEmoji", c.continent as "c_continent"
+          FROM player_clubs pc1
+          JOIN player_clubs pc2 ON pc1."playerId" = pc2."playerId"
+          JOIN clubs c2 ON pc2."clubId" = c2.id AND c2."domesticCompetitionId" = $2
+          JOIN players p ON pc1."playerId" = p.id
+          LEFT JOIN countries c ON p."nationalityId" = c.id
+          WHERE pc1."clubId" = $1
+          ORDER BY p."marketValueEur" DESC NULLS LAST, p."displayName" ASC
+          LIMIT $3;
+        `;
+        params = [clubId, competitionId, boundedLimit];
+      }
+
+      const rows = (await this.db.$queryRawUnsafe(sql, ...params)) as any[];
+
+      if (rows.length === 0 && this.fallbackRepo) {
+        return this.fallbackRepo.getPlayersByClubAndCompetition(clubId, competitionId, limit);
+      }
+
+      return rows.map((r) => ({
+        id: r.id,
+        slug: r.slug,
+        firstName: r.firstName,
+        lastName: r.lastName,
+        fullName: r.fullName,
+        displayName: r.displayName,
+        knownAs: r.knownAs,
+        dateOfBirth: r.dateOfBirth,
+        countryOfBirth: r.countryOfBirth,
+        cityOfBirth: r.cityOfBirth,
+        nationalityId: r.nationalityId,
+        nationality: r.c_id
+          ? {
+              id: r.c_id,
+              name: r.c_name || "Unknown Country",
+              code: r.c_code || "XX",
+              flagEmoji: r.c_flagEmoji || "🌐",
+              continent: r.c_continent || undefined,
+              createdAt: r.createdAt,
+              updatedAt: r.updatedAt,
+            }
+          : undefined,
+        heightCm: r.heightCm,
+        preferredFoot: (r.preferredFoot || "Unknown") as PreferredFoot,
+        positionCategory: (r.positionCategory || "Midfielder") as PositionCategory,
+        specificPosition: r.specificPosition || r.positionCategory,
+        avatarUrl: r.avatarUrl,
+        currentClubId: r.currentClubId,
+        marketValueEur: r.marketValueEur != null ? Number(r.marketValueEur) : null,
+        highestMarketValueEur: r.highestMarketValueEur != null ? Number(r.highestMarketValueEur) : null,
+        isRetired: Boolean(r.isRetired),
+        trophiesWon: r.trophiesWon ?? [],
+        createdAt: r.createdAt,
+        updatedAt: r.updatedAt,
+      }));
+    } catch {
+      return this.fallbackRepo.getPlayersByClubAndCompetition(clubId, competitionId, limit);
+    }
+  }
+
   async getPlayersByClub(clubId: string, limit: number = 20, offset: number = 0): Promise<Player[]> {
     try {
       const boundedLimit = Math.min(limit, 50);

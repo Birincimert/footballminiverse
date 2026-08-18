@@ -181,6 +181,6 @@ describe("TicTacToeQueryService (Intersection Engine)", () => {
       clubIdB: "manchester-united",
     });
     expect(invalid.isValid).toBe(false);
-    expect(invalid.reason).toContain("did not play for club");
+    expect(invalid.reason).toMatch(/did not play for club|oynamadı/i);
   });
 });

@@ -188,12 +188,22 @@ export class TicTacToeValidator
     const res: any = {};
     const applyCriterion = (c: CellCriterion) => {
       if (c.type === "CLUB") {
-        if (!res.clubIdA) res.clubIdA = c.value;
-        else res.clubIdB = c.value;
+        if (!res.clubIdA) {
+          res.clubIdA = c.value;
+          res.clubLabelA = c.label;
+        } else {
+          res.clubIdB = c.value;
+          res.clubLabelB = c.label;
+        }
       } else if (c.type === "NATIONALITY") {
         res.nationalityId = c.value;
+        res.nationalityLabel = c.label;
       } else if (c.type === "POSITION") {
         res.positionCategory = c.value;
+        res.positionLabel = c.label;
+      } else if (c.type === "COMPETITION") {
+        res.competitionId = c.value;
+        res.competitionLabel = c.label;
       }
     };
 

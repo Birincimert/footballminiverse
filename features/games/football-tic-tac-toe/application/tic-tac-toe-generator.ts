@@ -51,8 +51,8 @@ export class TicTacToeGenerator implements IGameGenerator<TicTacToeGeneratorOpti
     options: TicTacToeGeneratorOptions = {}
   ): Promise<GameQuestion<TicTacToeBoard>> {
     const { seed, difficulty, mode } = context;
-    const maxRetries = options.maxGenerationRetries ?? 6;
-    const minCandidates = difficultyService.getMinCandidatesForDifficulty(difficulty);
+    const maxRetries = options.maxGenerationRetries ?? 3;
+    const targetMinCandidates = difficultyService.getMinCandidatesForDifficulty(difficulty);
 
     for (let attempt = 0; attempt < maxRetries; attempt++) {
       const currentSeedStr = attempt === 0 ? String(seed) : `${seed}:sub_${attempt}`;
@@ -88,7 +88,8 @@ export class TicTacToeGenerator implements IGameGenerator<TicTacToeGeneratorOpti
         )
       );
 
-      const isSolvable = cellEvaluations.every((cell) => cell.candidateCount >= minCandidates);
+      const effectiveMinCandidates = attempt >= 1 ? 1 : targetMinCandidates;
+      const isSolvable = cellEvaluations.every((cell) => cell.candidateCount >= effectiveMinCandidates);
       if (!isSolvable) {
         continue;
       }
@@ -168,10 +169,11 @@ export class TicTacToeGenerator implements IGameGenerator<TicTacToeGeneratorOpti
         );
         count = players.length;
       } else {
-        // 2. Club + Nationality (Symmetric)
+        // 2. Club + Nationality / Position / Competition (Symmetric)
         const clubCrit = rowCrit.type === "CLUB" ? rowCrit : colCrit.type === "CLUB" ? colCrit : null;
         const natCrit = rowCrit.type === "NATIONALITY" ? rowCrit : colCrit.type === "NATIONALITY" ? colCrit : null;
         const posCrit = rowCrit.type === "POSITION" ? rowCrit : colCrit.type === "POSITION" ? colCrit : null;
+        const compCrit = rowCrit.type === "COMPETITION" ? rowCrit : colCrit.type === "COMPETITION" ? colCrit : null;
 
         if (clubCrit && natCrit) {
           const players = await this.queryService.findPlayersByClubAndNationality(
@@ -185,6 +187,14 @@ export class TicTacToeGenerator implements IGameGenerator<TicTacToeGeneratorOpti
           const players = await this.queryService.findPlayersByClubAndPosition(
             clubCrit.value,
             posCrit.value as any,
+            10
+          );
+          count = players.length;
+        } else if (clubCrit && compCrit) {
+          // 4. Club + Competition (Symmetric)
+          const players = await this.queryService.findPlayersByClubAndCompetition(
+            clubCrit.value,
+            compCrit.value,
             10
           );
           count = players.length;

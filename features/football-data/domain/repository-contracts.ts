@@ -63,6 +63,7 @@ export interface IPlayerRepository {
   getNationalTeamHistory(playerId: string): Promise<PlayerNationalTeamHistory[]>;
   getRandomPlayers(criteria?: RandomPlayerCriteria): Promise<Player[]>;
   getPlayersPlayedForBothClubs(clubIdA: string, clubIdB: string, limit?: number): Promise<Player[]>;
+  getPlayersByClubAndCompetition(clubId: string, competitionId: string, limit?: number): Promise<Player[]>;
   getPlayersByClub(clubId: string, limit?: number, offset?: number): Promise<Player[]>;
   getPlayersByNationality(nationalityId: string, limit?: number, offset?: number): Promise<Player[]>;
   getPlayersByCountry(countryId: string, limit?: number, offset?: number): Promise<Player[]>;

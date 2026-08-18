@@ -203,6 +203,21 @@ export class InMemoryPlayerRepository implements IPlayerRepository {
     return matched.slice(0, boundedLimit);
   }
 
+  async getPlayersByClubAndCompetition(
+    clubId: string,
+    competitionId: string,
+    limit: number = 20
+  ): Promise<Player[]> {
+    const boundedLimit = Math.min(limit, 50);
+    const matched = this.players.filter((p) => {
+      const clubs = p.clubHistory || [];
+      const playedForClub = clubs.some((ch) => ch.clubId === clubId) || p.currentClubId === clubId;
+      const playedInComp = clubs.some((ch) => ch.club?.domesticCompetitionId === competitionId);
+      return playedForClub && playedInComp;
+    });
+    return matched.slice(0, boundedLimit);
+  }
+
   async getPlayersByClub(clubId: string, limit: number = 20, offset: number = 0): Promise<Player[]> {
     const boundedLimit = Math.min(limit, 50);
     const matched = this.players.filter((p) => {

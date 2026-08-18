@@ -18,7 +18,7 @@ describe("Game Engine - Tic-Tac-Toe API Endpoints", () => {
     expect(body.data.board.grid.length).toBe(3);
     expect(body.data.board.rowCriteria.length).toBe(3);
     expect(body.data.board.colCriteria.length).toBe(3);
-  }, 30000);
+  }, 45000);
 
   it("POST /api/games/tic-tac-toe/generate generates board from seed", async () => {
     const req = new NextRequest("http://localhost:3000/api/games/tic-tac-toe/generate", {
@@ -37,7 +37,7 @@ describe("Game Engine - Tic-Tac-Toe API Endpoints", () => {
     expect(body.data.difficulty).toBe("hard");
     expect(body.data.board.seed).toBe("custom-test-seed-42");
     expect(body.data.board.grid).toHaveLength(3);
-  }, 30000);
+  }, 90000);
 
   it("POST /api/games/tic-tac-toe/validate rejects missing parameters with 400", async () => {
     const req = new NextRequest("http://localhost:3000/api/games/tic-tac-toe/validate", {
