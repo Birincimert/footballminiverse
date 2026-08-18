@@ -8,6 +8,7 @@
  *   npx tsx scripts/media-acquire.ts --type curated-countries --provider all
  */
 
+import "dotenv/config";
 import * as fs from "fs/promises";
 import * as path from "path";
 import {
@@ -17,8 +18,8 @@ import {
   TIER_2_NATIONS,
 } from "../features/games/football-tic-tac-toe/domain/criteria-pools";
 import {
+  DualAssetStorage,
   JsonManifestMediaRegistry,
-  LocalFileAssetStorage,
   MediaAcquisitionService,
   MediaIdentityMatcher,
   OpenverseSearchProvider,
@@ -32,7 +33,7 @@ import {
 import { db } from "../server/db/client";
 
 interface CliArgs {
-  type?: "players" | "clubs" | "countries" | "curated-clubs" | "curated-countries" | "all";
+  type?: "players" | "clubs" | "countries" | "competitions" | "curated-clubs" | "curated-countries" | "curated-players" | "all";
   limit?: number;
   offset?: number;
   resume?: boolean;
@@ -83,9 +84,12 @@ async function writeReports(stats: {
   playersStats?: AcquisitionReportStats;
   clubsStats?: AcquisitionReportStats;
   countriesStats?: AcquisitionReportStats;
+  competitionsStats?: AcquisitionReportStats;
 }) {
   const reportsDir = path.resolve(process.cwd(), "media", "reports");
+  const docsMediaDir = path.resolve(process.cwd(), "docs", "media");
   await fs.mkdir(reportsDir, { recursive: true });
+  await fs.mkdir(docsMediaDir, { recursive: true });
 
   const combinedJson = {
     timestamp: new Date().toISOString(),
@@ -110,6 +114,7 @@ async function writeReports(stats: {
 ${stats.playersStats ? `| **Players** | ${stats.playersStats.requestedCount} | ${stats.playersStats.processedCount} | **${stats.playersStats.readyCount}** | ${stats.playersStats.needsReviewCount} | ${stats.playersStats.noLicenseCount} | ${stats.playersStats.failedCount} |` : ""}
 ${stats.clubsStats ? `| **Clubs** | ${stats.clubsStats.requestedCount} | ${stats.clubsStats.processedCount} | **${stats.clubsStats.readyCount}** | ${stats.clubsStats.needsReviewCount} | ${stats.clubsStats.noLicenseCount} | ${stats.clubsStats.failedCount} |` : ""}
 ${stats.countriesStats ? `| **Countries** | ${stats.countriesStats.requestedCount} | ${stats.countriesStats.processedCount} | **${stats.countriesStats.readyCount}** | ${stats.countriesStats.needsReviewCount} | ${stats.countriesStats.noLicenseCount} | ${stats.countriesStats.failedCount} |` : ""}
+${stats.competitionsStats ? `| **Competitions** | ${stats.competitionsStats.requestedCount} | ${stats.competitionsStats.processedCount} | **${stats.competitionsStats.readyCount}** | ${stats.competitionsStats.needsReviewCount} | ${stats.competitionsStats.noLicenseCount} | ${stats.competitionsStats.failedCount} |` : ""}
 
 ## 2. Active Search Providers
 - **Openverse API**: Strict upstream \`license=cc0,pdm\` filter
@@ -123,6 +128,7 @@ ${stats.countriesStats ? `| **Countries** | ${stats.countriesStats.requestedCoun
 `;
 
   await fs.writeFile(path.join(reportsDir, "acquisition-report.md"), mdReport, "utf8");
+  await fs.writeFile(path.join(docsMediaDir, "media-coverage-report.md"), mdReport, "utf8");
 
   // 3. Detailed Coverage Report (JSON & MD)
   const pStats = stats.playersStats;
@@ -263,7 +269,7 @@ async function main() {
   }
   console.log("============================================================\n");
 
-  const storage = new LocalFileAssetStorage();
+  const storage = new DualAssetStorage();
   const registry = new JsonManifestMediaRegistry({ storage, prisma: db });
   const openverseProvider = new OpenverseSearchProvider();
   const wikimediaProvider = new WikimediaCommonsSearchProvider();
@@ -282,7 +288,14 @@ async function main() {
     registry
   );
 
-  const reportData: any = {};
+  interface ReportItemStats {
+    readyCount: number;
+    needsReviewCount: number;
+    noLicenseCount: number;
+    failedCount?: number;
+    results?: unknown[];
+  }
+  const reportData: Record<string, ReportItemStats> = {};
 
   const onProgress = (index: number, total: number, entity: EntityTarget, status: string, message: string) => {
     const icon = status === "READY" ? "✅" : status === "NEEDS_REVIEW" ? "⚠️" : status === "NO_LICENSE_FOUND" ? "⚪" : "❌";
@@ -327,6 +340,27 @@ async function main() {
 
       console.log(`\n--- 🌐 Processing ${countryTargets.length} Curated Countries ---`);
       reportData.countriesStats = await service.acquireBatch(countryTargets, {
+        resume: args.resume,
+        force: args.force,
+        dryRun: args.dryRun,
+        provider: args.provider,
+        onProgress,
+      });
+    } else if (args.type === "curated-players") {
+      console.log("👤 Fetching Curated Tic-Tac-Toe & Fallback Players...");
+      const { CURATED_FALLBACK_PLAYERS } = await import("../features/football-data");
+
+      const playerTargets: EntityTarget[] = CURATED_FALLBACK_PLAYERS.map((p) => ({
+        entityType: "PLAYER",
+        entityId: p.id,
+        name: p.displayName || p.fullName,
+        alternateNames: [p.fullName, p.knownAs || "", p.slug].filter(Boolean),
+        countryName: p.nationality?.name,
+        countryCode: p.nationality?.code,
+      }));
+
+      console.log(`\n--- 👤 Processing ${playerTargets.length} Curated Players ---`);
+      reportData.playersStats = await service.acquireBatch(playerTargets, {
         resume: args.resume,
         force: args.force,
         dryRun: args.dryRun,
@@ -482,7 +516,7 @@ async function main() {
     } else if (args.type === "countries") {
       const countries = await db.country.findMany({
         skip: args.offset || 0,
-        take: args.limit || 30,
+        take: args.limit || 150,
         orderBy: { name: "asc" },
       });
 
@@ -501,6 +535,119 @@ async function main() {
         provider: args.provider,
         onProgress,
       });
+    } else if (args.type === "competitions") {
+      const competitions = await db.competition.findMany({
+        skip: args.offset || 0,
+        take: args.limit || 100,
+        orderBy: { name: "asc" },
+      });
+
+      const compTargets: EntityTarget[] = competitions.map((c) => ({
+        entityType: "COMPETITION",
+        entityId: c.id,
+        name: c.name,
+        countryName: c.countryName || undefined,
+      }));
+
+      console.log(`\n--- 🏆 Processing ${compTargets.length} Competitions ---`);
+      reportData.competitionsStats = await service.acquireBatch(compTargets, {
+        resume: args.resume,
+        force: args.force,
+        dryRun: args.dryRun,
+        provider: args.provider,
+        onProgress,
+      });
+    } else if (args.type === "all") {
+      console.log("🚀 Running Full Production Acquisition Pass across all 4 categories...");
+
+      // 1. Countries (All 125 canonical countries)
+      const allCountries = await db.country.findMany({ orderBy: { name: "asc" } });
+      const countryTargets: EntityTarget[] = allCountries.map((c) => ({
+        entityType: "COUNTRY",
+        entityId: c.code,
+        name: c.name,
+        countryCode: c.code,
+      }));
+      console.log(`\n--- 🌐 Processing ${countryTargets.length} Countries ---`);
+      reportData.countriesStats = await service.acquireBatch(countryTargets, {
+        resume: args.resume,
+        force: args.force,
+        dryRun: args.dryRun,
+        provider: args.provider,
+        onProgress,
+      });
+
+      // 2. Curated & Top Clubs
+      const curatedClubIds = [...TIER_1_CLUBS, ...TIER_2_CLUBS].map((c) => c.value);
+      const topClubs = await db.club.findMany({
+        where: { id: { in: curatedClubIds } },
+        include: { country: true },
+      });
+      const clubTargets: EntityTarget[] = topClubs.map((c) => ({
+        entityType: "CLUB",
+        entityId: c.id,
+        name: c.name,
+        alternateNames: [c.shortName || ""].filter(Boolean),
+        countryName: c.country?.name,
+      }));
+      console.log(`\n--- 🛡️ Processing ${clubTargets.length} Clubs ---`);
+      reportData.clubsStats = await service.acquireBatch(clubTargets, {
+        resume: args.resume,
+        force: args.force,
+        dryRun: args.dryRun,
+        provider: args.provider,
+        onProgress,
+      });
+
+      // 3. Competitions (All 65 canonical competitions)
+      const allComps = await db.competition.findMany({ orderBy: { name: "asc" } });
+      const compTargets: EntityTarget[] = allComps.map((c) => ({
+        entityType: "COMPETITION",
+        entityId: c.id,
+        name: c.name,
+        countryName: c.countryName || undefined,
+      }));
+      console.log(`\n--- 🏆 Processing ${compTargets.length} Competitions ---`);
+      reportData.competitionsStats = await service.acquireBatch(compTargets, {
+        resume: args.resume,
+        force: args.force,
+        dryRun: args.dryRun,
+        provider: args.provider,
+        onProgress,
+      });
+
+      // 4. Prioritized Players (Tier 1 curated + top market value)
+      const topPlayers = await db.player.findMany({
+        where: { marketValueEur: { gt: 0 } },
+        take: args.limit || 100,
+        orderBy: [{ marketValueEur: "desc" }, { id: "asc" }],
+        include: {
+          nationality: true,
+          playerClubs: {
+            where: { isCurrent: true },
+            include: { club: true },
+            take: 1,
+          },
+        },
+      });
+      const playerTargets: EntityTarget[] = topPlayers.map((p) => ({
+        entityType: "PLAYER",
+        entityId: p.id,
+        name: p.displayName || p.fullName,
+        alternateNames: [p.fullName, p.knownAs || ""].filter(Boolean),
+        clubName: p.playerClubs[0]?.club?.name,
+        countryName: p.nationality?.name,
+        countryCode: p.nationality?.code,
+        birthYear: p.dateOfBirth ? new Date(p.dateOfBirth).getFullYear() : undefined,
+      }));
+      console.log(`\n--- 👤 Processing ${playerTargets.length} Players ---`);
+      reportData.playersStats = await service.acquireBatch(playerTargets, {
+        resume: args.resume,
+        force: args.force,
+        dryRun: args.dryRun,
+        provider: args.provider,
+        onProgress,
+      });
     }
 
     await writeReports(reportData);
@@ -510,20 +657,25 @@ async function main() {
     console.log("============================================================");
     if (reportData.playersStats) {
       console.log(
-        `👤 Players:   ${reportData.playersStats.readyCount} Ready / ${reportData.playersStats.needsReviewCount} Needs Review / ${reportData.playersStats.noLicenseCount} No License`
+        `👤 Players:      ${reportData.playersStats.readyCount} Ready / ${reportData.playersStats.needsReviewCount} Needs Review / ${reportData.playersStats.noLicenseCount} No License`
       );
     }
     if (reportData.clubsStats) {
       console.log(
-        `🛡️ Clubs:     ${reportData.clubsStats.readyCount} Ready / ${reportData.clubsStats.needsReviewCount} Needs Review / ${reportData.clubsStats.noLicenseCount} No License`
+        `🛡️ Clubs:        ${reportData.clubsStats.readyCount} Ready / ${reportData.clubsStats.needsReviewCount} Needs Review / ${reportData.clubsStats.noLicenseCount} No License`
       );
     }
     if (reportData.countriesStats) {
       console.log(
-        `🌐 Countries: ${reportData.countriesStats.readyCount} Ready / ${reportData.countriesStats.needsReviewCount} Needs Review / ${reportData.countriesStats.noLicenseCount} No License`
+        `🌐 Countries:    ${reportData.countriesStats.readyCount} Ready / ${reportData.countriesStats.needsReviewCount} Needs Review / ${reportData.countriesStats.noLicenseCount} No License`
       );
     }
-    console.log("\n📄 Reports written to media/reports/acquisition-report.json & .md & coverage-report.json & .md\n");
+    if (reportData.competitionsStats) {
+      console.log(
+        `🏆 Competitions: ${reportData.competitionsStats.readyCount} Ready / ${reportData.competitionsStats.needsReviewCount} Needs Review / ${reportData.competitionsStats.noLicenseCount} No License`
+      );
+    }
+    console.log("\n📄 Reports written to media/reports/ and docs/media/media-coverage-report.md\n");
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : String(err);
     console.error(`❌ Acquisition process error: ${msg}`);

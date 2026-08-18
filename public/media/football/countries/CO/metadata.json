@@ -1,0 +1,62 @@
+{
+  "id": "country-CO-country_flag",
+  "entityType": "COUNTRY",
+  "entityId": "CO",
+  "assetKind": "COUNTRY_FLAG",
+  "status": "READY",
+  "license": {
+    "licenseType": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Wilfredor",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/View_of_H%C3%B4tel_Le_Concorde_in_a_Sunsets_of_Quebec_City_showing_Colombian_flag.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:View_of_H%C3%B4tel_Le_Concorde_in_a_Sunsets_of_Quebec_City_showing_Colombian_flag.jpg",
+    "attributionText": "Creator: Wilfredor",
+    "verifiedAt": "2026-08-18T11:09:34.765Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/View_of_H%C3%B4tel_Le_Concorde_in_a_Sunsets_of_Quebec_City_showing_Colombian_flag.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-18T11:09:36.325Z",
+  "processedAt": "2026-08-18T11:09:36.325Z",
+  "verifiedAt": "2026-08-18T11:09:34.765Z",
+  "sha256Hash": "53c5d78bbff89c8edfad5346926c342e16c6c6aad45092049b3ab92f574369aa",
+  "sourceWidth": 8203,
+  "sourceHeight": 5344,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/countries/CO/flag-128.webp",
+      "publicUrl": "/media/football/countries/CO/flag-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 2276,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/countries/CO/flag-256.webp",
+      "publicUrl": "/media/football/countries/CO/flag-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 7728,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/countries/CO/flag-512.webp",
+      "publicUrl": "/media/football/countries/CO/flag-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 26300,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/countries/CO/flag.webp",
+  "primaryPublicUrl": "/media/football/countries/CO/flag.webp",
+  "createdAt": "2026-08-18T11:09:36.325Z",
+  "updatedAt": "2026-08-18T11:09:36.325Z"
+}

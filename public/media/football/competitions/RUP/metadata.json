@@ -1,0 +1,62 @@
+{
+  "id": "competition-RUP-competition_logo",
+  "entityType": "COMPETITION",
+  "entityId": "RUP",
+  "assetKind": "COMPETITION_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "USSR Post",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/88/The_Soviet_Union_1968_CPA_3643_stamp_%28Football_%2870th_Anniversary_of_Russian_Soccer%29_and_Cup%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:The_Soviet_Union_1968_CPA_3643_stamp_(Football_(70th_Anniversary_of_Russian_Soccer)_and_Cup).png",
+    "attributionText": "Creator: USSR Post",
+    "verifiedAt": "2026-08-18T11:13:41.214Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/88/The_Soviet_Union_1968_CPA_3643_stamp_%28Football_%2870th_Anniversary_of_Russian_Soccer%29_and_Cup%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-18T11:13:42.347Z",
+  "processedAt": "2026-08-18T11:13:42.347Z",
+  "verifiedAt": "2026-08-18T11:13:41.214Z",
+  "sha256Hash": "51f5329a203d55f68dbd9f32b7fdf9f86de540bc50bc771c06ee4d92f99f9945",
+  "sourceWidth": 742,
+  "sourceHeight": 1017,
+  "sourceMimeType": "image/png",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/competitions/RUP/logo-128.webp",
+      "publicUrl": "/media/football/competitions/RUP/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 4210,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/competitions/RUP/logo-256.webp",
+      "publicUrl": "/media/football/competitions/RUP/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 13764,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/competitions/RUP/logo-512.webp",
+      "publicUrl": "/media/football/competitions/RUP/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 52904,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/competitions/RUP/logo.webp",
+  "primaryPublicUrl": "/media/football/competitions/RUP/logo.webp",
+  "createdAt": "2026-08-18T11:13:42.347Z",
+  "updatedAt": "2026-08-18T11:13:42.347Z"
+}

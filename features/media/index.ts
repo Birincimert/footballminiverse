@@ -43,6 +43,8 @@ export { MediaIdentityMatcher } from "./infrastructure/verification/identity-mat
 export { SafeMediaDownloader } from "./infrastructure/downloader/safe-downloader";
 export { SharpMediaProcessor } from "./infrastructure/processor/sharp-media-processor";
 export { LocalFileAssetStorage } from "./infrastructure/storage/local-file-storage";
+export { R2AssetStorage, createAssetStorageFromEnv, type R2StorageConfig } from "./infrastructure/storage/r2-asset-storage";
+export { DualAssetStorage } from "./infrastructure/storage/dual-asset-storage";
 export { JsonManifestMediaRegistry } from "./infrastructure/persistence/json-manifest-media-registry";
 
 // Application layer
@@ -52,4 +54,4 @@ export {
   type AcquisitionReportStats,
   type ProviderCoverageStats,
 } from "./application/media-acquisition-service";
-export { MediaResolver, type MediaVariantOptions } from "./application/media-resolver";
+export { MediaResolver, type MediaVariantOptions, type ResolvedMediaAsset } from "./application/media-resolver";

@@ -96,13 +96,18 @@ export class InMemoryPlayerRepository implements IPlayerRepository {
       }
     }
 
-    // Sort by matchRank ascending (1 is best), then score descending, then displayName
+    // Sort by matchRank ascending (1 is best), then score descending, then marketValueEur desc, then displayName
     matches.sort((a, b) => {
       if (a.matchRank !== b.matchRank) {
         return a.matchRank - b.matchRank;
       }
       if (a.relevanceScore !== b.relevanceScore) {
         return b.relevanceScore - a.relevanceScore;
+      }
+      const mvA = a.player.marketValueEur ?? 0;
+      const mvB = b.player.marketValueEur ?? 0;
+      if (mvB !== mvA) {
+        return mvB - mvA;
       }
       return a.player.displayName.localeCompare(b.player.displayName);
     });
@@ -211,6 +216,10 @@ export class InMemoryPlayerRepository implements IPlayerRepository {
     const boundedLimit = Math.min(limit, 50);
     const matched = this.players.filter((p) => p.nationalityId === nationalityId);
     return matched.slice(offset, offset + boundedLimit);
+  }
+
+  async getPlayersByCountry(countryId: string, limit: number = 20, offset: number = 0): Promise<Player[]> {
+    return this.getPlayersByNationality(countryId, limit, offset);
   }
 
   async getPlayersByCompetition(competitionId: string, limit: number = 20, offset: number = 0): Promise<Player[]> {

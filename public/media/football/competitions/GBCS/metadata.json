@@ -1,0 +1,62 @@
+{
+  "id": "competition-GBCS-competition_logo",
+  "entityType": "COMPETITION",
+  "entityId": "GBCS",
+  "assetKind": "COMPETITION_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Own work",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a5/2009_FA_Community_Shield_-_pre-match_displays.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:2009_FA_Community_Shield_-_pre-match_displays.JPG",
+    "attributionText": "Creator: Own work",
+    "verifiedAt": "2026-08-18T11:11:33.486Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a5/2009_FA_Community_Shield_-_pre-match_displays.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-18T11:11:34.692Z",
+  "processedAt": "2026-08-18T11:11:34.692Z",
+  "verifiedAt": "2026-08-18T11:11:33.486Z",
+  "sha256Hash": "c3ed4f71c20d13ce8eb959065d19d8c16faf6f4e5b25f1c150fa0241c4961f43",
+  "sourceWidth": 2048,
+  "sourceHeight": 1536,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/competitions/GBCS/logo-128.webp",
+      "publicUrl": "/media/football/competitions/GBCS/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 4550,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/competitions/GBCS/logo-256.webp",
+      "publicUrl": "/media/football/competitions/GBCS/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 19276,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/competitions/GBCS/logo-512.webp",
+      "publicUrl": "/media/football/competitions/GBCS/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 76118,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/competitions/GBCS/logo.webp",
+  "primaryPublicUrl": "/media/football/competitions/GBCS/logo.webp",
+  "createdAt": "2026-08-18T11:11:34.692Z",
+  "updatedAt": "2026-08-18T11:11:34.692Z"
+}

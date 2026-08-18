@@ -1,0 +1,62 @@
+{
+  "id": "competition-A1-competition_logo",
+  "entityType": "COMPETITION",
+  "entityId": "A1",
+  "assetKind": "COMPETITION_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "FC Bayern Munich",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f4/FC_Bayern_5_Stars.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:FC_Bayern_5_Stars.png",
+    "attributionText": "Creator: FC Bayern Munich",
+    "verifiedAt": "2026-08-18T11:42:03.993Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f4/FC_Bayern_5_Stars.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-18T11:42:07.412Z",
+  "processedAt": "2026-08-18T11:42:07.412Z",
+  "verifiedAt": "2026-08-18T11:42:03.993Z",
+  "sha256Hash": "d8e3c67b5cc45b2d54caa54cb05da5b7a5577640e297137def0edf04e8bffb4c",
+  "sourceWidth": 2068,
+  "sourceHeight": 1980,
+  "sourceMimeType": "image/png",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/competitions/A1/logo-128.webp",
+      "publicUrl": "https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/competitions/A1/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 10106,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/competitions/A1/logo-256.webp",
+      "publicUrl": "https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/competitions/A1/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 25118,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/competitions/A1/logo-512.webp",
+      "publicUrl": "https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/competitions/A1/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 57688,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/competitions/A1/logo.webp",
+  "primaryPublicUrl": "https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/competitions/A1/logo.webp",
+  "createdAt": "2026-08-18T11:42:07.412Z",
+  "updatedAt": "2026-08-18T11:42:07.412Z"
+}

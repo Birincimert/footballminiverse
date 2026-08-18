@@ -23,7 +23,7 @@ export class SharpMediaProcessor implements IMediaProcessor {
         throw new Error(`Image is too small: ${metadata.width}x${metadata.height}px (minimum 32x32 required)`);
       }
 
-      if (metadata.width > 8192 || metadata.height > 8192) {
+      if (metadata.width > 16384 || metadata.height > 16384) {
         throw new Error(`Image dimensions exceed maximum safe limit: ${metadata.width}x${metadata.height}px`);
       }
 

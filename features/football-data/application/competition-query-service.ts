@@ -40,6 +40,10 @@ export class CompetitionQueryService {
     return this.clubRepo.getByCompetition(competitionId);
   }
 
+  async getClubsByCompetition(competitionId: string): Promise<Club[]> {
+    return this.getCompetitionClubs(competitionId);
+  }
+
   async getCompetitionGames(
     competitionId: string,
     season?: number,

@@ -1,0 +1,62 @@
+{
+  "id": "competition-TR1-competition_logo",
+  "entityType": "COMPETITION",
+  "entityId": "TR1",
+  "assetKind": "COMPETITION_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "SAİT71",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/86/Trendyol_super_lig_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Trendyol_super_lig_logo.svg",
+    "attributionText": "Creator: SAİT71",
+    "verifiedAt": "2026-08-18T11:14:29.825Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/86/Trendyol_super_lig_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-18T11:14:30.053Z",
+  "processedAt": "2026-08-18T11:14:30.053Z",
+  "verifiedAt": "2026-08-18T11:14:29.825Z",
+  "sha256Hash": "81ac4c2c4c2f2b26d5aaaaa58e360bbc4b8a924f7efb07b85328ffee8258a40f",
+  "sourceWidth": 359,
+  "sourceHeight": 417,
+  "sourceMimeType": "image/svg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/competitions/TR1/logo-128.webp",
+      "publicUrl": "/media/football/competitions/TR1/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 2786,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/competitions/TR1/logo-256.webp",
+      "publicUrl": "/media/football/competitions/TR1/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 5964,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/competitions/TR1/logo-512.webp",
+      "publicUrl": "/media/football/competitions/TR1/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 25712,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/competitions/TR1/logo.webp",
+  "primaryPublicUrl": "/media/football/competitions/TR1/logo.webp",
+  "createdAt": "2026-08-18T11:14:30.053Z",
+  "updatedAt": "2026-08-18T11:14:30.053Z"
+}

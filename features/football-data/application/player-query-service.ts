@@ -48,6 +48,11 @@ export class PlayerQueryService {
     return this.playerRepo.getPlayersByNationality(nationalityId, limit, offset);
   }
 
+  async getPlayersByCountry(countryId: string, limit?: number, offset?: number): Promise<Player[]> {
+    if (!countryId) return [];
+    return this.playerRepo.getPlayersByCountry(countryId, limit, offset);
+  }
+
   async getPlayersByCompetition(competitionId: string, limit?: number, offset?: number): Promise<Player[]> {
     if (!competitionId) return [];
     return this.playerRepo.getPlayersByCompetition(competitionId, limit, offset);
@@ -55,5 +60,20 @@ export class PlayerQueryService {
 
   async getEligiblePlayers(filter: PlayerEligibilityFilter, limit?: number): Promise<Player[]> {
     return this.playerRepo.getEligiblePlayers(filter, limit);
+  }
+
+  async getClubHistory(playerId: string) {
+    if (!playerId) return [];
+    return this.playerRepo.getClubHistory(playerId);
+  }
+
+  async getTransfers(playerId: string) {
+    if (!playerId) return [];
+    return this.playerRepo.getTransfers(playerId);
+  }
+
+  async getNationalTeamHistory(playerId: string) {
+    if (!playerId) return [];
+    return this.playerRepo.getNationalTeamHistory(playerId);
   }
 }

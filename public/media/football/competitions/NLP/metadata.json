@@ -1,0 +1,62 @@
+{
+  "id": "competition-NLP-competition_logo",
+  "entityType": "COMPETITION",
+  "entityId": "NLP",
+  "assetKind": "COMPETITION_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Rob Bogaerts for Anefo",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/31/KNVB-bekerfinale_FC_Den_Haag_tegen_Ajax_het_hele_Ajax-team_met_beker%2C_Bestanddeelnr_934-0064.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:KNVB-bekerfinale_FC_Den_Haag_tegen_Ajax_het_hele_Ajax-team_met_beker,_Bestanddeelnr_934-0064.jpg",
+    "attributionText": "Creator: Rob Bogaerts for Anefo",
+    "verifiedAt": "2026-08-18T11:12:47.844Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/31/KNVB-bekerfinale_FC_Den_Haag_tegen_Ajax_het_hele_Ajax-team_met_beker%2C_Bestanddeelnr_934-0064.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-18T11:12:48.573Z",
+  "processedAt": "2026-08-18T11:12:48.573Z",
+  "verifiedAt": "2026-08-18T11:12:47.844Z",
+  "sha256Hash": "b6e642fec06dcb1ce0c50d9ed1f8a42afbc548b5127c368968f738ad9ddd4308",
+  "sourceWidth": 2481,
+  "sourceHeight": 3739,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/competitions/NLP/logo-128.webp",
+      "publicUrl": "/media/football/competitions/NLP/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 2390,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/competitions/NLP/logo-256.webp",
+      "publicUrl": "/media/football/competitions/NLP/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 7804,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/competitions/NLP/logo-512.webp",
+      "publicUrl": "/media/football/competitions/NLP/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 25882,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/competitions/NLP/logo.webp",
+  "primaryPublicUrl": "/media/football/competitions/NLP/logo.webp",
+  "createdAt": "2026-08-18T11:12:48.573Z",
+  "updatedAt": "2026-08-18T11:12:48.573Z"
+}

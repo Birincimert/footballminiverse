@@ -93,6 +93,7 @@ export { GetReleaseStatsUseCase, type PlatformReleaseSummary } from "./applicati
 export { MatchQueryService } from "./application/match-query-service";
 export { MarketValueQueryService } from "./application/market-value-query-service";
 export { PlayerQueryService } from "./application/player-query-service";
+export { FootballPlayerSearchService, type PlayerSearchDto } from "./application/player-search-service";
 export { SearchPlayersUseCase } from "./application/search-players";
 export {
   TicTacToeQueryService,
@@ -127,7 +128,7 @@ export { DatasetValidator, type ValidationResult, type ValidationStats } from ".
 // Infrastructure - Media
 export { MediaService, mediaService } from "./infrastructure/media/media-service";
 
-// Infrastructure - Persistence
+export { CURATED_FALLBACK_PLAYERS } from "./infrastructure/persistence/curated-fallback-data";
 export { InMemoryPlayerRepository } from "./infrastructure/persistence/in-memory-player-repository";
 export { PrismaClubRepository } from "./infrastructure/persistence/prisma-club-repository";
 export { PrismaCompetitionRepository } from "./infrastructure/persistence/prisma-competition-repository";

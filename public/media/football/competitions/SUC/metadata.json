@@ -1,0 +1,62 @@
+{
+  "id": "competition-SUC-competition_logo",
+  "entityType": "COMPETITION",
+  "entityId": "SUC",
+  "assetKind": "COMPETITION_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Unknown authorUnknown author",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/45/Logo_Supercopa_Uruguaya.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Logo_Supercopa_Uruguaya.png",
+    "attributionText": "Creator: Unknown authorUnknown author",
+    "verifiedAt": "2026-08-18T11:14:37.429Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/45/Logo_Supercopa_Uruguaya.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-18T11:14:37.759Z",
+  "processedAt": "2026-08-18T11:14:37.759Z",
+  "verifiedAt": "2026-08-18T11:14:37.429Z",
+  "sha256Hash": "7c55fc5a56b72f0ab210e510874e5ab04e39f6c5957213a44b02f05e03a990c8",
+  "sourceWidth": 276,
+  "sourceHeight": 464,
+  "sourceMimeType": "image/png",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/competitions/SUC/logo-128.webp",
+      "publicUrl": "/media/football/competitions/SUC/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 4912,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/competitions/SUC/logo-256.webp",
+      "publicUrl": "/media/football/competitions/SUC/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 11312,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/competitions/SUC/logo-512.webp",
+      "publicUrl": "/media/football/competitions/SUC/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 17066,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/competitions/SUC/logo.webp",
+  "primaryPublicUrl": "/media/football/competitions/SUC/logo.webp",
+  "createdAt": "2026-08-18T11:14:37.759Z",
+  "updatedAt": "2026-08-18T11:14:37.759Z"
+}

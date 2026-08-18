@@ -1,0 +1,62 @@
+{
+  "id": "competition-AFCN-competition_logo",
+  "entityType": "COMPETITION",
+  "entityId": "AFCN",
+  "assetKind": "COMPETITION_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "GarethTJennings",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/45/2017_Africa_Cup_of_Nations_map.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:2017_Africa_Cup_of_Nations_map.svg",
+    "attributionText": "Creator: GarethTJennings",
+    "verifiedAt": "2026-08-18T11:10:33.682Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/45/2017_Africa_Cup_of_Nations_map.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-18T11:10:44.711Z",
+  "processedAt": "2026-08-18T11:10:44.711Z",
+  "verifiedAt": "2026-08-18T11:10:33.682Z",
+  "sha256Hash": "cfe25e47886c1397b0bb88ef21c5019c2593a6f2e619c28b1eb3abea831318a8",
+  "sourceWidth": 1000,
+  "sourceHeight": 1000,
+  "sourceMimeType": "image/svg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/competitions/AFCN/logo-128.webp",
+      "publicUrl": "/media/football/competitions/AFCN/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 5478,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/competitions/AFCN/logo-256.webp",
+      "publicUrl": "/media/football/competitions/AFCN/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 13330,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/competitions/AFCN/logo-512.webp",
+      "publicUrl": "/media/football/competitions/AFCN/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 30512,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/competitions/AFCN/logo.webp",
+  "primaryPublicUrl": "/media/football/competitions/AFCN/logo.webp",
+  "createdAt": "2026-08-18T11:10:44.711Z",
+  "updatedAt": "2026-08-18T11:10:44.711Z"
+}

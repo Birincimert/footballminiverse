@@ -1,0 +1,62 @@
+{
+  "id": "competition-SA1-competition_logo",
+  "entityType": "COMPETITION",
+  "entityId": "SA1",
+  "assetKind": "COMPETITION_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Saudi Pro League",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/Saudi_Pro_League_Logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Saudi_Pro_League_Logo.svg",
+    "attributionText": "Creator: Saudi Pro League",
+    "verifiedAt": "2026-08-18T11:13:55.103Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/Saudi_Pro_League_Logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-18T11:13:56.054Z",
+  "processedAt": "2026-08-18T11:13:56.054Z",
+  "verifiedAt": "2026-08-18T11:13:55.103Z",
+  "sha256Hash": "d3bb8a768b4ac8c66c75351676fd95f5618cb3876119b03628d3afd7b8bf3ed2",
+  "sourceWidth": 2720,
+  "sourceHeight": 2728,
+  "sourceMimeType": "image/svg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/competitions/SA1/logo-128.webp",
+      "publicUrl": "/media/football/competitions/SA1/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 4966,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/competitions/SA1/logo-256.webp",
+      "publicUrl": "/media/football/competitions/SA1/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 12170,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/competitions/SA1/logo-512.webp",
+      "publicUrl": "/media/football/competitions/SA1/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 23848,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/competitions/SA1/logo.webp",
+  "primaryPublicUrl": "/media/football/competitions/SA1/logo.webp",
+  "createdAt": "2026-08-18T11:13:56.054Z",
+  "updatedAt": "2026-08-18T11:13:56.054Z"
+}

@@ -1,0 +1,62 @@
+{
+  "id": "competition-FRCH-competition_logo",
+  "entityType": "COMPETITION",
+  "entityId": "FRCH",
+  "assetKind": "COMPETITION_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Ligue de Football Professionnel",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/80/Troph%C3%A9e_des_Champions_logo_%282024%29.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Troph%C3%A9e_des_Champions_logo_(2024).svg",
+    "attributionText": "Creator: Ligue de Football Professionnel",
+    "verifiedAt": "2026-08-18T11:15:06.683Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/80/Troph%C3%A9e_des_Champions_logo_%282024%29.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-18T11:15:06.808Z",
+  "processedAt": "2026-08-18T11:15:06.808Z",
+  "verifiedAt": "2026-08-18T11:15:06.683Z",
+  "sha256Hash": "a827b54a089a4f5bd2b65a761ee414f9cdf075ef9a0d982ef893de9fa5fa9e49",
+  "sourceWidth": 215,
+  "sourceHeight": 348,
+  "sourceMimeType": "image/svg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/competitions/FRCH/logo-128.webp",
+      "publicUrl": "/media/football/competitions/FRCH/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 3712,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/competitions/FRCH/logo-256.webp",
+      "publicUrl": "/media/football/competitions/FRCH/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 7256,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/competitions/FRCH/logo-512.webp",
+      "publicUrl": "/media/football/competitions/FRCH/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 34962,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/competitions/FRCH/logo.webp",
+  "primaryPublicUrl": "/media/football/competitions/FRCH/logo.webp",
+  "createdAt": "2026-08-18T11:15:06.808Z",
+  "updatedAt": "2026-08-18T11:15:06.808Z"
+}

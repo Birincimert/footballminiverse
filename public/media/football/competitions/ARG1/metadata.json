@@ -1,0 +1,62 @@
+{
+  "id": "competition-ARG1-competition_logo",
+  "entityType": "COMPETITION",
+  "entityId": "ARG1",
+  "assetKind": "COMPETITION_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Unknown authorUnknown author (presumably for Club Atlético Belgrano)",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Club_Atl%C3%A9tico_Belgrano_2026.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Club_Atl%C3%A9tico_Belgrano_2026.svg",
+    "attributionText": "Creator: Unknown authorUnknown author (presumably for Club Atlético Belgrano)",
+    "verifiedAt": "2026-08-18T11:15:03.830Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Club_Atl%C3%A9tico_Belgrano_2026.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-18T11:15:04.129Z",
+  "processedAt": "2026-08-18T11:15:04.129Z",
+  "verifiedAt": "2026-08-18T11:15:03.830Z",
+  "sha256Hash": "32c7760e16c9e40332a70ca9a0682ca4f41cb9217632067dde1e3633bb40ca65",
+  "sourceWidth": 626,
+  "sourceHeight": 750,
+  "sourceMimeType": "image/svg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/competitions/ARG1/logo-128.webp",
+      "publicUrl": "/media/football/competitions/ARG1/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 5718,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/competitions/ARG1/logo-256.webp",
+      "publicUrl": "/media/football/competitions/ARG1/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 13824,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/competitions/ARG1/logo-512.webp",
+      "publicUrl": "/media/football/competitions/ARG1/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 31402,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/competitions/ARG1/logo.webp",
+  "primaryPublicUrl": "/media/football/competitions/ARG1/logo.webp",
+  "createdAt": "2026-08-18T11:15:04.129Z",
+  "updatedAt": "2026-08-18T11:15:04.129Z"
+}

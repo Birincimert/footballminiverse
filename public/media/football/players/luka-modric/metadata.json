@@ -1,0 +1,62 @@
+{
+  "id": "player-luka-modric-player_portrait",
+  "entityType": "PLAYER",
+  "entityId": "luka-modric",
+  "assetKind": "PLAYER_PORTRAIT",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "flickr",
+    "provider": "flickr",
+    "creator": "bellefox rendezvous",
+    "creatorUrl": "https://www.flickr.com/photos/9107386@N06",
+    "originalUrl": "https://live.staticflickr.com/1809/42544039985_9c68c9839a_b.jpg",
+    "landingPageUrl": "https://www.flickr.com/photos/9107386@N06/42544039985",
+    "attributionText": "Creator: bellefox rendezvous",
+    "verifiedAt": "2026-08-18T11:44:29.032Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://live.staticflickr.com/1809/42544039985_9c68c9839a_b.jpg",
+  "downloadedAt": "2026-08-18T11:44:30.612Z",
+  "processedAt": "2026-08-18T11:44:30.612Z",
+  "verifiedAt": "2026-08-18T11:44:29.032Z",
+  "sha256Hash": "dfedbc8c516a590a822ddb711b3e216b09a4d281cbeb3c24778099997f451564",
+  "sourceWidth": 768,
+  "sourceHeight": 1024,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/players/luka-modric/portrait-128.webp",
+      "publicUrl": "https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/players/luka-modric/portrait-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 4550,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/players/luka-modric/portrait-256.webp",
+      "publicUrl": "https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/players/luka-modric/portrait-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 15214,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/players/luka-modric/portrait-512.webp",
+      "publicUrl": "https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/players/luka-modric/portrait-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 66622,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/players/luka-modric/portrait.webp",
+  "primaryPublicUrl": "https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/players/luka-modric/portrait.webp",
+  "createdAt": "2026-08-18T11:44:30.612Z",
+  "updatedAt": "2026-08-18T11:44:30.612Z"
+}

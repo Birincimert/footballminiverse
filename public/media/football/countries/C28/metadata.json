@@ -1,0 +1,62 @@
+{
+  "id": "country-C28-country_flag",
+  "entityType": "COUNTRY",
+  "entityId": "C28",
+  "assetKind": "COUNTRY_FLAG",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Unknown authorUnknown author",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Pakistan_national_football_team_captain_Murad_Bakhsh_presenting_the_team_to_chief_guests%2C_1969.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Pakistan_national_football_team_captain_Murad_Bakhsh_presenting_the_team_to_chief_guests,_1969.jpg",
+    "attributionText": "Creator: Unknown authorUnknown author",
+    "verifiedAt": "2026-08-18T11:15:33.914Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Pakistan_national_football_team_captain_Murad_Bakhsh_presenting_the_team_to_chief_guests%2C_1969.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-18T11:15:34.464Z",
+  "processedAt": "2026-08-18T11:15:34.464Z",
+  "verifiedAt": "2026-08-18T11:15:33.914Z",
+  "sha256Hash": "0b1d7635f8a22119fc6e117e6e5afdffa068f89b198219a12633a1ff1152cfe2",
+  "sourceWidth": 960,
+  "sourceHeight": 573,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/countries/C28/flag-128.webp",
+      "publicUrl": "/media/football/countries/C28/flag-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 3534,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/countries/C28/flag-256.webp",
+      "publicUrl": "/media/football/countries/C28/flag-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 11648,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/countries/C28/flag-512.webp",
+      "publicUrl": "/media/football/countries/C28/flag-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 35330,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/countries/C28/flag.webp",
+  "primaryPublicUrl": "/media/football/countries/C28/flag.webp",
+  "createdAt": "2026-08-18T11:15:34.464Z",
+  "updatedAt": "2026-08-18T11:15:34.464Z"
+}

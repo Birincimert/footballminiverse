@@ -1,0 +1,62 @@
+{
+  "id": "competition-PO1-competition_logo",
+  "entityType": "COMPETITION",
+  "entityId": "PO1",
+  "assetKind": "COMPETITION_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Liga Portugal",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Liga_Portugal_Betclic_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Liga_Portugal_Betclic_logo.svg",
+    "attributionText": "Creator: Liga Portugal",
+    "verifiedAt": "2026-08-18T11:13:07.602Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Liga_Portugal_Betclic_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-18T11:13:07.973Z",
+  "processedAt": "2026-08-18T11:13:07.973Z",
+  "verifiedAt": "2026-08-18T11:13:07.602Z",
+  "sha256Hash": "73e972ebdf84e75b3cac5ee066012fc067e800fb580c779010f21fb279d0dc01",
+  "sourceWidth": 384,
+  "sourceHeight": 512,
+  "sourceMimeType": "image/svg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/competitions/PO1/logo-128.webp",
+      "publicUrl": "/media/football/competitions/PO1/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 3592,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/competitions/PO1/logo-256.webp",
+      "publicUrl": "/media/football/competitions/PO1/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 7864,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/competitions/PO1/logo-512.webp",
+      "publicUrl": "/media/football/competitions/PO1/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 16104,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/competitions/PO1/logo.webp",
+  "primaryPublicUrl": "/media/football/competitions/PO1/logo.webp",
+  "createdAt": "2026-08-18T11:13:07.973Z",
+  "updatedAt": "2026-08-18T11:13:07.973Z"
+}

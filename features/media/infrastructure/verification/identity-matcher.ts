@@ -167,12 +167,19 @@ export class MediaIdentityMatcher implements IMediaIdentityMatcher {
             reason: `Single-word moniker "${entity.name}" matched; requires additional club/country context to verify`,
           });
         }
+      } else if (normCandidateTitle === normEntityName && entityTokens.length >= 2) {
+        score += 0.75;
+        signals.push({
+          signalName: "EXACT_FULL_NAME_TITLE_MATCH",
+          scoreDelta: 0.75,
+          reason: `Full name "${entity.name}" matched candidate title exactly`,
+        });
       } else {
         score += 0.55;
         signals.push({
           signalName: "EXACT_NAME_IN_TITLE",
           scoreDelta: 0.55,
-          reason: `Full name "${entity.name}" matched exactly in title`,
+          reason: `Full name "${entity.name}" matched in title`,
         });
       }
     } else if (normTags.includes(normEntityName)) {
@@ -300,6 +307,23 @@ export class MediaIdentityMatcher implements IMediaIdentityMatcher {
           signalName: "COUNTRY_CODE_MATCH",
           scoreDelta: 0.15,
           reason: `Country code "${entity.countryCode}" matched`,
+        });
+      }
+    } else if (entity.entityType === "COMPETITION") {
+      if (
+        candidateCorpus.includes("logo") ||
+        candidateCorpus.includes("tournament") ||
+        candidateCorpus.includes("league") ||
+        candidateCorpus.includes("cup") ||
+        candidateCorpus.includes("championship") ||
+        candidateCorpus.includes("trophy") ||
+        candidateCorpus.includes("emblem")
+      ) {
+        score += 0.25;
+        signals.push({
+          signalName: "COMPETITION_KEYWORD_MATCH",
+          scoreDelta: 0.25,
+          reason: `Competition/Tournament keyword matched in candidate metadata`,
         });
       }
     }

@@ -115,11 +115,12 @@ export class JsonManifestMediaRegistry implements IMediaAssetRegistry {
           COMPETITION: "COMPETITION",
         };
 
-        const assetTypeMapping: Record<MediaAssetKind, "PLAYER_AVATAR" | "CLUB_LOGO" | "COUNTRY_FLAG" | "COMPETITION_LOGO"> = {
+        const assetTypeMapping: Record<MediaAssetKind, string> = {
           PLAYER_PORTRAIT: "PLAYER_AVATAR",
           CLUB_LOGO: "CLUB_LOGO",
           COUNTRY_FLAG: "COUNTRY_FLAG",
           NATIONAL_TEAM_EMBLEM: "COUNTRY_FLAG",
+          COMPETITION_LOGO: "COMPETITION_LOGO",
         };
 
         await this.prisma.mediaAsset.upsert({
@@ -196,6 +197,7 @@ export class JsonManifestMediaRegistry implements IMediaAssetRegistry {
           CLUB_LOGO: "CLUB_LOGO",
           COUNTRY_FLAG: "COUNTRY_FLAG",
           NATIONAL_TEAM_EMBLEM: "COUNTRY_FLAG",
+          COMPETITION_LOGO: "COMPETITION_LOGO",
         };
 
         await this.prisma.mediaAsset.updateMany({

@@ -1,0 +1,62 @@
+{
+  "id": "competition-UKRP-competition_logo",
+  "entityType": "COMPETITION",
+  "entityId": "UKRP",
+  "assetKind": "COMPETITION_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": null,
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Ukrainian_Stamp_Fifa_Wold_Cup_Shevchenko.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Ukrainian_Stamp_Fifa_Wold_Cup_Shevchenko.jpg",
+    "attributionText": null,
+    "verifiedAt": "2026-08-18T11:15:50.059Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Ukrainian_Stamp_Fifa_Wold_Cup_Shevchenko.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-18T11:15:50.188Z",
+  "processedAt": "2026-08-18T11:15:50.188Z",
+  "verifiedAt": "2026-08-18T11:15:50.059Z",
+  "sha256Hash": "b8fdfe5fc2ef3ded950766a17f42804219b68b170a2dec4bb115056fade0d690",
+  "sourceWidth": 320,
+  "sourceHeight": 222,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/competitions/UKRP/logo-128.webp",
+      "publicUrl": "/media/football/competitions/UKRP/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 4548,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/competitions/UKRP/logo-256.webp",
+      "publicUrl": "/media/football/competitions/UKRP/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 13862,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/competitions/UKRP/logo-512.webp",
+      "publicUrl": "/media/football/competitions/UKRP/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 35338,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/competitions/UKRP/logo.webp",
+  "primaryPublicUrl": "/media/football/competitions/UKRP/logo.webp",
+  "createdAt": "2026-08-18T11:15:50.188Z",
+  "updatedAt": "2026-08-18T11:15:50.188Z"
+}

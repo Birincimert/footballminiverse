@@ -36,6 +36,10 @@ export class ClubQueryService {
     return this.playerRepo.getPlayersByClub(clubId, limit);
   }
 
+  async getPlayersByClub(clubId: string, limit?: number): Promise<Player[]> {
+    return this.getClubSquad(clubId, limit);
+  }
+
   async getClubMatches(clubId: string, limit?: number, offset?: number): Promise<Game[]> {
     if (!clubId || !this.matchRepo) return [];
     return this.matchRepo.getGamesByClub(clubId, limit, offset);

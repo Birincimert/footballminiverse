@@ -134,6 +134,8 @@ export class MediaAcquisitionService {
         return "NATIONAL_TEAM_EMBLEM";
       case "COUNTRY":
         return "COUNTRY_FLAG";
+      case "COMPETITION":
+        return "COMPETITION_LOGO";
       default:
         return "PLAYER_PORTRAIT";
     }
@@ -150,6 +152,8 @@ export class MediaAcquisitionService {
         return `football/national-teams/${safeEntityId}/emblem${variantSuffix}.webp`;
       case "COUNTRY":
         return `football/countries/${safeEntityId}/flag${variantSuffix}.webp`;
+      case "COMPETITION":
+        return `football/competitions/${safeEntityId}/logo${variantSuffix}.webp`;
       default:
         return `football/misc/${safeEntityId}/asset${variantSuffix}.webp`;
     }
@@ -220,6 +224,11 @@ export class MediaAcquisitionService {
       addQuery(`Flag of ${entity.name}`);
       addQuery(`${entity.name} flag`);
       addQuery(`${entity.name} national football team`);
+      addQuery(entity.name);
+    } else if (entity.entityType === "COMPETITION") {
+      addQuery(`${entity.name} logo`);
+      addQuery(`${entity.name} tournament`);
+      addQuery(`Emblem of ${entity.name}`);
       addQuery(entity.name);
     } else {
       addQuery(entity.name);

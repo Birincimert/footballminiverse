@@ -65,6 +65,7 @@ export interface IPlayerRepository {
   getPlayersPlayedForBothClubs(clubIdA: string, clubIdB: string, limit?: number): Promise<Player[]>;
   getPlayersByClub(clubId: string, limit?: number, offset?: number): Promise<Player[]>;
   getPlayersByNationality(nationalityId: string, limit?: number, offset?: number): Promise<Player[]>;
+  getPlayersByCountry(countryId: string, limit?: number, offset?: number): Promise<Player[]>;
   getPlayersByCompetition(competitionId: string, limit?: number, offset?: number): Promise<Player[]>;
   getAll(limit?: number, offset?: number): Promise<Player[]>;
   count(): Promise<number>;

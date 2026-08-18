@@ -5,7 +5,12 @@
 
 export type MediaEntityType = "PLAYER" | "CLUB" | "NATIONAL_TEAM" | "COUNTRY" | "COMPETITION";
 
-export type MediaAssetKind = "PLAYER_PORTRAIT" | "CLUB_LOGO" | "NATIONAL_TEAM_EMBLEM" | "COUNTRY_FLAG";
+export type MediaAssetKind =
+  | "PLAYER_PORTRAIT"
+  | "CLUB_LOGO"
+  | "NATIONAL_TEAM_EMBLEM"
+  | "COUNTRY_FLAG"
+  | "COMPETITION_LOGO";
 
 export type MediaPipelineStatus =
   | "DISCOVERED"

@@ -1,22 +1,23 @@
 {
-  "timestamp": "2026-08-17T20:02:04.370Z",
+  "timestamp": "2026-08-18T11:51:57.827Z",
   "playersStats": {
-    "requestedCount": 100,
-    "processedCount": 100,
-    "readyCount": 11,
-    "needsReviewCount": 52,
-    "noLicenseCount": 37,
+    "requestedCount": 52,
+    "processedCount": 52,
+    "readyCount": 12,
+    "needsReviewCount": 26,
+    "noLicenseCount": 14,
     "rejectedCount": 0,
     "failedCount": 0,
     "skippedAlreadyReadyCount": 0,
     "duplicateCount": 0,
-    "totalStorageBytes": 771714,
+    "totalStorageBytes": 995328,
     "licenseDistribution": {
-      "PDM": 3,
-      "CC0": 8
+      "PDM": 7,
+      "CC0": 5
     },
     "sourceDistribution": {
-      "wikimedia": 11
+      "wikimedia": 9,
+      "flickr": 3
     },
     "providerStats": {
       "openverse": {
@@ -27,28 +28,28 @@
         "readyCount": 0
       },
       "wikimedia": {
-        "searchedCount": 11,
+        "searchedCount": 9,
         "foundCandidatesCount": 0,
         "licenseOkCount": 0,
         "identityOkCount": 0,
-        "readyCount": 11
+        "readyCount": 9
       }
     },
     "telemetry": {
-      "candidatesDiscovered": 1923,
-      "candidatesWithCC0": 384,
-      "candidatesWithPDM": 291,
-      "candidatesRejectedByLicense": 1248,
-      "candidatesRejectedByIdentity": 318,
+      "candidatesDiscovered": 1165,
+      "candidatesWithCC0": 144,
+      "candidatesWithPDM": 132,
+      "candidatesRejectedByLicense": 889,
+      "candidatesRejectedByIdentity": 115,
       "openverseCandidates": 0,
-      "wikimediaCandidates": 1782,
+      "wikimediaCandidates": 1045,
       "duplicateCandidates": 0,
-      "strongMatchesCount": 0,
+      "strongMatchesCount": 9,
       "eligibleMatchesCount": 17,
-      "needsReviewMatchesCount": 340,
-      "rejectedMatchesCount": 318
+      "needsReviewMatchesCount": 135,
+      "rejectedMatchesCount": 115
     },
-    "startedAt": "2026-08-17T19:53:46.309Z",
-    "completedAt": "2026-08-17T20:02:04.369Z"
+    "startedAt": "2026-08-18T11:43:48.773Z",
+    "completedAt": "2026-08-18T11:51:57.824Z"
   }
 }

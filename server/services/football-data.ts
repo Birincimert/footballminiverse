@@ -11,6 +11,7 @@ import {
   CompetitionQueryService,
   MarketValueQueryService,
   MatchQueryService,
+  FootballPlayerSearchService,
   PlayerQueryService,
   PrismaClubRepository,
   PrismaCompetitionRepository,
@@ -37,6 +38,7 @@ export const dataReleaseRepository = new PrismaDataReleaseRepository(db);
 
 // Query Services
 export const playerQueryService = new PlayerQueryService(playerRepository);
+export const footballPlayerSearchService = new FootballPlayerSearchService(playerRepository);
 export const clubQueryService = new ClubQueryService(clubRepository, playerRepository, matchRepository);
 export const careerQueryService = new CareerQueryService(playerRepository, transferRepository, matchRepository);
 export const marketValueQueryService = new MarketValueQueryService(playerRepository, valuationRepository);

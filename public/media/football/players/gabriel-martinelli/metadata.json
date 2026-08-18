@@ -1,0 +1,62 @@
+{
+  "id": "player-gabriel-martinelli-player_portrait",
+  "entityType": "PLAYER",
+  "entityId": "gabriel-martinelli",
+  "assetKind": "PLAYER_PORTRAIT",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "SOCCER DIGITAL",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1e/POST-CARD-MONTAGEM-gabriel-martinelli.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:POST-CARD-MONTAGEM-gabriel-martinelli.png",
+    "attributionText": "Creator: SOCCER DIGITAL",
+    "verifiedAt": "2026-08-18T11:48:19.842Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1e/POST-CARD-MONTAGEM-gabriel-martinelli.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-18T11:48:23.141Z",
+  "processedAt": "2026-08-18T11:48:23.141Z",
+  "verifiedAt": "2026-08-18T11:48:19.842Z",
+  "sha256Hash": "da58dc2e88c9f400c20578acc81e3c7185ad821e9c857a68df1717bec14e1b10",
+  "sourceWidth": 1080,
+  "sourceHeight": 1350,
+  "sourceMimeType": "image/png",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/players/gabriel-martinelli/portrait-128.webp",
+      "publicUrl": "https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/players/gabriel-martinelli/portrait-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 5456,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/players/gabriel-martinelli/portrait-256.webp",
+      "publicUrl": "https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/players/gabriel-martinelli/portrait-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 15698,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/players/gabriel-martinelli/portrait-512.webp",
+      "publicUrl": "https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/players/gabriel-martinelli/portrait-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 53176,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/players/gabriel-martinelli/portrait.webp",
+  "primaryPublicUrl": "https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/players/gabriel-martinelli/portrait.webp",
+  "createdAt": "2026-08-18T11:48:23.141Z",
+  "updatedAt": "2026-08-18T11:48:23.141Z"
+}

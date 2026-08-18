@@ -1,0 +1,62 @@
+{
+  "id": "country-C16-country_flag",
+  "entityType": "COUNTRY",
+  "entityId": "C16",
+  "assetKind": "COUNTRY_FLAG",
+  "status": "READY",
+  "license": {
+    "licenseType": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "AMISOM Public Information",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cb/2015_29_Somali_National_Team-16_%2821023651412%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:2015_29_Somali_National_Team-16_(21023651412).jpg",
+    "attributionText": "Creator: AMISOM Public Information",
+    "verifiedAt": "2026-08-18T11:11:41.236Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cb/2015_29_Somali_National_Team-16_%2821023651412%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-18T11:11:42.140Z",
+  "processedAt": "2026-08-18T11:11:42.140Z",
+  "verifiedAt": "2026-08-18T11:11:41.236Z",
+  "sha256Hash": "b1f1bda769b492aef07854d1be14c305f6edc6e2c09a7b0758e647f102effdd6",
+  "sourceWidth": 4028,
+  "sourceHeight": 2680,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/countries/C16/flag-128.webp",
+      "publicUrl": "/media/football/countries/C16/flag-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 2452,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/countries/C16/flag-256.webp",
+      "publicUrl": "/media/football/countries/C16/flag-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 7236,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/countries/C16/flag-512.webp",
+      "publicUrl": "/media/football/countries/C16/flag-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 23314,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/countries/C16/flag.webp",
+  "primaryPublicUrl": "/media/football/countries/C16/flag.webp",
+  "createdAt": "2026-08-18T11:11:42.140Z",
+  "updatedAt": "2026-08-18T11:11:42.140Z"
+}

@@ -1,23 +1,23 @@
 {
-  "timestamp": "2026-08-17T20:02:04.417Z",
-  "playersScanned": 100,
-  "candidatesDiscovered": 1923,
-  "candidatesWithCC0": 384,
-  "candidatesWithPDM": 291,
-  "candidatesRejectedByLicense": 1248,
-  "candidatesRejectedByIdentity": 318,
-  "candidatesMarkedNeedsReview": 52,
-  "candidatesWithNoUsableCandidate": 37,
-  "potentialReadyMatches": 11,
+  "timestamp": "2026-08-18T11:51:57.842Z",
+  "playersScanned": 52,
+  "candidatesDiscovered": 1165,
+  "candidatesWithCC0": 144,
+  "candidatesWithPDM": 132,
+  "candidatesRejectedByLicense": 889,
+  "candidatesRejectedByIdentity": 115,
+  "candidatesMarkedNeedsReview": 26,
+  "candidatesWithNoUsableCandidate": 14,
+  "potentialReadyMatches": 12,
   "openverseContribution": 0,
-  "wikimediaCommonsContribution": 1782,
+  "wikimediaCommonsContribution": 1045,
   "duplicateCandidatesBetweenProviders": 0,
   "confidenceDistribution": {
-    "strongMatchesGte85": 0,
+    "strongMatchesGte85": 9,
     "eligibleMatches75to84": 17,
-    "needsReview40to74": 340,
-    "rejectedLt40": 318
+    "needsReview40to74": 135,
+    "rejectedLt40": 115
   },
-  "averageCandidateCountPerPlayer": 19.23,
-  "potentialVerifiedCoveragePercentage": 11
+  "averageCandidateCountPerPlayer": 22.4,
+  "potentialVerifiedCoveragePercentage": 23.08
 }

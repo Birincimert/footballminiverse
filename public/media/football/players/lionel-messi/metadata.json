@@ -1,0 +1,62 @@
+{
+  "id": "player-lionel-messi-player_portrait",
+  "entityType": "PLAYER",
+  "entityId": "lionel-messi",
+  "assetKind": "PLAYER_PORTRAIT",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "flickr",
+    "provider": "flickr",
+    "creator": "jake_stone",
+    "creatorUrl": "https://www.flickr.com/photos/194896174@N02",
+    "originalUrl": "https://live.staticflickr.com/65535/51851471163_4e4b5a484c.jpg",
+    "landingPageUrl": "https://www.flickr.com/photos/194896174@N02/51851471163",
+    "attributionText": "Creator: jake_stone",
+    "verifiedAt": "2026-08-18T11:45:10.980Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://live.staticflickr.com/65535/51851471163_4e4b5a484c.jpg",
+  "downloadedAt": "2026-08-18T11:45:12.698Z",
+  "processedAt": "2026-08-18T11:45:12.698Z",
+  "verifiedAt": "2026-08-18T11:45:10.980Z",
+  "sha256Hash": "b8656c0c24a3b8fe257f1985d497cce33078b722d77fbf31a91e7c23d17c1418",
+  "sourceWidth": 499,
+  "sourceHeight": 332,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/players/lionel-messi/portrait-128.webp",
+      "publicUrl": "https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/players/lionel-messi/portrait-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 5980,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/players/lionel-messi/portrait-256.webp",
+      "publicUrl": "https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/players/lionel-messi/portrait-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 21372,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/players/lionel-messi/portrait-512.webp",
+      "publicUrl": "https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/players/lionel-messi/portrait-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 62168,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/players/lionel-messi/portrait.webp",
+  "primaryPublicUrl": "https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/players/lionel-messi/portrait.webp",
+  "createdAt": "2026-08-18T11:45:12.698Z",
+  "updatedAt": "2026-08-18T11:45:12.698Z"
+}

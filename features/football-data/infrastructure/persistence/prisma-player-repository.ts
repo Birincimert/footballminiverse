@@ -169,53 +169,41 @@ export class PrismaPlayerRepository implements IPlayerRepository {
       const offset = options.offset ?? 0;
       const trimmed = query.trim();
 
-      const where: Prisma.PlayerWhereInput = {};
+      const baseWhere: Prisma.PlayerWhereInput = {};
       if (options.positionCategory) {
-        where.positionCategory = options.positionCategory;
+        baseWhere.positionCategory = options.positionCategory;
       }
       if (options.nationalityId) {
-        where.nationalityId = options.nationalityId;
+        baseWhere.nationalityId = options.nationalityId;
       }
       if (options.clubId) {
-        where.playerClubs = {
+        baseWhere.playerClubs = {
           some: { clubId: options.clubId },
         };
       }
       if (options.isRetired !== undefined) {
-        where.isRetired = options.isRetired;
-      }
-
-      if (trimmed) {
-        where.OR = [
-          { displayName: { contains: trimmed, mode: "insensitive" } },
-          { fullName: { contains: trimmed, mode: "insensitive" } },
-          { slug: { contains: trimmed, mode: "insensitive" } },
-          { firstName: { contains: trimmed, mode: "insensitive" } },
-          { lastName: { contains: trimmed, mode: "insensitive" } },
-        ];
-      }
-
-      // Fetch candidate records
-      const records = await this.db.player.findMany({
-        where,
-        include: {
-          nationality: true,
-          playerClubs: {
-            include: { club: true },
-          },
-        },
-        take: trimmed ? 100 : limit,
-        skip: trimmed ? 0 : offset,
-        orderBy: { displayName: "asc" },
-      });
-
-      const players = records.map((r) => this.mapPrismaPlayer(r));
-
-      if (players.length === 0 && this.fallbackRepo) {
-        return this.fallbackRepo.search(query, options);
+        baseWhere.isRetired = options.isRetired;
       }
 
       if (!trimmed) {
+        const records = await this.db.player.findMany({
+          where: baseWhere,
+          include: {
+            nationality: true,
+            playerClubs: {
+              include: { club: true },
+            },
+          },
+          take: limit,
+          skip: offset,
+          orderBy: { marketValueEur: "desc" },
+        });
+
+        const players = records.map((r) => this.mapPrismaPlayer(r));
+        if (players.length === 0 && this.fallbackRepo) {
+          return this.fallbackRepo.search(query, options);
+        }
+
         return players.map((player) => ({
           player,
           matchRank: 4,
@@ -223,8 +211,87 @@ export class PrismaPlayerRepository implements IPlayerRepository {
         }));
       }
 
-      const ranked: PlayerSearchResult[] = [];
+      // Tier 1 & 2: Prefix Matches (Display name, Last name, Known as, Slug starts with query)
+      const prefixWhere: Prisma.PlayerWhereInput = {
+        ...baseWhere,
+        OR: [
+          { displayName: { startsWith: trimmed, mode: "insensitive" } },
+          { lastName: { startsWith: trimmed, mode: "insensitive" } },
+          { knownAs: { startsWith: trimmed, mode: "insensitive" } },
+          { slug: { startsWith: trimmed, mode: "insensitive" } },
+          { fullName: { startsWith: trimmed, mode: "insensitive" } },
+        ],
+      };
 
+      // Tier 3: Token Prefix Matches (Word inside name starts with query, e.g. " Messi", " Ronaldo")
+      const tokenWhere: Prisma.PlayerWhereInput = {
+        ...baseWhere,
+        OR: [
+          { displayName: { contains: ` ${trimmed}`, mode: "insensitive" } },
+          { fullName: { contains: ` ${trimmed}`, mode: "insensitive" } },
+        ],
+      };
+
+      // Execute candidate queries with prioritization
+      const [prefixRecords, tokenRecords] = await Promise.all([
+        this.db.player.findMany({
+          where: prefixWhere,
+          include: {
+            nationality: true,
+            playerClubs: { include: { club: true } },
+          },
+          take: 60,
+          orderBy: [{ marketValueEur: "desc" }, { displayName: "asc" }],
+        }),
+        this.db.player.findMany({
+          where: tokenWhere,
+          include: {
+            nationality: true,
+            playerClubs: { include: { club: true } },
+          },
+          take: 60,
+          orderBy: [{ marketValueEur: "desc" }, { displayName: "asc" }],
+        }),
+      ]);
+
+      // Combine and deduplicate candidates
+      const candidateMap = new Map<string, PrismaPlayerWithRelations>();
+      for (const r of prefixRecords) candidateMap.set(r.id, r);
+      for (const r of tokenRecords) {
+        if (!candidateMap.has(r.id)) candidateMap.set(r.id, r);
+      }
+
+      // If we still need more candidates and query is 3+ characters, fetch substring matches
+      if (candidateMap.size < limit + offset + 10 && trimmed.length >= 3) {
+        const substringWhere: Prisma.PlayerWhereInput = {
+          ...baseWhere,
+          OR: [
+            { displayName: { contains: trimmed, mode: "insensitive" } },
+            { fullName: { contains: trimmed, mode: "insensitive" } },
+            { slug: { contains: trimmed, mode: "insensitive" } },
+          ],
+        };
+        const subRecords = await this.db.player.findMany({
+          where: substringWhere,
+          include: {
+            nationality: true,
+            playerClubs: { include: { club: true } },
+          },
+          take: 40,
+          orderBy: [{ marketValueEur: "desc" }, { displayName: "asc" }],
+        });
+        for (const r of subRecords) {
+          if (!candidateMap.has(r.id)) candidateMap.set(r.id, r);
+        }
+      }
+
+      const players = Array.from(candidateMap.values()).map((r) => this.mapPrismaPlayer(r));
+
+      if (players.length === 0 && this.fallbackRepo) {
+        return this.fallbackRepo.search(query, options);
+      }
+
+      const ranked: PlayerSearchResult[] = [];
       for (const player of players) {
         const match = calculatePlayerMatchRank(player, trimmed);
         if (match) {
@@ -236,13 +303,22 @@ export class PrismaPlayerRepository implements IPlayerRepository {
         }
       }
 
-      // Sort by rank ascending (1 is best), then relevanceScore desc, then displayName
+      // Deterministic relevance sorting:
+      // 1. matchRank asc (1 = exact, 2 = prefix, 3 = token prefix, 4 = substring)
+      // 2. relevanceScore desc
+      // 3. marketValueEur desc
+      // 4. displayName asc
       ranked.sort((a, b) => {
         if (a.matchRank !== b.matchRank) {
           return a.matchRank - b.matchRank;
         }
         if (a.relevanceScore !== b.relevanceScore) {
           return b.relevanceScore - a.relevanceScore;
+        }
+        const mvA = a.player.marketValueEur ?? 0;
+        const mvB = b.player.marketValueEur ?? 0;
+        if (mvB !== mvA) {
+          return mvB - mvA;
         }
         return a.player.displayName.localeCompare(b.player.displayName);
       });
@@ -578,6 +654,14 @@ export class PrismaPlayerRepository implements IPlayerRepository {
     } catch {
       return this.fallbackRepo.getPlayersByNationality(nationalityId, limit, offset);
     }
+  }
+
+  async getPlayersByCountry(
+    countryId: string,
+    limit: number = 20,
+    offset: number = 0
+  ): Promise<Player[]> {
+    return this.getPlayersByNationality(countryId, limit, offset);
   }
 
   async getPlayersByCompetition(

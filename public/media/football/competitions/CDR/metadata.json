@@ -1,0 +1,62 @@
+{
+  "id": "competition-CDR-competition_logo",
+  "entityType": "COMPETITION",
+  "entityId": "CDR",
+  "assetKind": "COMPETITION_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Unknown",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fb/1918_Copa_del_Rey_Final.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:1918_Copa_del_Rey_Final.png",
+    "attributionText": "Creator: Unknown",
+    "verifiedAt": "2026-08-18T11:11:42.196Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fb/1918_Copa_del_Rey_Final.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-18T11:11:42.752Z",
+  "processedAt": "2026-08-18T11:11:42.752Z",
+  "verifiedAt": "2026-08-18T11:11:42.196Z",
+  "sha256Hash": "fec9ff87e417ea3d2c23e576c093392f2b519bf4fd32edc0e352469434ccf044",
+  "sourceWidth": 888,
+  "sourceHeight": 616,
+  "sourceMimeType": "image/png",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/competitions/CDR/logo-128.webp",
+      "publicUrl": "/media/football/competitions/CDR/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 3410,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/competitions/CDR/logo-256.webp",
+      "publicUrl": "/media/football/competitions/CDR/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 16060,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/competitions/CDR/logo-512.webp",
+      "publicUrl": "/media/football/competitions/CDR/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 60006,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/competitions/CDR/logo.webp",
+  "primaryPublicUrl": "/media/football/competitions/CDR/logo.webp",
+  "createdAt": "2026-08-18T11:11:42.752Z",
+  "updatedAt": "2026-08-18T11:11:42.752Z"
+}

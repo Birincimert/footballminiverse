@@ -1,0 +1,62 @@
+{
+  "id": "player-virgil-van-dijk-player_portrait",
+  "entityType": "PLAYER",
+  "entityId": "virgil-van-dijk",
+  "assetKind": "PLAYER_PORTRAIT",
+  "status": "READY",
+  "license": {
+    "licenseType": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Timmy96",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Curtis_Jones%2C_Conor_Bradley%2C_Virgil_van_Dijk_and_Florian_Wirtz_04012026_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Curtis_Jones,_Conor_Bradley,_Virgil_van_Dijk_and_Florian_Wirtz_04012026_(1).jpg",
+    "attributionText": "Creator: Timmy96",
+    "verifiedAt": "2026-08-18T11:49:39.294Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Curtis_Jones%2C_Conor_Bradley%2C_Virgil_van_Dijk_and_Florian_Wirtz_04012026_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-18T11:49:41.315Z",
+  "processedAt": "2026-08-18T11:49:41.315Z",
+  "verifiedAt": "2026-08-18T11:49:39.294Z",
+  "sha256Hash": "7674ea1fdd596b29775e7e861d807c57f18642e9fae2798d7dd408825045c79a",
+  "sourceWidth": 4117,
+  "sourceHeight": 2948,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/players/virgil-van-dijk/portrait-128.webp",
+      "publicUrl": "https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/players/virgil-van-dijk/portrait-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 5480,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/players/virgil-van-dijk/portrait-256.webp",
+      "publicUrl": "https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/players/virgil-van-dijk/portrait-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 19302,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/players/virgil-van-dijk/portrait-512.webp",
+      "publicUrl": "https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/players/virgil-van-dijk/portrait-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 81382,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/players/virgil-van-dijk/portrait.webp",
+  "primaryPublicUrl": "https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/players/virgil-van-dijk/portrait.webp",
+  "createdAt": "2026-08-18T11:49:41.315Z",
+  "updatedAt": "2026-08-18T11:49:41.315Z"
+}

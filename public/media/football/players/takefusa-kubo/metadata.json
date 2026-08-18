@@ -1,0 +1,62 @@
+{
+  "id": "player-takefusa-kubo-player_portrait",
+  "entityType": "PLAYER",
+  "entityId": "takefusa-kubo",
+  "assetKind": "PLAYER_PORTRAIT",
+  "status": "READY",
+  "license": {
+    "licenseType": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Cafescorjana",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/85/Takefusa_kubo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Takefusa_kubo.png",
+    "attributionText": "Creator: Cafescorjana",
+    "verifiedAt": "2026-08-18T11:51:33.797Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/85/Takefusa_kubo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-18T11:51:35.211Z",
+  "processedAt": "2026-08-18T11:51:35.211Z",
+  "verifiedAt": "2026-08-18T11:51:33.797Z",
+  "sha256Hash": "7f46ebc7f389d5d2bad6dda13283400c9dfc879831614fe37e21c2edc99e3eb6",
+  "sourceWidth": 1057,
+  "sourceHeight": 676,
+  "sourceMimeType": "image/png",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/players/takefusa-kubo/portrait-128.webp",
+      "publicUrl": "https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/players/takefusa-kubo/portrait-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 3712,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/players/takefusa-kubo/portrait-256.webp",
+      "publicUrl": "https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/players/takefusa-kubo/portrait-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 10594,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/players/takefusa-kubo/portrait-512.webp",
+      "publicUrl": "https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/players/takefusa-kubo/portrait-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 29776,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/players/takefusa-kubo/portrait.webp",
+  "primaryPublicUrl": "https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/players/takefusa-kubo/portrait.webp",
+  "createdAt": "2026-08-18T11:51:35.211Z",
+  "updatedAt": "2026-08-18T11:51:35.211Z"
+}

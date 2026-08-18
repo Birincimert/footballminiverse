@@ -1,0 +1,62 @@
+{
+  "id": "competition-ECLQ-competition_logo",
+  "entityType": "COMPETITION",
+  "entityId": "ECLQ",
+  "assetKind": "COMPETITION_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Sancos",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Kalev_vs_Urartu_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Kalev_vs_Urartu_2024.jpg",
+    "attributionText": "Creator: Sancos",
+    "verifiedAt": "2026-08-18T11:15:25.862Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Kalev_vs_Urartu_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-18T11:15:26.738Z",
+  "processedAt": "2026-08-18T11:15:26.738Z",
+  "verifiedAt": "2026-08-18T11:15:25.862Z",
+  "sha256Hash": "9f2f9b739dbcf5243f05c4e025415bdb9b2ab4a554b889718b7d966ca5dbb459",
+  "sourceWidth": 5327,
+  "sourceHeight": 2829,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/competitions/ECLQ/logo-128.webp",
+      "publicUrl": "/media/football/competitions/ECLQ/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 2460,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/competitions/ECLQ/logo-256.webp",
+      "publicUrl": "/media/football/competitions/ECLQ/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 8222,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/competitions/ECLQ/logo-512.webp",
+      "publicUrl": "/media/football/competitions/ECLQ/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 27570,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/competitions/ECLQ/logo.webp",
+  "primaryPublicUrl": "/media/football/competitions/ECLQ/logo.webp",
+  "createdAt": "2026-08-18T11:15:26.738Z",
+  "updatedAt": "2026-08-18T11:15:26.738Z"
+}

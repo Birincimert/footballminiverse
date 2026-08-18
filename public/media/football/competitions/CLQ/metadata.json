@@ -1,0 +1,62 @@
+{
+  "id": "competition-CLQ-competition_logo",
+  "entityType": "COMPETITION",
+  "entityId": "CLQ",
+  "assetKind": "COMPETITION_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Marián 2",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/45/Slovan_Bratislava_vs._Olympiakos_FC%2C_2009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Slovan_Bratislava_vs._Olympiakos_FC,_2009.jpg",
+    "attributionText": "Creator: Marián 2",
+    "verifiedAt": "2026-08-18T11:15:16.380Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/45/Slovan_Bratislava_vs._Olympiakos_FC%2C_2009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-18T11:15:17.107Z",
+  "processedAt": "2026-08-18T11:15:17.107Z",
+  "verifiedAt": "2026-08-18T11:15:16.380Z",
+  "sha256Hash": "095925f123bcd56f2f4498962f78ed0c5ae615b091f1cf316a0e3aa585eb4295",
+  "sourceWidth": 1280,
+  "sourceHeight": 960,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/competitions/CLQ/logo-128.webp",
+      "publicUrl": "/media/football/competitions/CLQ/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 2808,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/competitions/CLQ/logo-256.webp",
+      "publicUrl": "/media/football/competitions/CLQ/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 10892,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/competitions/CLQ/logo-512.webp",
+      "publicUrl": "/media/football/competitions/CLQ/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 42844,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/competitions/CLQ/logo.webp",
+  "primaryPublicUrl": "/media/football/competitions/CLQ/logo.webp",
+  "createdAt": "2026-08-18T11:15:17.107Z",
+  "updatedAt": "2026-08-18T11:15:17.107Z"
+}

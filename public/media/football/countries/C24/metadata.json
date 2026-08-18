@@ -1,0 +1,62 @@
+{
+  "id": "country-C24-country_flag",
+  "entityType": "COUNTRY",
+  "entityId": "C24",
+  "assetKind": "COUNTRY_FLAG",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "flickr",
+    "provider": "flickr",
+    "creator": "USDAgov",
+    "creatorUrl": "https://www.flickr.com/photos/41284017@N08",
+    "originalUrl": "https://live.staticflickr.com/406/19008052859_bfd51ef627_b.jpg",
+    "landingPageUrl": "https://www.flickr.com/photos/41284017@N08/19008052859",
+    "attributionText": "Creator: USDAgov",
+    "verifiedAt": "2026-08-18T11:14:56.342Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://live.staticflickr.com/406/19008052859_bfd51ef627_b.jpg",
+  "downloadedAt": "2026-08-18T11:14:56.833Z",
+  "processedAt": "2026-08-18T11:14:56.833Z",
+  "verifiedAt": "2026-08-18T11:14:56.342Z",
+  "sha256Hash": "562c6b6ae276900d04e44f3e2ebb66311fc8a3c9e4f29a9bebd89f4808fe8b0d",
+  "sourceWidth": 801,
+  "sourceHeight": 1024,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/countries/C24/flag-128.webp",
+      "publicUrl": "/media/football/countries/C24/flag-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 4016,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/countries/C24/flag-256.webp",
+      "publicUrl": "/media/football/countries/C24/flag-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 17086,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/countries/C24/flag-512.webp",
+      "publicUrl": "/media/football/countries/C24/flag-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 76860,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/countries/C24/flag.webp",
+  "primaryPublicUrl": "/media/football/countries/C24/flag.webp",
+  "createdAt": "2026-08-18T11:14:56.833Z",
+  "updatedAt": "2026-08-18T11:14:56.833Z"
+}

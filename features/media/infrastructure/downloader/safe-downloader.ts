@@ -13,7 +13,7 @@ export class SafeMediaDownloader implements IMediaDownloader {
 
   constructor(options: { defaultTimeoutMs?: number; defaultMaxSizeBytes?: number; defaultMaxRetries?: number } = {}) {
     this.defaultTimeoutMs = options.defaultTimeoutMs ?? 10_000;
-    this.defaultMaxSizeBytes = options.defaultMaxSizeBytes ?? 15 * 1024 * 1024; // 15MB
+    this.defaultMaxSizeBytes = options.defaultMaxSizeBytes ?? 35 * 1024 * 1024; // 35MB
     this.defaultMaxRetries = options.defaultMaxRetries ?? 3;
   }
 
@@ -64,12 +64,14 @@ export class SafeMediaDownloader implements IMediaDownloader {
       return "image/avif";
     }
 
-    // SVG: Text starting with <?xml or <svg
-    const headerSlice = buffer.subarray(0, Math.min(buffer.length, 512)).toString("utf8").trim();
+    // SVG: Text containing <svg or <?xml or <!doctype svg
+    const headerSlice = buffer.subarray(0, Math.min(buffer.length, 2048)).toString("utf8").trim().toLowerCase();
     if (
-      headerSlice.startsWith("<svg") ||
-      (headerSlice.startsWith("<?xml") && headerSlice.includes("<svg")) ||
-      headerSlice.includes("xmlns=\"http://www.w3.org/2000/svg\"")
+      headerSlice.includes("<svg") ||
+      headerSlice.includes("<!doctype svg") ||
+      headerSlice.includes("xmlns=\"http://www.w3.org/2000/svg\"") ||
+      headerSlice.includes("xmlns='http://www.w3.org/2000/svg'") ||
+      (headerSlice.startsWith("<?xml") && (headerSlice.includes("<svg") || headerSlice.includes("svg")))
     ) {
       return "image/svg+xml";
     }

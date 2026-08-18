@@ -1,0 +1,62 @@
+{
+  "id": "competition-MLS1-competition_logo",
+  "entityType": "COMPETITION",
+  "entityId": "MLS1",
+  "assetKind": "COMPETITION_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Major League Soccer, L.L.C.",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Major_League_Soccer_Crest_Logo_Black_Transparent_2024.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Major_League_Soccer_Crest_Logo_Black_Transparent_2024.svg",
+    "attributionText": "Creator: Major League Soccer, L.L.C.",
+    "verifiedAt": "2026-08-18T11:13:13.262Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Major_League_Soccer_Crest_Logo_Black_Transparent_2024.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-18T11:13:13.427Z",
+  "processedAt": "2026-08-18T11:13:13.427Z",
+  "verifiedAt": "2026-08-18T11:13:13.262Z",
+  "sha256Hash": "cf8ace7143b6a9805cc0eafc4695304ae14a1250be48f8c67e46a000bd8cfd1d",
+  "sourceWidth": 796,
+  "sourceHeight": 849,
+  "sourceMimeType": "image/svg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/competitions/MLS1/logo-128.webp",
+      "publicUrl": "/media/football/competitions/MLS1/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 2076,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/competitions/MLS1/logo-256.webp",
+      "publicUrl": "/media/football/competitions/MLS1/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 4144,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/competitions/MLS1/logo-512.webp",
+      "publicUrl": "/media/football/competitions/MLS1/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 8536,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/competitions/MLS1/logo.webp",
+  "primaryPublicUrl": "/media/football/competitions/MLS1/logo.webp",
+  "createdAt": "2026-08-18T11:13:13.427Z",
+  "updatedAt": "2026-08-18T11:13:13.427Z"
+}

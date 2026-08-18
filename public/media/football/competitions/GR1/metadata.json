@@ -1,0 +1,62 @@
+{
+  "id": "competition-GR1-competition_logo",
+  "entityType": "COMPETITION",
+  "entityId": "GR1",
+  "assetKind": "COMPETITION_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "United Soccer League",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/USL_Super_League_2023_logo_black%2C_Oakland.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:USL_Super_League_2023_logo_black,_Oakland.png",
+    "attributionText": "Creator: United Soccer League",
+    "verifiedAt": "2026-08-18T11:14:25.622Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/USL_Super_League_2023_logo_black%2C_Oakland.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-18T11:14:26.103Z",
+  "processedAt": "2026-08-18T11:14:26.103Z",
+  "verifiedAt": "2026-08-18T11:14:25.622Z",
+  "sha256Hash": "6db7d7aa819ce357419acdf0d30c072d4196a75c69d59caf066886406a10f9ac",
+  "sourceWidth": 1693,
+  "sourceHeight": 1082,
+  "sourceMimeType": "image/png",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/competitions/GR1/logo-128.webp",
+      "publicUrl": "/media/football/competitions/GR1/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 3980,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/competitions/GR1/logo-256.webp",
+      "publicUrl": "/media/football/competitions/GR1/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 8164,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/competitions/GR1/logo-512.webp",
+      "publicUrl": "/media/football/competitions/GR1/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 16714,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/competitions/GR1/logo.webp",
+  "primaryPublicUrl": "/media/football/competitions/GR1/logo.webp",
+  "createdAt": "2026-08-18T11:14:26.103Z",
+  "updatedAt": "2026-08-18T11:14:26.103Z"
+}

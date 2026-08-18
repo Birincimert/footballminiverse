@@ -1,0 +1,62 @@
+{
+  "id": "competition-CL-competition_logo",
+  "entityType": "COMPETITION",
+  "entityId": "CL",
+  "assetKind": "COMPETITION_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Anefo",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Twee_Ajax-pupillen_bewaken_de_Europacup%2C_Bestanddeelnr_925-6262.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Twee_Ajax-pupillen_bewaken_de_Europacup,_Bestanddeelnr_925-6262.jpg",
+    "attributionText": "Creator: Anefo",
+    "verifiedAt": "2026-08-18T11:15:09.748Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Twee_Ajax-pupillen_bewaken_de_Europacup%2C_Bestanddeelnr_925-6262.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-18T11:15:10.824Z",
+  "processedAt": "2026-08-18T11:15:10.824Z",
+  "verifiedAt": "2026-08-18T11:15:09.748Z",
+  "sha256Hash": "36a37c284b0cf0a454ba9090a4c126aa0f9e2daeae486de6f5b53a7838b9d114",
+  "sourceWidth": 3671,
+  "sourceHeight": 2441,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/competitions/CL/logo-128.webp",
+      "publicUrl": "/media/football/competitions/CL/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 2332,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/competitions/CL/logo-256.webp",
+      "publicUrl": "/media/football/competitions/CL/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 7026,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/competitions/CL/logo-512.webp",
+      "publicUrl": "/media/football/competitions/CL/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 23832,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/competitions/CL/logo.webp",
+  "primaryPublicUrl": "/media/football/competitions/CL/logo.webp",
+  "createdAt": "2026-08-18T11:15:10.824Z",
+  "updatedAt": "2026-08-18T11:15:10.824Z"
+}

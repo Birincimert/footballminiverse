@@ -26,31 +26,25 @@ export function PlayerSearchModal({
   const [highlightedIndex, setHighlightedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Focus input and reset when modal opens
+  // Focus input when modal opens
   useEffect(() => {
     if (isOpen) {
       inputRef.current?.focus();
-      setSearchQuery("");
-      setCandidates([]);
-      setHighlightedIndex(0);
     }
   }, [isOpen]);
 
   // Fetch search results from live database API with debounce
   useEffect(() => {
-    let isCurrent = true;
     const trimmedQuery = searchQuery.trim();
-
     if (!trimmedQuery) {
-      setCandidates([]);
-      setIsLoading(false);
       return;
     }
 
-    setIsLoading(true);
+    let isCurrent = true;
     const controller = new AbortController();
 
     const fetchPlayers = async () => {
+      setIsLoading(true);
       try {
         const res = await fetch(
           `/api/players/search?q=${encodeURIComponent(trimmedQuery)}&limit=15`,
@@ -237,14 +231,25 @@ export function PlayerSearchModal({
               ref={inputRef}
               type="text"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+                const val = e.target.value;
+                setSearchQuery(val);
+                if (!val.trim()) {
+                  setCandidates([]);
+                  setHighlightedIndex(0);
+                }
+              }}
               placeholder="Type player name (e.g. Messi, Ronaldo, Zidane, Benzema)..."
               className="w-full pl-10 pr-10 py-3 text-sm bg-background border border-border rounded-xl text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all shadow-inner"
             />
             {searchQuery && (
               <button
                 type="button"
-                onClick={() => setSearchQuery("")}
+                onClick={() => {
+                  setSearchQuery("");
+                  setCandidates([]);
+                  setHighlightedIndex(0);
+                }}
                 className="absolute inset-y-0 right-0 pr-3 flex items-center text-muted-foreground hover:text-foreground cursor-pointer"
                 aria-label="Clear search input"
               >

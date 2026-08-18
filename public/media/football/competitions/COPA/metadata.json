@@ -1,0 +1,62 @@
+{
+  "id": "competition-COPA-competition_logo",
+  "entityType": "COMPETITION",
+  "entityId": "COPA",
+  "assetKind": "COMPETITION_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "CONMEBOL",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/55/Copa_America_wordmark.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Copa_America_wordmark.svg",
+    "attributionText": "Creator: CONMEBOL",
+    "verifiedAt": "2026-08-18T11:11:38.187Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/55/Copa_America_wordmark.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-18T11:11:38.546Z",
+  "processedAt": "2026-08-18T11:11:38.546Z",
+  "verifiedAt": "2026-08-18T11:11:38.187Z",
+  "sha256Hash": "5e1fb7c7e00d89678151d487c37c192aa902bb0550723b7f536263e1c178640a",
+  "sourceWidth": 3450,
+  "sourceHeight": 668,
+  "sourceMimeType": "image/svg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/competitions/COPA/logo-128.webp",
+      "publicUrl": "/media/football/competitions/COPA/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 1394,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/competitions/COPA/logo-256.webp",
+      "publicUrl": "/media/football/competitions/COPA/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 2956,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/competitions/COPA/logo-512.webp",
+      "publicUrl": "/media/football/competitions/COPA/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 6104,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/competitions/COPA/logo.webp",
+  "primaryPublicUrl": "/media/football/competitions/COPA/logo.webp",
+  "createdAt": "2026-08-18T11:11:38.546Z",
+  "updatedAt": "2026-08-18T11:11:38.546Z"
+}

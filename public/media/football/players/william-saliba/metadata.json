@@ -1,0 +1,62 @@
+{
+  "id": "player-william-saliba-player_portrait",
+  "entityType": "PLAYER",
+  "entityId": "william-saliba",
+  "assetKind": "PLAYER_PORTRAIT",
+  "status": "READY",
+  "license": {
+    "licenseType": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Supporterhéninois",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/37/Lens_-_Nice_%2823-01-2021%29_39.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Lens_-_Nice_(23-01-2021)_39.jpg",
+    "attributionText": "Creator: Supporterhéninois",
+    "verifiedAt": "2026-08-18T11:48:15.617Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/37/Lens_-_Nice_%2823-01-2021%29_39.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-18T11:48:17.840Z",
+  "processedAt": "2026-08-18T11:48:17.840Z",
+  "verifiedAt": "2026-08-18T11:48:15.617Z",
+  "sha256Hash": "4d175e09badd6adc492439842c4ae0a9779eaa6620d0350f55ca784e0e954b2d",
+  "sourceWidth": 1382,
+  "sourceHeight": 1842,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/players/william-saliba/portrait-128.webp",
+      "publicUrl": "https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/players/william-saliba/portrait-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 4770,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/players/william-saliba/portrait-256.webp",
+      "publicUrl": "https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/players/william-saliba/portrait-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 15112,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/players/william-saliba/portrait-512.webp",
+      "publicUrl": "https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/players/william-saliba/portrait-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 55528,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/players/william-saliba/portrait.webp",
+  "primaryPublicUrl": "https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/players/william-saliba/portrait.webp",
+  "createdAt": "2026-08-18T11:48:17.840Z",
+  "updatedAt": "2026-08-18T11:48:17.840Z"
+}

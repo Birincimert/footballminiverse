@@ -1,0 +1,62 @@
+{
+  "id": "competition-USC-competition_logo",
+  "entityType": "COMPETITION",
+  "entityId": "USC",
+  "assetKind": "COMPETITION_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "UEFA",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/UEFA_Supercup_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:UEFA_Supercup_logo.png",
+    "attributionText": "Creator: UEFA",
+    "verifiedAt": "2026-08-18T11:15:46.107Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/UEFA_Supercup_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-18T11:15:46.642Z",
+  "processedAt": "2026-08-18T11:15:46.642Z",
+  "verifiedAt": "2026-08-18T11:15:46.107Z",
+  "sha256Hash": "e3180da0951c1015c57e8629f1fd2953065ba7f7b2c03ea46db4bdcd4c6021ea",
+  "sourceWidth": 1965,
+  "sourceHeight": 955,
+  "sourceMimeType": "image/png",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/competitions/USC/logo-128.webp",
+      "publicUrl": "/media/football/competitions/USC/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 4936,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/competitions/USC/logo-256.webp",
+      "publicUrl": "/media/football/competitions/USC/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 13056,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/competitions/USC/logo-512.webp",
+      "publicUrl": "/media/football/competitions/USC/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 27552,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/competitions/USC/logo.webp",
+  "primaryPublicUrl": "/media/football/competitions/USC/logo.webp",
+  "createdAt": "2026-08-18T11:15:46.642Z",
+  "updatedAt": "2026-08-18T11:15:46.642Z"
+}

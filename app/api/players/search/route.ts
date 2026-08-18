@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { playerQueryService } from "../../../../server/services/football-data";
+import { footballPlayerSearchService } from "../../../../server/services/football-data";
 import type { PositionCategory } from "../../../../features/football-data";
 
 const searchSchema = z.object({
@@ -38,7 +38,7 @@ export async function GET(req: NextRequest) {
 
     const { q, limit, offset, position, nationalityId, clubId, isRetired } = parsed.data;
 
-    const results = await playerQueryService.searchPlayers(q, {
+    const formatted = await footballPlayerSearchService.searchDto(q, {
       limit,
       offset,
       positionCategory: position as PositionCategory | undefined,
@@ -49,10 +49,10 @@ export async function GET(req: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      data: results,
+      data: formatted,
       meta: {
         query: q,
-        count: results.length,
+        count: formatted.length,
         limit,
         offset,
       },

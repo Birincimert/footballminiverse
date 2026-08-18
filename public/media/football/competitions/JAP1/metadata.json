@@ -1,0 +1,62 @@
+{
+  "id": "competition-JAP1-competition_logo",
+  "entityType": "COMPETITION",
+  "entityId": "JAP1",
+  "assetKind": "COMPETITION_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Japan Pro Soccer League",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bc/J1_league_logo_2026.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:J1_league_logo_2026.svg",
+    "attributionText": "Creator: Japan Pro Soccer League",
+    "verifiedAt": "2026-08-18T11:12:12.076Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bc/J1_league_logo_2026.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-18T11:12:12.575Z",
+  "processedAt": "2026-08-18T11:12:12.575Z",
+  "verifiedAt": "2026-08-18T11:12:12.076Z",
+  "sha256Hash": "a77719da8738320d210654688259f547b540e375d625075c7537d15f3a3c26f5",
+  "sourceWidth": 3736,
+  "sourceHeight": 1032,
+  "sourceMimeType": "image/svg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/competitions/JAP1/logo-128.webp",
+      "publicUrl": "/media/football/competitions/JAP1/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 1840,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/competitions/JAP1/logo-256.webp",
+      "publicUrl": "/media/football/competitions/JAP1/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 3652,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/competitions/JAP1/logo-512.webp",
+      "publicUrl": "/media/football/competitions/JAP1/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 7714,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/competitions/JAP1/logo.webp",
+  "primaryPublicUrl": "/media/football/competitions/JAP1/logo.webp",
+  "createdAt": "2026-08-18T11:12:12.575Z",
+  "updatedAt": "2026-08-18T11:12:12.575Z"
+}

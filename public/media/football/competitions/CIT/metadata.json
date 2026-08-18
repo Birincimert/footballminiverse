@@ -1,0 +1,62 @@
+{
+  "id": "competition-CIT-competition_logo",
+  "entityType": "COMPETITION",
+  "entityId": "CIT",
+  "assetKind": "COMPETITION_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Post of Soviet Union",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/58/The_Soviet_Union_1990_CPA_6209_stamp_%28World_Cup_Soccer_Championships%2C_Italy._Players._The_emblem%29_cancelled.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:The_Soviet_Union_1990_CPA_6209_stamp_(World_Cup_Soccer_Championships,_Italy._Players._The_emblem)_cancelled.jpg",
+    "attributionText": "Creator: Post of Soviet Union",
+    "verifiedAt": "2026-08-18T11:12:08.511Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/58/The_Soviet_Union_1990_CPA_6209_stamp_%28World_Cup_Soccer_Championships%2C_Italy._Players._The_emblem%29_cancelled.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-18T11:12:09.371Z",
+  "processedAt": "2026-08-18T11:12:09.371Z",
+  "verifiedAt": "2026-08-18T11:12:08.511Z",
+  "sha256Hash": "9266d2af9417f5891c9bbe68ff9d6a38f149910ef8e3b8d44b4eac0f67b5acc3",
+  "sourceWidth": 1845,
+  "sourceHeight": 1284,
+  "sourceMimeType": "image/jpeg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/competitions/CIT/logo-128.webp",
+      "publicUrl": "/media/football/competitions/CIT/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 4942,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/competitions/CIT/logo-256.webp",
+      "publicUrl": "/media/football/competitions/CIT/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 15622,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/competitions/CIT/logo-512.webp",
+      "publicUrl": "/media/football/competitions/CIT/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 68042,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/competitions/CIT/logo.webp",
+  "primaryPublicUrl": "/media/football/competitions/CIT/logo.webp",
+  "createdAt": "2026-08-18T11:12:09.371Z",
+  "updatedAt": "2026-08-18T11:12:09.371Z"
+}

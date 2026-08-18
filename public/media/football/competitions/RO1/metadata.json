@@ -1,0 +1,62 @@
+{
+  "id": "competition-RO1-competition_logo",
+  "entityType": "COMPETITION",
+  "entityId": "RO1",
+  "assetKind": "COMPETITION_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "SAS Ligaen",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2c/SAS_Ligaen_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:SAS_Ligaen_logo.svg",
+    "attributionText": "Creator: SAS Ligaen",
+    "verifiedAt": "2026-08-18T11:14:56.019Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2c/SAS_Ligaen_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-18T11:14:56.131Z",
+  "processedAt": "2026-08-18T11:14:56.131Z",
+  "verifiedAt": "2026-08-18T11:14:56.019Z",
+  "sha256Hash": "042969da9b53be3c075e4daefa47239d6274a23e16dc68dcfd9ba2061ca38cc5",
+  "sourceWidth": 220,
+  "sourceHeight": 54,
+  "sourceMimeType": "image/svg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/competitions/RO1/logo-128.webp",
+      "publicUrl": "/media/football/competitions/RO1/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 1646,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/competitions/RO1/logo-256.webp",
+      "publicUrl": "/media/football/competitions/RO1/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 3710,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/competitions/RO1/logo-512.webp",
+      "publicUrl": "/media/football/competitions/RO1/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 9836,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/competitions/RO1/logo.webp",
+  "primaryPublicUrl": "/media/football/competitions/RO1/logo.webp",
+  "createdAt": "2026-08-18T11:14:56.131Z",
+  "updatedAt": "2026-08-18T11:14:56.131Z"
+}

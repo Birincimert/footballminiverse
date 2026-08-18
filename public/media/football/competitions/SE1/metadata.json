@@ -1,0 +1,62 @@
+{
+  "id": "competition-SE1-competition_logo",
+  "entityType": "COMPETITION",
+  "entityId": "SE1",
+  "assetKind": "COMPETITION_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Unknown authorUnknown author. SVG created by Lokomotive74.",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Allsvenskan.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Allsvenskan.svg",
+    "attributionText": "Creator: Unknown authorUnknown author. SVG created by Lokomotive74.",
+    "verifiedAt": "2026-08-18T11:41:49.629Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Allsvenskan.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-18T11:41:52.624Z",
+  "processedAt": "2026-08-18T11:41:52.624Z",
+  "verifiedAt": "2026-08-18T11:41:49.629Z",
+  "sha256Hash": "df28cf6f9ed09c736fcef032c60e0ca06bd405c17d721cf5ea1fc8614130fb9f",
+  "sourceWidth": 208,
+  "sourceHeight": 283,
+  "sourceMimeType": "image/svg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/competitions/SE1/logo-128.webp",
+      "publicUrl": "https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/competitions/SE1/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 5130,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/competitions/SE1/logo-256.webp",
+      "publicUrl": "https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/competitions/SE1/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 12478,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/competitions/SE1/logo-512.webp",
+      "publicUrl": "https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/competitions/SE1/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 29414,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/competitions/SE1/logo.webp",
+  "primaryPublicUrl": "https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/competitions/SE1/logo.webp",
+  "createdAt": "2026-08-18T11:41:52.624Z",
+  "updatedAt": "2026-08-18T11:41:52.624Z"
+}

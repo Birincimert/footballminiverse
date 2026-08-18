@@ -1,0 +1,62 @@
+{
+  "id": "player-rodrygo-player_portrait",
+  "entityType": "PLAYER",
+  "entityId": "rodrygo",
+  "assetKind": "PLAYER_PORTRAIT",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "SOCCER DIGITAL",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/22/POST-CARD-MONTAGEM-RODRYGO.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:POST-CARD-MONTAGEM-RODRYGO.png",
+    "attributionText": "Creator: SOCCER DIGITAL",
+    "verifiedAt": "2026-08-18T11:44:24.460Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/22/POST-CARD-MONTAGEM-RODRYGO.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-18T11:44:26.249Z",
+  "processedAt": "2026-08-18T11:44:26.249Z",
+  "verifiedAt": "2026-08-18T11:44:24.460Z",
+  "sha256Hash": "5c73b09b899548e60d7863d236d9f18527db7657e03c9f3759fc6508bc01cfcc",
+  "sourceWidth": 1080,
+  "sourceHeight": 1350,
+  "sourceMimeType": "image/png",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/players/rodrygo/portrait-128.webp",
+      "publicUrl": "https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/players/rodrygo/portrait-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 5404,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/players/rodrygo/portrait-256.webp",
+      "publicUrl": "https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/players/rodrygo/portrait-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 15454,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/players/rodrygo/portrait-512.webp",
+      "publicUrl": "https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/players/rodrygo/portrait-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 53512,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/players/rodrygo/portrait.webp",
+  "primaryPublicUrl": "https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/players/rodrygo/portrait.webp",
+  "createdAt": "2026-08-18T11:44:26.249Z",
+  "updatedAt": "2026-08-18T11:44:26.249Z"
+}

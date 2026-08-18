@@ -1,0 +1,62 @@
+{
+  "id": "competition-DFB-competition_logo",
+  "entityType": "COMPETITION",
+  "entityId": "DFB",
+  "assetKind": "COMPETITION_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Unknown authorUnknown author",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ca/FC_Blau-Wei%C3%9F_Br%C3%BChl.gif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:FC_Blau-Wei%C3%9F_Br%C3%BChl.gif",
+    "attributionText": "Creator: Unknown authorUnknown author",
+    "verifiedAt": "2026-08-18T11:11:45.362Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ca/FC_Blau-Wei%C3%9F_Br%C3%BChl.gif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-18T11:11:45.759Z",
+  "processedAt": "2026-08-18T11:11:45.759Z",
+  "verifiedAt": "2026-08-18T11:11:45.362Z",
+  "sha256Hash": "867ad9785b524929568268aea67c8d48f6e7fb3898c6f497bf2a6b22d085915f",
+  "sourceWidth": 100,
+  "sourceHeight": 100,
+  "sourceMimeType": "image/gif",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/competitions/DFB/logo-128.webp",
+      "publicUrl": "/media/football/competitions/DFB/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 8924,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/competitions/DFB/logo-256.webp",
+      "publicUrl": "/media/football/competitions/DFB/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 27004,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/competitions/DFB/logo-512.webp",
+      "publicUrl": "/media/football/competitions/DFB/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 70716,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/competitions/DFB/logo.webp",
+  "primaryPublicUrl": "/media/football/competitions/DFB/logo.webp",
+  "createdAt": "2026-08-18T11:11:45.759Z",
+  "updatedAt": "2026-08-18T11:11:45.759Z"
+}

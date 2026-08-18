@@ -34,6 +34,16 @@ export class MatchQueryService {
     return this.matchRepo.getAppearancesByGame(gameId.trim());
   }
 
+  async getAppearancesByPlayer(playerId: string): Promise<Appearance[]> {
+    if (!playerId) return [];
+    return this.matchRepo.getAppearancesByPlayer(playerId.trim());
+  }
+
+  async getGamesByPlayer(playerId: string): Promise<Game[]> {
+    if (!playerId) return [];
+    return this.matchRepo.getGamesByPlayer(playerId.trim());
+  }
+
   async getRecentGames(limit?: number): Promise<Game[]> {
     return this.matchRepo.getRecentGames(limit);
   }

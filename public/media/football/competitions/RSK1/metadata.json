@@ -1,0 +1,62 @@
+{
+  "id": "competition-RSK1-competition_logo",
+  "entityType": "COMPETITION",
+  "entityId": "RSK1",
+  "assetKind": "COMPETITION_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "PDM",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "Major League Soccer",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ae/2019_MLS_Cup_Playoffs_Logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:2019_MLS_Cup_Playoffs_Logo.png",
+    "attributionText": "Creator: Major League Soccer",
+    "verifiedAt": "2026-08-18T11:12:42.080Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ae/2019_MLS_Cup_Playoffs_Logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-18T11:12:42.807Z",
+  "processedAt": "2026-08-18T11:12:42.807Z",
+  "verifiedAt": "2026-08-18T11:12:42.080Z",
+  "sha256Hash": "cefe0917d4a06bef245544504d59923ef3b3481e846129fb3dea2110346504f9",
+  "sourceWidth": 694,
+  "sourceHeight": 364,
+  "sourceMimeType": "image/png",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/competitions/RSK1/logo-128.webp",
+      "publicUrl": "/media/football/competitions/RSK1/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 7018,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/competitions/RSK1/logo-256.webp",
+      "publicUrl": "/media/football/competitions/RSK1/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 18696,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/competitions/RSK1/logo-512.webp",
+      "publicUrl": "/media/football/competitions/RSK1/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 40200,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/competitions/RSK1/logo.webp",
+  "primaryPublicUrl": "/media/football/competitions/RSK1/logo.webp",
+  "createdAt": "2026-08-18T11:12:42.807Z",
+  "updatedAt": "2026-08-18T11:12:42.807Z"
+}

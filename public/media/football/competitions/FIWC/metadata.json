@@ -1,0 +1,62 @@
+{
+  "id": "competition-FIWC-competition_logo",
+  "entityType": "COMPETITION",
+  "entityId": "FIWC",
+  "assetKind": "COMPETITION_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "4hrue2kd83f",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/2022_world_cup_qualification.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:2022_world_cup_qualification.svg",
+    "attributionText": "Creator: 4hrue2kd83f",
+    "verifiedAt": "2026-08-18T11:15:58.271Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/2022_world_cup_qualification.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-18T11:15:59.306Z",
+  "processedAt": "2026-08-18T11:15:59.306Z",
+  "verifiedAt": "2026-08-18T11:15:58.271Z",
+  "sha256Hash": "8f83387f10ed3ace0a1a6dd50dcacbacf20c5e5de2f60083c5803d597299d705",
+  "sourceWidth": 2756,
+  "sourceHeight": 1214,
+  "sourceMimeType": "image/svg",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/competitions/FIWC/logo-128.webp",
+      "publicUrl": "/media/football/competitions/FIWC/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 2762,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/competitions/FIWC/logo-256.webp",
+      "publicUrl": "/media/football/competitions/FIWC/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 8340,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/competitions/FIWC/logo-512.webp",
+      "publicUrl": "/media/football/competitions/FIWC/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 22958,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/competitions/FIWC/logo.webp",
+  "primaryPublicUrl": "/media/football/competitions/FIWC/logo.webp",
+  "createdAt": "2026-08-18T11:15:59.306Z",
+  "updatedAt": "2026-08-18T11:15:59.306Z"
+}

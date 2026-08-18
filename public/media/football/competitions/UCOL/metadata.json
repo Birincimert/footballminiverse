@@ -1,0 +1,62 @@
+{
+  "id": "competition-UCOL-competition_logo",
+  "entityType": "COMPETITION",
+  "entityId": "UCOL",
+  "assetKind": "COMPETITION_LOGO",
+  "status": "READY",
+  "license": {
+    "licenseType": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "licenseVersion": "1.0",
+    "source": "wikimedia",
+    "provider": "wikimedia",
+    "creator": "WikipedyjniAK (derivative by S.A. Julio)",
+    "creatorUrl": null,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Kit_body_betis25CONLF.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "landingPageUrl": "https://commons.wikimedia.org/wiki/File:Kit_body_betis25CONLF.png",
+    "attributionText": "Creator: WikipedyjniAK (derivative by S.A. Julio)",
+    "verifiedAt": "2026-08-18T11:15:19.613Z",
+    "verificationMethod": "STRICT_METADATA_MATCH"
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Kit_body_betis25CONLF.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "downloadedAt": "2026-08-18T11:15:19.715Z",
+  "processedAt": "2026-08-18T11:15:19.715Z",
+  "verifiedAt": "2026-08-18T11:15:19.613Z",
+  "sha256Hash": "6d4204778a0421238190dc8253f6967ce916f748db32dddb87c32132a3a6ab0f",
+  "sourceWidth": 38,
+  "sourceHeight": 59,
+  "sourceMimeType": "image/png",
+  "variants": {
+    "thumb": {
+      "size": 128,
+      "relativePath": "football/competitions/UCOL/logo-128.webp",
+      "publicUrl": "/media/football/competitions/UCOL/logo-128.webp",
+      "width": 128,
+      "height": 128,
+      "fileSizeBytes": 1384,
+      "mimeType": "image/webp"
+    },
+    "medium": {
+      "size": 256,
+      "relativePath": "football/competitions/UCOL/logo-256.webp",
+      "publicUrl": "/media/football/competitions/UCOL/logo-256.webp",
+      "width": 256,
+      "height": 256,
+      "fileSizeBytes": 2598,
+      "mimeType": "image/webp"
+    },
+    "large": {
+      "size": 512,
+      "relativePath": "football/competitions/UCOL/logo-512.webp",
+      "publicUrl": "/media/football/competitions/UCOL/logo-512.webp",
+      "width": 512,
+      "height": 512,
+      "fileSizeBytes": 5410,
+      "mimeType": "image/webp"
+    }
+  },
+  "primaryRelativePath": "football/competitions/UCOL/logo.webp",
+  "primaryPublicUrl": "/media/football/competitions/UCOL/logo.webp",
+  "createdAt": "2026-08-18T11:15:19.715Z",
+  "updatedAt": "2026-08-18T11:15:19.715Z"
+}

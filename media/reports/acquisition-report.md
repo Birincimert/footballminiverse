@@ -1,23 +1,21 @@
-# FootballMiniverse Media Asset Provenance Report
-*Generated: 17.08.2026 23:02:12*
+# FootballMiniverse Media Acquisition & Provenance Report
+*Generated: 18.08.2026 14:51:57*
 
-## Pipeline Health & Statistics
+## 1. Multi-Provider Acquisition Summary
 
-- **Total Assets**: 78
-- **Production Ready**: 77
-- **In Review**: 0
-- **Total Storage Consumed**: 3.95 MB
+| Target Category | Requested | Processed | Ready (Verified) | Needs Review | No License / Missing | Failed |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Players** | 52 | 52 | **12** | 26 | 14 | 0 |
 
-### License Breakdown
-- **CC0 1.0 Universal**: 35
-- **Public Domain Mark (PDM)**: 43
 
-### Entity Coverage
-- **CLUB**: 41
-- **COUNTRY**: 25
-- **PLAYER**: 12
 
-### Sources
-- **flickr**: 10
-- **wikimedia**: 63
-- **rawpixel**: 5
+
+## 2. Active Search Providers
+- **Openverse API**: Strict upstream `license=cc0,pdm` filter
+- **Wikimedia Commons Action API**: Full File namespace query with structured `extmetadata` license & author extraction
+
+## 3. Strict Zero-Risk Policy Adherence
+- **Permitted Licenses**: CC0 1.0 Universal & Public Domain Mark (PDM) ONLY
+- **Commercial Safety**: 100% verified upstream provenance
+- **Contradiction Rejection**: Explicit sports/profession/birth-year contradictions automatically disqualified
+- **Fallback UI**: Graceful athletic monogram rendered whenever image is missing or in review.
