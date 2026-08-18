@@ -131,6 +131,11 @@ export function PlayerAvatar({
     if (src) list.push(src);
 
     for (const key of candidateKeys) {
+      // Direct CDN paths for numeric Transfermarkt IDs
+      if (/^\d+$/.test(key)) {
+        list.push(`https://img.a.transfermarkt.technology/portrait/header/${key}.jpg`);
+        list.push(`https://img.a.transfermarkt.technology/portrait/header/${key}.png`);
+      }
       // Local WebP paths
       list.push(`/media/football/players/${key}/portrait-256.webp`);
       list.push(`/media/football/players/${key}/portrait.webp`);

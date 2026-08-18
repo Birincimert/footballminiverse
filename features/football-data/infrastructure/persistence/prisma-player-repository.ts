@@ -235,6 +235,7 @@ export class PrismaPlayerRepository implements IPlayerRepository {
           { lastName: { startsWith: v, mode: "insensitive" } },
           { knownAs: { startsWith: v, mode: "insensitive" } },
           { slug: { startsWith: v, mode: "insensitive" } },
+          { slug: { contains: v, mode: "insensitive" } },
           { fullName: { startsWith: v, mode: "insensitive" } }
         );
       }
@@ -251,7 +252,8 @@ export class PrismaPlayerRepository implements IPlayerRepository {
           { displayName: { contains: ` ${v}`, mode: "insensitive" } },
           { fullName: { contains: ` ${v}`, mode: "insensitive" } },
           { displayName: { contains: `-${v}`, mode: "insensitive" } },
-          { slug: { contains: `-${v}`, mode: "insensitive" } }
+          { slug: { contains: `-${v}`, mode: "insensitive" } },
+          { slug: { contains: v, mode: "insensitive" } }
         );
       }
 
