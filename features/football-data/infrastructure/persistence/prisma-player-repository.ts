@@ -30,7 +30,7 @@ import type {
 import type { PositionCategory, PreferredFoot } from "../../domain/value-objects";
 import type { RandomSource } from "../../domain/random-source";
 import { defaultRandomSource } from "../../domain/random-source";
-import { calculatePlayerMatchRank } from "../search/text-normalizer";
+import { calculatePlayerMatchRank, normalizeSearchText } from "../search/text-normalizer";
 import { InMemoryPlayerRepository } from "./in-memory-player-repository";
 import { CURATED_FALLBACK_PLAYERS } from "./curated-fallback-data";
 
@@ -211,25 +211,53 @@ export class PrismaPlayerRepository implements IPlayerRepository {
         }));
       }
 
-      // Tier 1 & 2: Prefix Matches (Display name, Last name, Known as, Slug starts with query)
+      const searchVariants = Array.from(
+        new Set([
+          trimmed,
+          normalizeSearchText(trimmed),
+          trimmed.normalize("NFD").replace(/[\u0300-\u036f]/g, ""),
+          trimmed
+            .replace(/ç/gi, "c")
+            .replace(/ğ/gi, "g")
+            .replace(/ı/gi, "i")
+            .replace(/İ/g, "i")
+            .replace(/ö/gi, "o")
+            .replace(/ş/gi, "s")
+            .replace(/ü/gi, "u"),
+        ].filter(Boolean))
+      );
+
+      // Tier 1 & 2: Prefix Matches across all search variants
+      const prefixOR: Prisma.PlayerWhereInput[] = [];
+      for (const v of searchVariants) {
+        prefixOR.push(
+          { displayName: { startsWith: v, mode: "insensitive" } },
+          { lastName: { startsWith: v, mode: "insensitive" } },
+          { knownAs: { startsWith: v, mode: "insensitive" } },
+          { slug: { startsWith: v, mode: "insensitive" } },
+          { fullName: { startsWith: v, mode: "insensitive" } }
+        );
+      }
+
       const prefixWhere: Prisma.PlayerWhereInput = {
         ...baseWhere,
-        OR: [
-          { displayName: { startsWith: trimmed, mode: "insensitive" } },
-          { lastName: { startsWith: trimmed, mode: "insensitive" } },
-          { knownAs: { startsWith: trimmed, mode: "insensitive" } },
-          { slug: { startsWith: trimmed, mode: "insensitive" } },
-          { fullName: { startsWith: trimmed, mode: "insensitive" } },
-        ],
+        OR: prefixOR,
       };
 
-      // Tier 3: Token Prefix Matches (Word inside name starts with query, e.g. " Messi", " Ronaldo")
+      // Tier 3: Token Prefix Matches (Word inside name starts with query, e.g. " Messi", " Ronaldo", " Pedersen")
+      const tokenOR: Prisma.PlayerWhereInput[] = [];
+      for (const v of searchVariants) {
+        tokenOR.push(
+          { displayName: { contains: ` ${v}`, mode: "insensitive" } },
+          { fullName: { contains: ` ${v}`, mode: "insensitive" } },
+          { displayName: { contains: `-${v}`, mode: "insensitive" } },
+          { slug: { contains: `-${v}`, mode: "insensitive" } }
+        );
+      }
+
       const tokenWhere: Prisma.PlayerWhereInput = {
         ...baseWhere,
-        OR: [
-          { displayName: { contains: ` ${trimmed}`, mode: "insensitive" } },
-          { fullName: { contains: ` ${trimmed}`, mode: "insensitive" } },
-        ],
+        OR: tokenOR,
       };
 
       // Execute candidate queries with prioritization
@@ -240,7 +268,7 @@ export class PrismaPlayerRepository implements IPlayerRepository {
             nationality: true,
             playerClubs: { include: { club: true } },
           },
-          take: 60,
+          take: 80,
           orderBy: [{ marketValueEur: "desc" }, { displayName: "asc" }],
         }),
         this.db.player.findMany({
@@ -249,7 +277,7 @@ export class PrismaPlayerRepository implements IPlayerRepository {
             nationality: true,
             playerClubs: { include: { club: true } },
           },
-          take: 60,
+          take: 80,
           orderBy: [{ marketValueEur: "desc" }, { displayName: "asc" }],
         }),
       ]);
@@ -262,14 +290,19 @@ export class PrismaPlayerRepository implements IPlayerRepository {
       }
 
       // If we still need more candidates and query is 3+ characters, fetch substring matches
-      if (candidateMap.size < limit + offset + 10 && trimmed.length >= 3) {
+      if (candidateMap.size < limit + offset + 20 && trimmed.length >= 3) {
+        const subOR: Prisma.PlayerWhereInput[] = [];
+        for (const v of searchVariants) {
+          subOR.push(
+            { displayName: { contains: v, mode: "insensitive" } },
+            { fullName: { contains: v, mode: "insensitive" } },
+            { slug: { contains: v, mode: "insensitive" } }
+          );
+        }
+
         const substringWhere: Prisma.PlayerWhereInput = {
           ...baseWhere,
-          OR: [
-            { displayName: { contains: trimmed, mode: "insensitive" } },
-            { fullName: { contains: trimmed, mode: "insensitive" } },
-            { slug: { contains: trimmed, mode: "insensitive" } },
-          ],
+          OR: subOR,
         };
         const subRecords = await this.db.player.findMany({
           where: substringWhere,
@@ -277,7 +310,7 @@ export class PrismaPlayerRepository implements IPlayerRepository {
             nationality: true,
             playerClubs: { include: { club: true } },
           },
-          take: 40,
+          take: 60,
           orderBy: [{ marketValueEur: "desc" }, { displayName: "asc" }],
         });
         for (const r of subRecords) {

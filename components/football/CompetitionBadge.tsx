@@ -48,9 +48,14 @@ export function CompetitionBadge({
     if (src) list.push(src);
     if (competitionId) {
       const safeId = competitionId.replace(/[^a-zA-Z0-9_\-]/g, "_");
+      const lowerId = safeId.toLowerCase();
+      // 1. Direct official tournament logo CDN
+      list.push(`https://tmssl.akamaized.net/images/logo/header/${lowerId}.png`);
+      // 2. Local verified WebP
       list.push(`/media/football/competitions/${safeId}/logo-256.webp`);
       list.push(`/media/football/competitions/${safeId}/logo.webp`);
       list.push(`/media/football/competitions/${safeId}/logo-128.webp`);
+      // 3. Cloudflare R2 CDN
       list.push(`https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/competitions/${safeId}/logo-256.webp`);
       list.push(`https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/competitions/${safeId}/logo.webp`);
     }

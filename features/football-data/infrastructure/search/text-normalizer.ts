@@ -15,12 +15,13 @@ import type { SearchMatchRank } from "../../domain/value-objects";
 export function normalizeSearchText(text: string | null | undefined): string {
   if (!text) return "";
   return text
+    .replace(/[\u0130\u0131ıİ]/g, "i") // Turkish dotted/dotless I handling before decomposition
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[\u0130\u0131]/g, (match) => (match === "\u0130" ? "i" : "i")) // Turkish dotted/dotless I handling
+    .replace(/[\u0130\u0131ıİ]/g, "i")
     .replace(/[\u00df]/g, "ss") // German eszett
-    .replace(/[\u00f8\u00d8]/g, "o") // Nordic O
-    .replace(/[\u00e6\u00c6]/g, "ae") // Nordic ae
+    .replace(/[\u00f8\u00d8øØ]/g, "o") // Nordic O
+    .replace(/[\u00e6\u00c6æÆ]/g, "ae") // Nordic ae
     .toLowerCase()
     .trim();
 }

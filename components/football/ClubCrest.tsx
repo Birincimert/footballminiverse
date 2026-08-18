@@ -51,9 +51,13 @@ export function ClubCrest({
     if (src) list.push(src);
     if (clubId) {
       const safeId = clubId.replace(/[^a-zA-Z0-9_\-]/g, "_");
+      // 1. Direct official transparent crest CDN
+      list.push(`https://tmssl.akamaized.net/images/wappen/head/${safeId}.png`);
+      // 2. Local verified WebP
       list.push(`/media/football/clubs/${safeId}/logo-256.webp`);
       list.push(`/media/football/clubs/${safeId}/logo.webp`);
       list.push(`/media/football/clubs/${safeId}/logo-128.webp`);
+      // 3. Cloudflare R2 CDN
       list.push(`https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/clubs/${safeId}/logo-256.webp`);
       list.push(`https://pub-09bd51cb7e234afb963aa43c3f6aa15d.r2.dev/football/clubs/${safeId}/logo.webp`);
     }
