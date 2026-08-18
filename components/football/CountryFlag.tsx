@@ -34,17 +34,23 @@ export function CountryFlag({
   size = "md",
   className = "",
 }: CountryFlagProps) {
-  const [hasError, setHasError] = useState(false);
+  const [attemptIndex, setAttemptIndex] = useState(0);
   const [isLoaded, setIsLoaded] = useState(false);
 
   const sizeClass = sizeClasses[size];
   const lookupKey = (countryCode || countryId || "").toUpperCase();
 
-  const effectiveSrc = lookupKey
-    ? `/media/football/countries/${lookupKey.replace(/[^a-zA-Z0-9_\-]/g, "_")}/flag-128.webp`
-    : null;
+  const candidateUrls = React.useMemo(() => {
+    if (!lookupKey) return [];
+    const safeKey = lookupKey.replace(/[^a-zA-Z0-9_\-]/g, "_");
+    return [
+      `/media/football/countries/${safeKey}/flag-128.webp`,
+      `/media/football/countries/${safeKey}/flag.webp`,
+      `/media/football/countries/${safeKey}/flag-256.webp`,
+    ];
+  }, [lookupKey]);
 
-  const shouldShowImage = effectiveSrc && !hasError;
+  const currentSrc = attemptIndex < candidateUrls.length ? candidateUrls[attemptIndex] : null;
 
   return (
     <div
@@ -52,13 +58,17 @@ export function CountryFlag({
       aria-label={`Flag of ${name}`}
       title={name}
     >
-      {shouldShowImage ? (
+      {currentSrc ? (
         <img
-          src={effectiveSrc}
+          key={currentSrc}
+          src={currentSrc}
           alt={name}
           loading="lazy"
           onLoad={() => setIsLoaded(true)}
-          onError={() => setHasError(true)}
+          onError={() => {
+            setIsLoaded(false);
+            setAttemptIndex((prev) => prev + 1);
+          }}
           className={`w-full h-full object-cover transition-opacity duration-200 ${
             isLoaded ? "opacity-100" : "opacity-0"
           }`}

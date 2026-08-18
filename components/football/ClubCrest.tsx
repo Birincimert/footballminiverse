@@ -31,7 +31,7 @@ export function ClubCrest({
   size = "md",
   className = "",
 }: ClubCrestProps) {
-  const [hasError, setHasError] = useState(false);
+  const [attemptIndex, setAttemptIndex] = useState(0);
   const [isLoaded, setIsLoaded] = useState(false);
 
   const initial = (
@@ -46,26 +46,36 @@ export function ClubCrest({
 
   const sizeClass = sizeClasses[size];
 
-  const effectiveSrc =
-    src ||
-    (clubId
-      ? `/media/football/clubs/${clubId.replace(/[^a-zA-Z0-9_\-]/g, "_")}/logo-256.webp`
-      : null);
+  const candidateUrls = React.useMemo(() => {
+    const list: string[] = [];
+    if (src) list.push(src);
+    if (clubId) {
+      const safeId = clubId.replace(/[^a-zA-Z0-9_\-]/g, "_");
+      list.push(`/media/football/clubs/${safeId}/logo-256.webp`);
+      list.push(`/media/football/clubs/${safeId}/logo.webp`);
+      list.push(`/media/football/clubs/${safeId}/logo-128.webp`);
+    }
+    return list;
+  }, [src, clubId]);
 
-  const shouldShowImage = effectiveSrc && !hasError;
+  const currentSrc = attemptIndex < candidateUrls.length ? candidateUrls[attemptIndex] : null;
 
   return (
     <div
       className={`relative shrink-0 select-none flex items-center justify-center ${sizeClass} ${className}`}
       aria-label={`Crest for ${name}`}
     >
-      {shouldShowImage ? (
+      {currentSrc ? (
         <img
-          src={effectiveSrc}
+          key={currentSrc}
+          src={currentSrc}
           alt={name}
           loading="lazy"
           onLoad={() => setIsLoaded(true)}
-          onError={() => setHasError(true)}
+          onError={() => {
+            setIsLoaded(false);
+            setAttemptIndex((prev) => prev + 1);
+          }}
           className={`w-full h-full object-contain transition-opacity duration-200 ${
             isLoaded ? "opacity-100" : "opacity-0"
           }`}

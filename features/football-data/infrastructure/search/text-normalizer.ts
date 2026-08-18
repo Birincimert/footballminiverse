@@ -51,40 +51,55 @@ export function calculatePlayerMatchRank(player: Player, rawQuery: string): Sear
   const query = normalizeSearchText(rawQuery);
   if (!query) return null;
 
-  const names = [
+  const primaryNames = [
     player.displayName,
-    player.fullName,
     player.knownAs,
-    player.firstName && player.lastName ? `${player.firstName} ${player.lastName}` : null,
     player.lastName,
+    player.firstName && player.lastName ? `${player.firstName} ${player.lastName}` : null,
+    player.firstName,
   ]
     .filter((n): n is string => Boolean(n))
     .map(normalizeSearchText);
 
-  if (names.length === 0) return null;
+  const fullName = normalizeSearchText(player.fullName);
+  const slug = normalizeSearchText(player.slug);
 
-  // 1. Exact full-name / knownAs match
-  if (names.some((name) => name === query)) {
+  const allNames = Array.from(new Set([...primaryNames, fullName, slug].filter(Boolean)));
+  if (allNames.length === 0) return null;
+
+  // 1. Exact match against any primary name, knownAs, full name, or slug
+  if (allNames.some((name) => name === query)) {
     return { rank: 1, score: 1.0 };
   }
 
-  // 2. Primary display / full name starts with query prefix
-  const primaryNames = [player.displayName, player.fullName]
+  // 2. Primary display name or full name starts with query prefix (e.g. "raph" -> "Raphaël Varane")
+  const primaryStartNames = [player.displayName, player.fullName]
     .filter((n): n is string => Boolean(n))
     .map(normalizeSearchText);
 
-  if (primaryNames.some((name) => name.startsWith(query))) {
+  if (primaryStartNames.some((name) => name.startsWith(query))) {
     return { rank: 2, score: 0.85 };
   }
 
-  // 3. Any individual word token or surname starts with query prefix (e.g. searching "var" matches Raphael Varane)
-  const allTokens = names.flatMap((name) => extractSearchTokens(name));
-  if (allTokens.some((token) => token.startsWith(query))) {
+  // 3. Any individual word token in primary names, knownAs, or surname starts with query prefix (e.g. "Messi", "Varane", "Ronaldo")
+  const primaryTokens = Array.from(
+    new Set([
+      ...primaryNames.flatMap((name) => extractSearchTokens(name)),
+      ...(player.knownAs ? [normalizeSearchText(player.knownAs)] : []),
+    ])
+  );
+  if (primaryTokens.some((token) => token.startsWith(query))) {
     return { rank: 3, score: 0.70 };
   }
 
-  // 4. Substring containment anywhere in names
-  if (names.some((name) => name.includes(query))) {
+  // 4. Any token in secondary full name starts with query prefix (only for queries >= 3 chars or exact token)
+  const fullTokens = Array.from(new Set(extractSearchTokens(fullName)));
+  if (query.length >= 3 && fullTokens.some((token) => token.startsWith(query))) {
+    return { rank: 3, score: 0.65 };
+  }
+
+  // 5. Substring containment inside primary display name / knownAs (strictly queries >= 3 chars)
+  if (query.length >= 3 && primaryNames.some((name) => name.includes(query))) {
     return { rank: 4, score: 0.50 };
   }
 

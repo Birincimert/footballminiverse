@@ -2,8 +2,9 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import type { CandidatePlayerDto, CellCriterion } from "../domain/types";
-import { PlayerAvatar } from "./PlayerAvatar";
+import { ClubCrest, CompetitionBadge, CountryFlag, PlayerAvatar } from "../../../../components/football";
 import { CURATED_FALLBACK_PLAYERS } from "../../../football-data/infrastructure/persistence/curated-fallback-data";
+import { calculatePlayerMatchRank } from "../../../football-data/infrastructure/search/text-normalizer";
 
 interface PlayerSearchModalProps {
   isOpen: boolean;
@@ -11,6 +12,29 @@ interface PlayerSearchModalProps {
   colCriterion: CellCriterion;
   onSelectPlayer: (player: CandidatePlayerDto) => void;
   onClose: () => void;
+}
+
+function renderCriterionPill(criterion: CellCriterion) {
+  return (
+    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-primary/15 text-primary border border-primary/30">
+      {criterion.type === "CLUB" ? (
+        <ClubCrest clubId={criterion.value} name={criterion.label} size="xs" />
+      ) : criterion.type === "NATIONALITY" ? (
+        <CountryFlag
+          countryCode={criterion.metadata?.countryCode || criterion.value}
+          flagEmoji={criterion.badgeIcon}
+          name={criterion.label}
+          size="xs"
+          className="rounded-xs shadow-xs"
+        />
+      ) : criterion.type === "COMPETITION" ? (
+        <CompetitionBadge competitionId={criterion.value} name={criterion.label} size="xs" />
+      ) : criterion.badgeIcon ? (
+        <span>{criterion.badgeIcon}</span>
+      ) : null}
+      <span>{criterion.label}</span>
+    </span>
+  );
 }
 
 export function PlayerSearchModal({
@@ -99,13 +123,30 @@ export function PlayerSearchModal({
         }
       } catch (err: unknown) {
         if ((err as Error)?.name !== "AbortError" && isCurrent) {
-          const qLower = trimmedQuery.toLowerCase();
-          const localMatches = CURATED_FALLBACK_PLAYERS.filter(
-            (p) =>
-              p.displayName.toLowerCase().includes(qLower) ||
-              p.fullName.toLowerCase().includes(qLower) ||
-              p.slug.includes(qLower)
-          ).slice(0, 15);
+          // Deterministic ranking search on curated fallback data
+          const rankedFallback: Array<{
+            player: (typeof CURATED_FALLBACK_PLAYERS)[number];
+            rank: number;
+            score: number;
+          }> = [];
+
+          for (const p of CURATED_FALLBACK_PLAYERS) {
+            const match = calculatePlayerMatchRank(p, trimmedQuery);
+            if (match) {
+              rankedFallback.push({ player: p, rank: match.rank, score: match.score });
+            }
+          }
+
+          rankedFallback.sort((a, b) => {
+            if (a.rank !== b.rank) return a.rank - b.rank;
+            if (a.score !== b.score) return b.score - a.score;
+            const mvA = a.player.marketValueEur || 0;
+            const mvB = b.player.marketValueEur || 0;
+            if (mvB !== mvA) return mvB - mvA;
+            return a.player.displayName.localeCompare(b.player.displayName);
+          });
+
+          const localMatches = rankedFallback.slice(0, 15).map((m) => m.player);
 
           setCandidates(
             localMatches.map((p) => ({
@@ -204,15 +245,9 @@ export function PlayerSearchModal({
               Must satisfy both criteria:
             </span>
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-primary/15 text-primary border border-primary/30">
-                {rowCriterion.badgeIcon && <span>{rowCriterion.badgeIcon}</span>}
-                <span>{rowCriterion.label}</span>
-              </span>
+              {renderCriterionPill(rowCriterion)}
               <span className="text-xs text-muted-foreground font-black">&times;</span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-primary/15 text-primary border border-primary/30">
-                {colCriterion.badgeIcon && <span>{colCriterion.badgeIcon}</span>}
-                <span>{colCriterion.label}</span>
-              </span>
+              {renderCriterionPill(colCriterion)}
             </div>
           </div>
 
@@ -281,6 +316,7 @@ export function PlayerSearchModal({
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <PlayerAvatar
+                      playerId={player.id}
                       src={player.avatarUrl}
                       name={player.displayName}
                       initials={player.avatarInitial}
@@ -289,11 +325,16 @@ export function PlayerSearchModal({
                       className={isHighlighted ? "ring-2 ring-primary-foreground/30" : ""}
                     />
                     <div className="min-w-0">
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-center gap-2">
                         <span className="font-black text-sm truncate tracking-tight">{player.displayName}</span>
-                        <span className="text-sm shrink-0 drop-shadow-xs" title={player.nationality.name}>
-                          {player.nationality.flagEmoji}
-                        </span>
+                        <CountryFlag
+                          countryCode={player.nationality.code}
+                          countryId={player.nationality.id}
+                          flagEmoji={player.nationality.flagEmoji}
+                          name={player.nationality.name}
+                          size="xs"
+                          className="shrink-0 rounded-xs shadow-xs"
+                        />
                       </div>
                       <p
                         className={`text-xs truncate font-medium ${

@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import type { GridCell, TicTacToeStats } from "../domain/types";
-import { PlayerAvatar } from "./PlayerAvatar";
+import { PlayerAvatar } from "../../../../components/football";
 
 interface GameCompletionModalProps {
   isOpen: boolean;
@@ -122,6 +122,7 @@ export function GameCompletionModal({
                     className="p-1.5 sm:p-2 rounded-lg sm:rounded-xl bg-surface-elevated border border-primary/30 flex items-center gap-2 overflow-hidden shadow-xs"
                   >
                     <PlayerAvatar
+                      playerId={player.id}
                       src={player.avatarUrl}
                       name={player.displayName}
                       initials={player.avatarInitial}

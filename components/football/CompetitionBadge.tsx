@@ -29,7 +29,7 @@ export function CompetitionBadge({
   size = "md",
   className = "",
 }: CompetitionBadgeProps) {
-  const [hasError, setHasError] = useState(false);
+  const [attemptIndex, setAttemptIndex] = useState(0);
   const [isLoaded, setIsLoaded] = useState(false);
 
   const initial = (
@@ -43,26 +43,36 @@ export function CompetitionBadge({
 
   const sizeClass = sizeClasses[size];
 
-  const effectiveSrc =
-    src ||
-    (competitionId
-      ? `/media/football/competitions/${competitionId.replace(/[^a-zA-Z0-9_\-]/g, "_")}/logo-256.webp`
-      : null);
+  const candidateUrls = React.useMemo(() => {
+    const list: string[] = [];
+    if (src) list.push(src);
+    if (competitionId) {
+      const safeId = competitionId.replace(/[^a-zA-Z0-9_\-]/g, "_");
+      list.push(`/media/football/competitions/${safeId}/logo-256.webp`);
+      list.push(`/media/football/competitions/${safeId}/logo.webp`);
+      list.push(`/media/football/competitions/${safeId}/logo-128.webp`);
+    }
+    return list;
+  }, [src, competitionId]);
 
-  const shouldShowImage = effectiveSrc && !hasError;
+  const currentSrc = attemptIndex < candidateUrls.length ? candidateUrls[attemptIndex] : null;
 
   return (
     <div
       className={`relative shrink-0 select-none flex items-center justify-center ${sizeClass} ${className}`}
       aria-label={`Badge for ${name}`}
     >
-      {shouldShowImage ? (
+      {currentSrc ? (
         <img
-          src={effectiveSrc}
+          key={currentSrc}
+          src={currentSrc}
           alt={name}
           loading="lazy"
           onLoad={() => setIsLoaded(true)}
-          onError={() => setHasError(true)}
+          onError={() => {
+            setIsLoaded(false);
+            setAttemptIndex((prev) => prev + 1);
+          }}
           className={`w-full h-full object-contain transition-opacity duration-200 ${
             isLoaded ? "opacity-100" : "opacity-0"
           }`}

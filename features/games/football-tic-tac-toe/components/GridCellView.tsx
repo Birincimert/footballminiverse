@@ -2,7 +2,7 @@
 
 import React from "react";
 import type { GridCell } from "../domain/types";
-import { PlayerAvatar } from "./PlayerAvatar";
+import { CountryFlag, PlayerAvatar } from "../../../../components/football";
 
 interface GridCellViewProps {
   cell: GridCell;
@@ -46,13 +46,14 @@ export function GridCellView({
       >
         {/* Top bar: Flag and Success Badge */}
         <div className="flex items-center justify-between w-full">
-          <span
-            className="text-xs sm:text-sm drop-shadow-xs"
-            title={player.nationality.name}
-            aria-hidden="true"
-          >
-            {player.nationality.flagEmoji}
-          </span>
+          <CountryFlag
+            countryCode={player.nationality.code}
+            countryId={player.nationality.id}
+            flagEmoji={player.nationality.flagEmoji}
+            name={player.nationality.name}
+            size="xs"
+            className="rounded-xs shadow-xs"
+          />
           <span
             className="flex h-4 w-4 sm:h-5 sm:w-5 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 shrink-0"
             title="Solved"
@@ -66,6 +67,7 @@ export function GridCellView({
         {/* Center / Avatar Area */}
         <div className="flex justify-center my-auto py-0.5">
           <PlayerAvatar
+            playerId={player.id}
             src={player.avatarUrl}
             name={player.displayName}
             initials={player.avatarInitial}

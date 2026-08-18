@@ -1,14 +1,54 @@
 "use client";
 
 import React, { useMemo } from "react";
-import type { GridCell, TicTacToeBoard } from "../domain/types";
+import type { CellCriterion, GridCell, TicTacToeBoard } from "../domain/types";
 import { GridCellView } from "./GridCellView";
+import { ClubCrest, CompetitionBadge, CountryFlag } from "../../../../components/football";
 
 interface TicTacToeBoardProps {
   board: TicTacToeBoard;
   grid: GridCell[][];
   selectedCellCoords: { row: number; col: number } | null;
   onSelectCell: (row: number, col: number) => void;
+}
+
+function renderCriterionMedia(criterion: CellCriterion) {
+  if (criterion.type === "CLUB") {
+    return (
+      <ClubCrest
+        clubId={criterion.value}
+        name={criterion.label}
+        size="lg"
+        className="my-1 sm:my-1.5 drop-shadow-xs"
+      />
+    );
+  }
+  if (criterion.type === "NATIONALITY") {
+    return (
+      <CountryFlag
+        countryCode={criterion.metadata?.countryCode || criterion.value}
+        flagEmoji={criterion.badgeIcon}
+        name={criterion.label}
+        size="lg"
+        className="my-1 sm:my-1.5 rounded-xs shadow-xs"
+      />
+    );
+  }
+  if (criterion.type === "COMPETITION") {
+    return (
+      <CompetitionBadge
+        competitionId={criterion.value}
+        name={criterion.label}
+        size="lg"
+        className="my-1 sm:my-1.5 drop-shadow-xs"
+      />
+    );
+  }
+  return (
+    <span className="text-sm sm:text-lg my-1 sm:my-1.5 drop-shadow-xs">
+      {criterion.badgeIcon || "⚡"}
+    </span>
+  );
 }
 
 export function TicTacToeBoard({
@@ -90,9 +130,7 @@ export function TicTacToeBoard({
                 : "League"}
             </span>
 
-            {colCriterion.badgeIcon && (
-              <span className="text-xs sm:text-base my-0.5 drop-shadow-xs">{colCriterion.badgeIcon}</span>
-            )}
+            {renderCriterionMedia(colCriterion)}
 
             <span className="text-[10px] sm:text-xs md:text-sm font-extrabold text-foreground tracking-tight leading-tight line-clamp-2 px-0.5">
               {colCriterion.label}
@@ -121,9 +159,7 @@ export function TicTacToeBoard({
                     : "Criterion"}
                 </span>
 
-                {rowCriterion.badgeIcon && (
-                  <span className="text-xs sm:text-base my-0.5 drop-shadow-xs">{rowCriterion.badgeIcon}</span>
-                )}
+                {renderCriterionMedia(rowCriterion)}
 
                 <span className="text-[10px] sm:text-xs md:text-sm font-extrabold text-foreground tracking-tight leading-tight line-clamp-2 px-0.5">
                   {rowCriterion.label}

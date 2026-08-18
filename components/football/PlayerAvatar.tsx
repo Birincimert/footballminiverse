@@ -60,7 +60,7 @@ export function PlayerAvatar({
   className = "",
   showFlagBadge = false,
 }: PlayerAvatarProps) {
-  const [hasError, setHasError] = useState(false);
+  const [attemptIndex, setAttemptIndex] = useState(0);
   const [isLoaded, setIsLoaded] = useState(false);
 
   // Compute initials if not provided
@@ -79,14 +79,20 @@ export function PlayerAvatar({
   const roundedClass = shape === "circle" ? "rounded-full" : "rounded-xl";
   const gradientClass = getPlayerGradient(name);
 
-  // Resolve verified image path if playerId or src is provided
-  const effectiveSrc =
-    src ||
-    (playerId
-      ? `/media/football/players/${playerId.replace(/[^a-zA-Z0-9_\-]/g, "_")}/portrait-256.webp`
-      : null);
+  // Resolve candidate image paths
+  const candidateUrls = React.useMemo(() => {
+    const list: string[] = [];
+    if (src) list.push(src);
+    if (playerId) {
+      const safeId = playerId.replace(/[^a-zA-Z0-9_\-]/g, "_");
+      list.push(`/media/football/players/${safeId}/portrait-256.webp`);
+      list.push(`/media/football/players/${safeId}/portrait.webp`);
+      list.push(`/media/football/players/${safeId}/portrait-128.webp`);
+    }
+    return list;
+  }, [src, playerId]);
 
-  const shouldShowImage = effectiveSrc && !hasError;
+  const currentSrc = attemptIndex < candidateUrls.length ? candidateUrls[attemptIndex] : null;
 
   return (
     <div
@@ -96,7 +102,7 @@ export function PlayerAvatar({
       <div
         className={`relative w-full h-full overflow-hidden border border-border/80 shadow-xs ${roundedClass} flex items-center justify-center`}
       >
-        {shouldShowImage ? (
+        {currentSrc ? (
           <>
             {!isLoaded && (
               <div
@@ -106,11 +112,15 @@ export function PlayerAvatar({
               </div>
             )}
             <img
-              src={effectiveSrc}
+              key={currentSrc}
+              src={currentSrc}
               alt={name}
               loading="lazy"
               onLoad={() => setIsLoaded(true)}
-              onError={() => setHasError(true)}
+              onError={() => {
+                setIsLoaded(false);
+                setAttemptIndex((prev) => prev + 1);
+              }}
               className={`w-full h-full object-cover transition-opacity duration-200 ${
                 isLoaded ? "opacity-100" : "opacity-0"
               }`}
