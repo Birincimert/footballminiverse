@@ -141,6 +141,10 @@ export class PrismaPlayerRepository implements IPlayerRepository {
   ): Promise<Player[]> {
     return this.relationshipRepo.getPlayersByBothCompetitions(competitionIdA, competitionIdB, limit);
   }
+
+  async hasPlayedInCompetition(playerId: string, competitionId: string): Promise<boolean> {
+    return this.relationshipRepo.hasPlayedInCompetition(playerId, competitionId);
+  }
 }
 
 export {

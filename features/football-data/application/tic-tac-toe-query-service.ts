@@ -18,6 +18,8 @@ export interface CellMatchCriteria {
   nationalityCode?: string;
   competitionId?: string;
   competitionLabel?: string;
+  competitionIdB?: string;
+  competitionLabelB?: string;
   trophyId?: string;
 }
 
@@ -203,20 +205,39 @@ export class TicTacToeQueryService {
       };
     }
 
-    // 3. Competition / League check
+    // 3. Competition / League check (first competition)
     if (criteria.competitionId) {
       let playedInLeague = compIds.has(criteria.competitionId);
       if (!playedInLeague) {
-        // Check if player has match appearances or transfers in that competition
-        const compMatches = await this.playerRepo.getPlayersByCompetition(
-          criteria.competitionId,
-          50
+        playedInLeague = await this.playerRepo.hasPlayedInCompetition(
+          playerId,
+          criteria.competitionId
         );
-        playedInLeague = compMatches.some((p) => p.id === playerId);
       }
 
       if (!playedInLeague) {
         const compName = criteria.competitionLabel || criteria.competitionId;
+        return {
+          isValid: false,
+          code: "PLAYER_NOT_IN_COMPETITION",
+          params: { player: playerName, competition: compName },
+          reason: `${playerName} never played in ${compName}.`,
+        };
+      }
+    }
+
+    // 3b. Competition / League check (second competition for Competition x Competition cells)
+    if (criteria.competitionIdB) {
+      let playedInLeagueB = compIds.has(criteria.competitionIdB);
+      if (!playedInLeagueB) {
+        playedInLeagueB = await this.playerRepo.hasPlayedInCompetition(
+          playerId,
+          criteria.competitionIdB
+        );
+      }
+
+      if (!playedInLeagueB) {
+        const compName = criteria.competitionLabelB || criteria.competitionIdB;
         return {
           isValid: false,
           code: "PLAYER_NOT_IN_COMPETITION",

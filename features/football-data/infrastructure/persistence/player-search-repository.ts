@@ -12,7 +12,7 @@ import type {
   PlayerSearchResult,
 } from "../../domain/repository-contracts";
 import type { PositionCategory, PreferredFoot } from "../../domain/value-objects";
-import { calculatePlayerMatchRank, normalizeSearchText } from "../search/text-normalizer";
+import { calculatePlayerMatchRank, extractSearchTokens, normalizeSearchText } from "../search/text-normalizer";
 
 export class PlayerSearchRepository {
   private readonly searchCache = new Map<string, { timestamp: number; results: PlayerSearchResult[] }>();
@@ -121,6 +121,15 @@ export class PlayerSearchRepository {
       if (rawNorm.length >= 3) {
         matchConditions.push(Prisma.sql`LOWER(p."displayName") LIKE ${substringPattern}`);
         matchConditions.push(Prisma.sql`LOWER(p."fullName") LIKE ${substringPattern}`);
+      }
+
+      const tokens = extractSearchTokens(rawNorm);
+      if (tokens.length >= 2) {
+        const tokenClauses = tokens.map((tok) => {
+          const pat = `%${tok}%`;
+          return Prisma.sql`(LOWER(p."displayName") LIKE ${pat} OR LOWER(p."fullName") LIKE ${pat} OR LOWER(p.slug) LIKE ${pat} OR (p."knownAs" IS NOT NULL AND LOWER(p."knownAs") LIKE ${pat}))`;
+        });
+        matchConditions.push(Prisma.sql`(${Prisma.join(tokenClauses, " AND ")})`);
       }
 
       const conditions: Prisma.Sql[] = [Prisma.sql`(${Prisma.join(matchConditions, " OR ")})`];
@@ -260,7 +269,8 @@ export class PlayerSearchRepository {
 
       this.searchCache.set(cacheKey, { timestamp: Date.now(), results: sliced });
       return sliced;
-    } catch {
+    } catch (e) {
+      console.error("SQL Search error:", e);
       return this.fallbackRepo ? this.fallbackRepo.search(query, options) : [];
     }
   }

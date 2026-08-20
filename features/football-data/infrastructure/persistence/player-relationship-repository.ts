@@ -563,32 +563,80 @@ export class PlayerRelationshipRepository {
   ): Promise<Player[]> {
     try {
       const boundedLimit = Math.min(limit, 50);
-      const records = await this.db.player.findMany({
-        where: {
-          playerClubs: {
-            some: {
-              club: {
-                domesticCompetitionId: competitionId,
-              },
-            },
-          },
-        },
-        include: {
-          nationality: true,
-          playerClubs: {
-            include: { club: true },
-          },
-        },
-        take: boundedLimit,
-        skip: offset,
-        orderBy: { marketValueEur: "desc" },
-      });
+      const compCodes =
+        competitionId === "CL"
+          ? ["CL", "CLQ"]
+          : competitionId === "EL"
+          ? ["EL", "ELQ"]
+          : competitionId === "UCOL"
+          ? ["UCOL", "ECLQ"]
+          : [competitionId];
 
-      if (records.length === 0 && this.fallbackRepo) {
+      const sql = Prisma.sql`
+        SELECT sub.* FROM (
+          SELECT DISTINCT ON (p.id)
+                 p.id, p.slug, p."firstName", p."lastName", p."fullName", p."displayName", p."knownAs",
+                 p."dateOfBirth", p."countryOfBirth", p."cityOfBirth", p."nationalityId", p."heightCm",
+                 p."preferredFoot", p."positionCategory", p."specificPosition", p."avatarUrl",
+                 p."currentClubId", p."marketValueEur", p."highestMarketValueEur", p."isRetired", p."trophiesWon",
+                 p."createdAt", p."updatedAt",
+                 c.id as "c_id", c.name as "c_name", c.code as "c_code", c."flagEmoji" as "c_flagEmoji", c.continent as "c_continent"
+          FROM players p
+          JOIN player_clubs pc ON pc."playerId" = p.id
+          JOIN clubs cl ON pc."clubId" = cl.id
+          LEFT JOIN countries c ON p."nationalityId" = c.id
+          WHERE cl."domesticCompetitionId" = ${competitionId}
+             OR EXISTS (
+                SELECT 1 FROM appearances a WHERE a."playerId" = p.id AND a."competitionId" = ANY(${compCodes}::text[])
+             )
+          ORDER BY p.id, p."marketValueEur" DESC NULLS LAST
+        ) sub
+        ORDER BY sub."marketValueEur" DESC NULLS LAST, sub."displayName" ASC
+        LIMIT ${boundedLimit} OFFSET ${offset};
+      `;
+
+      const rows = (await this.db.$queryRaw(sql)) as RawPlayerRow[];
+
+      if (rows.length === 0 && this.fallbackRepo) {
         return this.fallbackRepo.getPlayersByCompetition(competitionId, limit, offset);
       }
 
-      return records.map((r) => mapPrismaPlayerRecord(r));
+      return rows.map((r) => ({
+        id: r.id,
+        slug: r.slug,
+        firstName: r.firstName,
+        lastName: r.lastName,
+        fullName: r.fullName,
+        displayName: r.displayName,
+        knownAs: r.knownAs,
+        dateOfBirth: r.dateOfBirth,
+        countryOfBirth: r.countryOfBirth,
+        cityOfBirth: r.cityOfBirth,
+        nationalityId: r.nationalityId,
+        nationality: r.c_id
+          ? {
+              id: r.c_id,
+              name: r.c_name || "Unknown Country",
+              code: r.c_code || "XX",
+              flagEmoji: r.c_flagEmoji || "🌐",
+              continent: r.c_continent || undefined,
+              createdAt: r.createdAt,
+              updatedAt: r.updatedAt,
+            }
+          : undefined,
+        heightCm: r.heightCm,
+        preferredFoot: (r.preferredFoot || "Unknown") as PreferredFoot,
+        positionCategory: (r.positionCategory || "Midfielder") as PositionCategory,
+        specificPosition: r.specificPosition || r.positionCategory,
+        avatarUrl: r.avatarUrl,
+        currentClubId: r.currentClubId,
+        marketValueEur: r.marketValueEur != null ? Number(r.marketValueEur) : null,
+        highestMarketValueEur: r.highestMarketValueEur != null ? Number(r.highestMarketValueEur) : null,
+        isRetired: Boolean(r.isRetired),
+        trophiesWon: r.trophiesWon ?? [],
+        createdAt: r.createdAt,
+        updatedAt: r.updatedAt,
+      }));
     } catch {
       return this.fallbackRepo ? this.fallbackRepo.getPlayersByCompetition(competitionId, limit, offset) : [];
     }
@@ -602,6 +650,14 @@ export class PlayerRelationshipRepository {
     try {
       const boundedLimit = Math.min(limit, 50);
       const normalizedNat = nationalityId.toLowerCase();
+      const compCodes =
+        competitionId === "CL"
+          ? ["CL", "CLQ"]
+          : competitionId === "EL"
+          ? ["EL", "ELQ"]
+          : competitionId === "UCOL"
+          ? ["UCOL", "ECLQ"]
+          : [competitionId];
 
       const sql = Prisma.sql`
         SELECT sub.* FROM (
@@ -618,7 +674,7 @@ export class PlayerRelationshipRepository {
           LEFT JOIN countries c ON p."nationalityId" = c.id
           WHERE (p."nationalityId" = ${normalizedNat} OR LOWER(c.name) = ${normalizedNat} OR LOWER(c.code) = ${normalizedNat})
             AND (cl."domesticCompetitionId" = ${competitionId} OR EXISTS (
-              SELECT 1 FROM appearances a WHERE a."playerId" = p.id AND a."competitionId" = ${competitionId}
+              SELECT 1 FROM appearances a WHERE a."playerId" = p.id AND a."competitionId" = ANY(${compCodes}::text[])
             ))
           ORDER BY p.id, p."marketValueEur" DESC NULLS LAST
         ) sub
@@ -680,6 +736,23 @@ export class PlayerRelationshipRepository {
   ): Promise<Player[]> {
     try {
       const boundedLimit = Math.min(limit, 50);
+      const compCodesA =
+        competitionIdA === "CL"
+          ? ["CL", "CLQ"]
+          : competitionIdA === "EL"
+          ? ["EL", "ELQ"]
+          : competitionIdA === "UCOL"
+          ? ["UCOL", "ECLQ"]
+          : [competitionIdA];
+
+      const compCodesB =
+        competitionIdB === "CL"
+          ? ["CL", "CLQ"]
+          : competitionIdB === "EL"
+          ? ["EL", "ELQ"]
+          : competitionIdB === "UCOL"
+          ? ["UCOL", "ECLQ"]
+          : [competitionIdB];
 
       const sql = Prisma.sql`
         SELECT sub.* FROM (
@@ -697,10 +770,10 @@ export class PlayerRelationshipRepository {
           JOIN clubs cl2 ON pc2."clubId" = cl2.id
           LEFT JOIN countries c ON p."nationalityId" = c.id
           WHERE (cl1."domesticCompetitionId" = ${competitionIdA} OR EXISTS (
-                  SELECT 1 FROM appearances a1 WHERE a1."playerId" = p.id AND a1."competitionId" = ${competitionIdA}
+                  SELECT 1 FROM appearances a1 WHERE a1."playerId" = p.id AND a1."competitionId" = ANY(${compCodesA}::text[])
                 ))
             AND (cl2."domesticCompetitionId" = ${competitionIdB} OR EXISTS (
-                  SELECT 1 FROM appearances a2 WHERE a2."playerId" = p.id AND a2."competitionId" = ${competitionIdB}
+                  SELECT 1 FROM appearances a2 WHERE a2."playerId" = p.id AND a2."competitionId" = ANY(${compCodesB}::text[])
                 ))
           ORDER BY p.id, p."marketValueEur" DESC NULLS LAST
         ) sub
@@ -752,6 +825,42 @@ export class PlayerRelationshipRepository {
       }));
     } catch {
       return this.fallbackRepo ? this.fallbackRepo.getPlayersByBothCompetitions(competitionIdA, competitionIdB, limit) : [];
+    }
+  }
+
+  async hasPlayedInCompetition(playerId: string, competitionId: string): Promise<boolean> {
+    try {
+      const compCodes =
+        competitionId === "CL"
+          ? ["CL", "CLQ"]
+          : competitionId === "EL"
+          ? ["EL", "ELQ"]
+          : competitionId === "UCOL"
+          ? ["UCOL", "ECLQ"]
+          : [competitionId];
+
+      const sql = Prisma.sql`
+        SELECT 1 as matched
+        FROM players p
+        WHERE p.id = ${playerId}
+          AND (
+            EXISTS (
+              SELECT 1 FROM player_clubs pc
+              JOIN clubs cl ON pc."clubId" = cl.id
+              WHERE pc."playerId" = p.id AND cl."domesticCompetitionId" = ${competitionId}
+            )
+            OR EXISTS (
+              SELECT 1 FROM appearances a
+              WHERE a."playerId" = p.id AND a."competitionId" = ANY(${compCodes}::text[])
+            )
+          )
+        LIMIT 1;
+      `;
+
+      const rows = (await this.db.$queryRaw(sql)) as Array<{ matched: number }>;
+      return rows.length > 0;
+    } catch {
+      return false;
     }
   }
 }

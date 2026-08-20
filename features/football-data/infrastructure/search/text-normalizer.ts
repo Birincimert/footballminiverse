@@ -99,6 +99,24 @@ export function calculatePlayerMatchRank(player: Player, rawQuery: string): Sear
     return { rank: 2, score: 0.85 };
   }
 
+  // 3b. Multi-token match (e.g. "bruno fer", "virgil van", "douglas cos", "ruben di")
+  const queryTokens = extractSearchTokens(query);
+  if (queryTokens.length >= 2) {
+    const candidateTokens = Array.from(
+      new Set([
+        ...primaryNames.flatMap((name) => extractSearchTokens(name)),
+        ...extractSearchTokens(player.fullName),
+        ...(player.knownAs ? extractSearchTokens(player.knownAs) : []),
+      ])
+    );
+    const allTokensMatch = queryTokens.every((qTok) =>
+      candidateTokens.some((cTok) => cTok.startsWith(qTok))
+    );
+    if (allTokensMatch) {
+      return { rank: 2, score: 0.88 };
+    }
+  }
+
   // 3. Any individual word token in primary names, knownAs, or surname starts with query prefix (e.g. "Messi", "Varane", "Ronaldo")
   const primaryTokens = Array.from(
     new Set([

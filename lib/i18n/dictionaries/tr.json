@@ -162,7 +162,7 @@
         "playerNotFound": "Futbolcu veri tabanında bulunamadı.",
         "playerNotAtClub": "{player}, {club} forması giymedi.",
         "playerNotNationality": "{player}, {nationality} milli takımında oynamadı.",
-        "playerNotInCompetition": "{player}, {competition} organizasyonunda hiç oynamadı.",
+        "playerNotInCompetition": "{player}, {competition} liginde/turnuvasında forma giymedi.",
         "playerNotTrophy": "{player}, {trophy} kupasını kazanmadı.",
         "cellAlreadyOccupied": "Bu hücre zaten {player} ile dolduruldu.",
         "duplicatePlayer": "{player} zaten tabloda yer alıyor. Aynı oyuncuyu iki kez kullanamazsınız.",

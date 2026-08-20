@@ -310,12 +310,28 @@ export function TicTacToeGame() {
     const result = await fallbackService.submitMove(session, row, col, player);
     setSession(result.session);
     setSelectedCellCoords(null);
-    const localizedMessage = resolveValidationMessage(
-      result.isSuccess ? "MOVE_VALID" : "PLAYER_NOT_AT_CLUB",
-      { player: player.displayName },
-      result.message,
-      t
-    );
+
+    let code: TicTacToeValidationCode = result.isSuccess ? "MOVE_VALID" : "PLAYER_NOT_AT_CLUB";
+    let params: Record<string, string | number> = { player: player.displayName };
+
+    if (!result.isSuccess && session?.board?.grid?.[row]?.[col]) {
+      const targetCell = session.board.grid[row][col];
+      if (targetCell.rowCriterion.type === "COMPETITION" || targetCell.colCriterion.type === "COMPETITION") {
+        const compCrit = targetCell.rowCriterion.type === "COMPETITION" ? targetCell.rowCriterion : targetCell.colCriterion;
+        code = "PLAYER_NOT_IN_COMPETITION";
+        params = { player: player.displayName, competition: compCrit.label };
+      } else if (targetCell.rowCriterion.type === "NATIONALITY" || targetCell.colCriterion.type === "NATIONALITY") {
+        const natCrit = targetCell.rowCriterion.type === "NATIONALITY" ? targetCell.rowCriterion : targetCell.colCriterion;
+        code = "PLAYER_NOT_NATIONALITY";
+        params = { player: player.displayName, nationality: natCrit.label };
+      } else {
+        const clubCrit = targetCell.rowCriterion.type === "CLUB" ? targetCell.rowCriterion : targetCell.colCriterion;
+        code = "PLAYER_NOT_AT_CLUB";
+        params = { player: player.displayName, club: clubCrit.label };
+      }
+    }
+
+    const localizedMessage = resolveValidationMessage(code, params, result.message, t);
     setFeedback({
       type: result.isSuccess ? "success" : "error",
       message: localizedMessage,

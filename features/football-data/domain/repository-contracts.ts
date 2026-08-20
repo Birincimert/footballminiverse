@@ -70,6 +70,7 @@ export interface IPlayerRepository {
   getPlayersByCompetition(competitionId: string, limit?: number, offset?: number): Promise<Player[]>;
   getPlayersByNationalityAndCompetition(nationalityId: string, competitionId: string, limit?: number): Promise<Player[]>;
   getPlayersByBothCompetitions(competitionIdA: string, competitionIdB: string, limit?: number): Promise<Player[]>;
+  hasPlayedInCompetition(playerId: string, competitionId: string): Promise<boolean>;
   getAll(limit?: number, offset?: number): Promise<Player[]>;
   count(): Promise<number>;
 }

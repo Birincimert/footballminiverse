@@ -283,6 +283,14 @@ export class InMemoryPlayerRepository implements IPlayerRepository {
     return matched.slice(0, boundedLimit);
   }
 
+  async hasPlayedInCompetition(playerId: string, competitionId: string): Promise<boolean> {
+    const player = this.players.find((p) => p.id === playerId);
+    if (!player) return false;
+    return Boolean(
+      player.clubHistory?.some((ch) => ch.club?.domesticCompetitionId === competitionId)
+    );
+  }
+
   async getAll(limit: number = 50, offset: number = 0): Promise<Player[]> {
     const boundedLimit = Math.min(limit, 50);
     return this.players.slice(offset, offset + boundedLimit);

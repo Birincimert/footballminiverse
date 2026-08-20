@@ -219,8 +219,13 @@ export class TicTacToeValidator
         res.nationalityId = c.value;
         res.nationalityLabel = c.label;
       } else if (c.type === "COMPETITION") {
-        res.competitionId = c.value;
-        res.competitionLabel = c.label;
+        if (!res.competitionId) {
+          res.competitionId = c.value;
+          res.competitionLabel = c.label;
+        } else {
+          res.competitionIdB = c.value;
+          res.competitionLabelB = c.label;
+        }
       }
     };
 
