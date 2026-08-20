@@ -26,6 +26,37 @@ import type {
 import type { PositionCategory, PreferredFoot } from "../../domain/value-objects";
 import { mapPrismaPlayerRecord } from "./player-query-repository";
 
+interface RawPlayerRow {
+  id: string;
+  slug: string;
+  firstName: string | null;
+  lastName: string | null;
+  fullName: string;
+  displayName: string;
+  knownAs: string | null;
+  dateOfBirth: Date | null;
+  countryOfBirth: string | null;
+  cityOfBirth: string | null;
+  nationalityId: string;
+  heightCm: number | null;
+  preferredFoot: string | null;
+  positionCategory: string | null;
+  specificPosition: string | null;
+  avatarUrl: string | null;
+  currentClubId: string | null;
+  marketValueEur: number | null;
+  highestMarketValueEur: number | null;
+  isRetired: boolean;
+  trophiesWon: string[] | null;
+  createdAt: Date;
+  updatedAt: Date;
+  c_id: string | null;
+  c_name: string | null;
+  c_code: string | null;
+  c_flagEmoji: string | null;
+  c_continent: string | null;
+}
+
 export class PlayerRelationshipRepository {
   constructor(
     private readonly db: PrismaClient,
@@ -109,7 +140,7 @@ export class PlayerRelationshipRepository {
           LIMIT ${boundedLimit};
         `;
 
-        const rows = (await this.db.$queryRaw(eligibleSql)) as any[];
+        const rows = (await this.db.$queryRaw(eligibleSql)) as RawPlayerRow[];
 
         if (rows.length === 0 && this.fallbackRepo) {
           return this.fallbackRepo.getEligiblePlayers(filter, limit);
@@ -176,6 +207,7 @@ export class PlayerRelationshipRepository {
             name: pc.club.name,
             shortName: pc.club.shortName,
             countryId: pc.club.countryId,
+            domesticCompetitionId: pc.club.domesticCompetitionId,
             logoUrl: pc.club.logoUrl,
             foundedYear: pc.club.foundedYear,
             stadium: pc.club.stadium,
@@ -215,6 +247,7 @@ export class PlayerRelationshipRepository {
             name: r.fromClub.name,
             shortName: r.fromClub.shortName,
             countryId: r.fromClub.countryId,
+            domesticCompetitionId: r.fromClub.domesticCompetitionId,
             logoUrl: r.fromClub.logoUrl,
             createdAt: r.fromClub.createdAt,
             updatedAt: r.fromClub.updatedAt,
@@ -227,6 +260,7 @@ export class PlayerRelationshipRepository {
             name: r.toClub.name,
             shortName: r.toClub.shortName,
             countryId: r.toClub.countryId,
+            domesticCompetitionId: r.toClub.domesticCompetitionId,
             logoUrl: r.toClub.logoUrl,
             createdAt: r.toClub.createdAt,
             updatedAt: r.toClub.updatedAt,
@@ -304,7 +338,7 @@ export class PlayerRelationshipRepository {
         LIMIT ${boundedLimit};
       `;
 
-      const rows = (await this.db.$queryRaw(sql)) as any[];
+      const rows = (await this.db.$queryRaw(sql)) as RawPlayerRow[];
 
       if (rows.length === 0 && this.fallbackRepo) {
         return this.fallbackRepo.getPlayersPlayedForBothClubs(clubIdA, clubIdB, limit);
@@ -409,7 +443,7 @@ export class PlayerRelationshipRepository {
         `;
       }
 
-      const rows = (await this.db.$queryRaw(querySql)) as any[];
+      const rows = (await this.db.$queryRaw(querySql)) as RawPlayerRow[];
 
       if (rows.length === 0 && this.fallbackRepo) {
         return this.fallbackRepo.getPlayersByClubAndCompetition(clubId, competitionId, limit);
@@ -557,6 +591,167 @@ export class PlayerRelationshipRepository {
       return records.map((r) => mapPrismaPlayerRecord(r));
     } catch {
       return this.fallbackRepo ? this.fallbackRepo.getPlayersByCompetition(competitionId, limit, offset) : [];
+    }
+  }
+
+  async getPlayersByNationalityAndCompetition(
+    nationalityId: string,
+    competitionId: string,
+    limit: number = 20
+  ): Promise<Player[]> {
+    try {
+      const boundedLimit = Math.min(limit, 50);
+      const normalizedNat = nationalityId.toLowerCase();
+
+      const sql = Prisma.sql`
+        SELECT sub.* FROM (
+          SELECT DISTINCT ON (p.id)
+                 p.id, p.slug, p."firstName", p."lastName", p."fullName", p."displayName", p."knownAs",
+                 p."dateOfBirth", p."countryOfBirth", p."cityOfBirth", p."nationalityId", p."heightCm",
+                 p."preferredFoot", p."positionCategory", p."specificPosition", p."avatarUrl",
+                 p."currentClubId", p."marketValueEur", p."highestMarketValueEur", p."isRetired", p."trophiesWon",
+                 p."createdAt", p."updatedAt",
+                 c.id as "c_id", c.name as "c_name", c.code as "c_code", c."flagEmoji" as "c_flagEmoji", c.continent as "c_continent"
+          FROM players p
+          JOIN player_clubs pc ON pc."playerId" = p.id
+          JOIN clubs cl ON pc."clubId" = cl.id
+          LEFT JOIN countries c ON p."nationalityId" = c.id
+          WHERE (p."nationalityId" = ${normalizedNat} OR LOWER(c.name) = ${normalizedNat} OR LOWER(c.code) = ${normalizedNat})
+            AND (cl."domesticCompetitionId" = ${competitionId} OR EXISTS (
+              SELECT 1 FROM appearances a WHERE a."playerId" = p.id AND a."competitionId" = ${competitionId}
+            ))
+          ORDER BY p.id, p."marketValueEur" DESC NULLS LAST
+        ) sub
+        ORDER BY sub."marketValueEur" DESC NULLS LAST, sub."displayName" ASC
+        LIMIT ${boundedLimit};
+      `;
+
+      const rows = (await this.db.$queryRaw(sql)) as RawPlayerRow[];
+
+      if (rows.length === 0 && this.fallbackRepo) {
+        return this.fallbackRepo.getPlayersByNationalityAndCompetition(nationalityId, competitionId, limit);
+      }
+
+      return rows.map((r) => ({
+        id: r.id,
+        slug: r.slug,
+        firstName: r.firstName,
+        lastName: r.lastName,
+        fullName: r.fullName,
+        displayName: r.displayName,
+        knownAs: r.knownAs,
+        dateOfBirth: r.dateOfBirth,
+        countryOfBirth: r.countryOfBirth,
+        cityOfBirth: r.cityOfBirth,
+        nationalityId: r.nationalityId,
+        nationality: r.c_id
+          ? {
+              id: r.c_id,
+              name: r.c_name || "Unknown Country",
+              code: r.c_code || "XX",
+              flagEmoji: r.c_flagEmoji || "🌐",
+              continent: r.c_continent || undefined,
+              createdAt: r.createdAt,
+              updatedAt: r.updatedAt,
+            }
+          : undefined,
+        heightCm: r.heightCm,
+        preferredFoot: (r.preferredFoot || "Unknown") as PreferredFoot,
+        positionCategory: (r.positionCategory || "Midfielder") as PositionCategory,
+        specificPosition: r.specificPosition || r.positionCategory,
+        avatarUrl: r.avatarUrl,
+        currentClubId: r.currentClubId,
+        marketValueEur: r.marketValueEur != null ? Number(r.marketValueEur) : null,
+        highestMarketValueEur: r.highestMarketValueEur != null ? Number(r.highestMarketValueEur) : null,
+        isRetired: Boolean(r.isRetired),
+        trophiesWon: r.trophiesWon ?? [],
+        createdAt: r.createdAt,
+        updatedAt: r.updatedAt,
+      }));
+    } catch {
+      return this.fallbackRepo ? this.fallbackRepo.getPlayersByNationalityAndCompetition(nationalityId, competitionId, limit) : [];
+    }
+  }
+
+  async getPlayersByBothCompetitions(
+    competitionIdA: string,
+    competitionIdB: string,
+    limit: number = 20
+  ): Promise<Player[]> {
+    try {
+      const boundedLimit = Math.min(limit, 50);
+
+      const sql = Prisma.sql`
+        SELECT sub.* FROM (
+          SELECT DISTINCT ON (p.id)
+                 p.id, p.slug, p."firstName", p."lastName", p."fullName", p."displayName", p."knownAs",
+                 p."dateOfBirth", p."countryOfBirth", p."cityOfBirth", p."nationalityId", p."heightCm",
+                 p."preferredFoot", p."positionCategory", p."specificPosition", p."avatarUrl",
+                 p."currentClubId", p."marketValueEur", p."highestMarketValueEur", p."isRetired", p."trophiesWon",
+                 p."createdAt", p."updatedAt",
+                 c.id as "c_id", c.name as "c_name", c.code as "c_code", c."flagEmoji" as "c_flagEmoji", c.continent as "c_continent"
+          FROM players p
+          JOIN player_clubs pc1 ON pc1."playerId" = p.id
+          JOIN clubs cl1 ON pc1."clubId" = cl1.id
+          JOIN player_clubs pc2 ON pc2."playerId" = p.id
+          JOIN clubs cl2 ON pc2."clubId" = cl2.id
+          LEFT JOIN countries c ON p."nationalityId" = c.id
+          WHERE (cl1."domesticCompetitionId" = ${competitionIdA} OR EXISTS (
+                  SELECT 1 FROM appearances a1 WHERE a1."playerId" = p.id AND a1."competitionId" = ${competitionIdA}
+                ))
+            AND (cl2."domesticCompetitionId" = ${competitionIdB} OR EXISTS (
+                  SELECT 1 FROM appearances a2 WHERE a2."playerId" = p.id AND a2."competitionId" = ${competitionIdB}
+                ))
+          ORDER BY p.id, p."marketValueEur" DESC NULLS LAST
+        ) sub
+        ORDER BY sub."marketValueEur" DESC NULLS LAST, sub."displayName" ASC
+        LIMIT ${boundedLimit};
+      `;
+
+      const rows = (await this.db.$queryRaw(sql)) as RawPlayerRow[];
+
+      if (rows.length === 0 && this.fallbackRepo) {
+        return this.fallbackRepo.getPlayersByBothCompetitions(competitionIdA, competitionIdB, limit);
+      }
+
+      return rows.map((r) => ({
+        id: r.id,
+        slug: r.slug,
+        firstName: r.firstName,
+        lastName: r.lastName,
+        fullName: r.fullName,
+        displayName: r.displayName,
+        knownAs: r.knownAs,
+        dateOfBirth: r.dateOfBirth,
+        countryOfBirth: r.countryOfBirth,
+        cityOfBirth: r.cityOfBirth,
+        nationalityId: r.nationalityId,
+        nationality: r.c_id
+          ? {
+              id: r.c_id,
+              name: r.c_name || "Unknown Country",
+              code: r.c_code || "XX",
+              flagEmoji: r.c_flagEmoji || "🌐",
+              continent: r.c_continent || undefined,
+              createdAt: r.createdAt,
+              updatedAt: r.updatedAt,
+            }
+          : undefined,
+        heightCm: r.heightCm,
+        preferredFoot: (r.preferredFoot || "Unknown") as PreferredFoot,
+        positionCategory: (r.positionCategory || "Midfielder") as PositionCategory,
+        specificPosition: r.specificPosition || r.positionCategory,
+        avatarUrl: r.avatarUrl,
+        currentClubId: r.currentClubId,
+        marketValueEur: r.marketValueEur != null ? Number(r.marketValueEur) : null,
+        highestMarketValueEur: r.highestMarketValueEur != null ? Number(r.highestMarketValueEur) : null,
+        isRetired: Boolean(r.isRetired),
+        trophiesWon: r.trophiesWon ?? [],
+        createdAt: r.createdAt,
+        updatedAt: r.updatedAt,
+      }));
+    } catch {
+      return this.fallbackRepo ? this.fallbackRepo.getPlayersByBothCompetitions(competitionIdA, competitionIdB, limit) : [];
     }
   }
 }

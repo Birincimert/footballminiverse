@@ -246,6 +246,43 @@ export class InMemoryPlayerRepository implements IPlayerRepository {
     return matched.slice(offset, offset + boundedLimit);
   }
 
+  async getPlayersByNationalityAndCompetition(
+    nationalityId: string,
+    competitionId: string,
+    limit: number = 20
+  ): Promise<Player[]> {
+    const boundedLimit = Math.min(limit, 50);
+    const normalizedNat = nationalityId.toLowerCase();
+    const matched = this.players.filter((p) => {
+      const natMatch =
+        p.nationalityId?.toLowerCase() === normalizedNat ||
+        p.nationality?.name?.toLowerCase() === normalizedNat ||
+        p.nationality?.code?.toLowerCase() === normalizedNat;
+      const compMatch = p.clubHistory?.some(
+        (ch) => ch.club?.domesticCompetitionId === competitionId
+      );
+      return natMatch && compMatch;
+    });
+    return matched.slice(0, boundedLimit);
+  }
+
+  async getPlayersByBothCompetitions(
+    competitionIdA: string,
+    competitionIdB: string,
+    limit: number = 20
+  ): Promise<Player[]> {
+    const boundedLimit = Math.min(limit, 50);
+    const matched = this.players.filter((p) => {
+      const comps = new Set(
+        p.clubHistory
+          ?.map((ch) => ch.club?.domesticCompetitionId)
+          .filter((c): c is string => Boolean(c))
+      );
+      return comps.has(competitionIdA) && comps.has(competitionIdB);
+    });
+    return matched.slice(0, boundedLimit);
+  }
+
   async getAll(limit: number = 50, offset: number = 0): Promise<Player[]> {
     const boundedLimit = Math.min(limit, 50);
     return this.players.slice(offset, offset + boundedLimit);

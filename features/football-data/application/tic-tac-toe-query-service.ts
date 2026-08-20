@@ -112,11 +112,12 @@ export class TicTacToeQueryService {
     limit: number = 20
   ): Promise<PlayerIntersectionSummary[]> {
     if (!nationalityId || !competitionId) return [];
-    const natPlayers = await this.playerRepo.getPlayersByNationality(nationalityId, 100);
-    const compPlayers = await this.playerRepo.getPlayersByCompetition(competitionId, 100);
-    const compPlayerIds = new Set(compPlayers.map((p) => p.id));
-    const intersection = natPlayers.filter((p) => compPlayerIds.has(p.id)).slice(0, limit);
-    return intersection.map((p) => this.toSummary(p));
+    const players = await this.playerRepo.getPlayersByNationalityAndCompetition(
+      nationalityId,
+      competitionId,
+      limit
+    );
+    return players.map((p) => this.toSummary(p));
   }
 
   /**
@@ -128,11 +129,12 @@ export class TicTacToeQueryService {
     limit: number = 20
   ): Promise<PlayerIntersectionSummary[]> {
     if (!competitionIdA || !competitionIdB) return [];
-    const compAPlayers = await this.playerRepo.getPlayersByCompetition(competitionIdA, 100);
-    const compBPlayers = await this.playerRepo.getPlayersByCompetition(competitionIdB, 100);
-    const compBIds = new Set(compBPlayers.map((p) => p.id));
-    const intersection = compAPlayers.filter((p) => compBIds.has(p.id)).slice(0, limit);
-    return intersection.map((p) => this.toSummary(p));
+    const players = await this.playerRepo.getPlayersByBothCompetitions(
+      competitionIdA,
+      competitionIdB,
+      limit
+    );
+    return players.map((p) => this.toSummary(p));
   }
 
   /**
@@ -204,13 +206,13 @@ export class TicTacToeQueryService {
     // 3. Competition / League check
     if (criteria.competitionId) {
       let playedInLeague = compIds.has(criteria.competitionId);
-      if (!playedInLeague && player.currentClubId) {
-        const matches = await this.playerRepo.getPlayersByClubAndCompetition(
-          player.currentClubId,
+      if (!playedInLeague) {
+        // Check if player has match appearances or transfers in that competition
+        const compMatches = await this.playerRepo.getPlayersByCompetition(
           criteria.competitionId,
-          10
+          50
         );
-        playedInLeague = matches.some((p) => p.id === playerId);
+        playedInLeague = compMatches.some((p) => p.id === playerId);
       }
 
       if (!playedInLeague) {

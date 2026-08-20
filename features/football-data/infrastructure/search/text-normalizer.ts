@@ -70,12 +70,27 @@ export function calculatePlayerMatchRank(player: Player, rawQuery: string): Sear
   const allNames = Array.from(new Set([...primaryNames, fullName, slug, slugWithSpaces].filter(Boolean)));
   if (allNames.length === 0) return null;
 
-  // 1. Exact match against any primary name, knownAs, full name, or slug
-  if (allNames.some((name) => name === query)) {
+  const exactFullNames = [
+    player.displayName,
+    player.knownAs,
+    player.fullName,
+    player.slug,
+    slugWithSpaces,
+  ]
+    .filter((n): n is string => Boolean(n))
+    .map(normalizeSearchText);
+
+  // 1. Exact full identity match (displayName, knownAs, fullName, or slug)
+  if (exactFullNames.some((name) => name === query)) {
     return { rank: 1, score: 1.0 };
   }
 
-  // 2. Primary display name or full name starts with query prefix (e.g. "raph" -> "Raphaël Varane")
+  // 2. Exact surname or token match (e.g. "Messi", "Ronaldo", "Mbappé")
+  if (player.lastName && normalizeSearchText(player.lastName) === query) {
+    return { rank: 1, score: 0.95 };
+  }
+
+  // 3. Primary display name or full name starts with query prefix (e.g. "raph" -> "Raphaël Varane")
   const primaryStartNames = [player.displayName, player.fullName]
     .filter((n): n is string => Boolean(n))
     .map(normalizeSearchText);
