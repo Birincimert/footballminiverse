@@ -144,7 +144,7 @@ export class PlayerSearchRepository {
         conditions.push(Prisma.sql`p."isRetired" = ${options.isRetired}`);
       }
 
-      const candidateLimit = Math.min(Math.max((limit + offset) * 3, 40), 100);
+      const candidateLimit = Math.min(Math.max((limit + offset) * 5, 80), 200);
 
       const querySql = Prisma.sql`
         SELECT p.id, p.slug, p."firstName", p."lastName", p."fullName", p."displayName", p."knownAs",
@@ -155,8 +155,8 @@ export class PlayerSearchRepository {
                c.id as "c_id", c.name as "c_name", c.code as "c_code", c."flagEmoji" as "c_flagEmoji", c.continent as "c_continent",
                CASE
                  WHEN LOWER(p.slug) = ${slugNorm} OR LOWER(p."displayName") = ${rawNorm} OR LOWER(p."fullName") = ${rawNorm} OR (p."knownAs" IS NOT NULL AND LOWER(p."knownAs") = ${rawNorm}) THEN 1
-                 WHEN LOWER(p."displayName") LIKE ${prefixPattern} OR LOWER(p."fullName") LIKE ${prefixPattern} OR LOWER(p.slug) LIKE ${slugPrefixPattern} THEN 2
-                 WHEN LOWER(p."lastName") LIKE ${prefixPattern} OR LOWER(p."displayName") LIKE ${wordPattern} OR LOWER(p.slug) LIKE ${slugWordPattern} THEN 3
+                 WHEN LOWER(p."displayName") LIKE ${prefixPattern} OR LOWER(p."lastName") LIKE ${prefixPattern} OR LOWER(p."fullName") LIKE ${prefixPattern} OR LOWER(p.slug) LIKE ${slugPrefixPattern} OR (p."knownAs" IS NOT NULL AND LOWER(p."knownAs") LIKE ${prefixPattern}) THEN 2
+                 WHEN LOWER(p."displayName") LIKE ${wordPattern} OR LOWER(p.slug) LIKE ${slugWordPattern} THEN 3
                  ELSE 4
                END as search_rank
         FROM players p

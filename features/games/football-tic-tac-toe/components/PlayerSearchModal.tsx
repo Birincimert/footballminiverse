@@ -71,7 +71,7 @@ export function PlayerSearchModal({
       setIsLoading(true);
       try {
         const res = await fetch(
-          `/api/players/search?q=${encodeURIComponent(trimmedQuery)}&limit=15`,
+          `/api/players/search?q=${encodeURIComponent(trimmedQuery)}&limit=30`,
           { signal: controller.signal }
         );
         if (!res.ok) throw new Error("Search failed");
