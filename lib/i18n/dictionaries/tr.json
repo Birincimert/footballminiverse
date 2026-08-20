@@ -6,8 +6,90 @@
     "playNow": "Hemen Oyna",
     "home": "Ana Sayfa"
   },
+  "hero": {
+    "badge": "Futbol Minioyunları Evreni",
+    "titleLead": "Futbol Bilgini Sına: ",
+    "miniverse": "Miniverse",
+    "subtitle": "Gerçek futbol tutkunları için tasarlanmış minioyunlar, bilgi yarışmaları, kariyer bulmacaları ve taktiksel kadro kurma araçları koleksiyonunu keşfet.",
+    "exploreGames": "Oyunları Keşfet",
+    "buildSquad": "Kadro Kur",
+    "statsGames": "6+",
+    "statsGamesLabel": "Özgün Minioyun",
+    "statsKnowledge": "%100",
+    "statsKnowledgeLabel": "Futbol Bilgisi",
+    "statsDaily": "Günlük",
+    "statsDailyLabel": "Yeni Görevler",
+    "statsTactical": "Taktik",
+    "statsTacticalLabel": "Kadro Dizilişleri"
+  },
+  "discovery": {
+    "badge": "Minioyun Evreni",
+    "title": "Oyna ve Keşfet",
+    "subtitle": "Meydan okumanı seç ve futbol bilgini tüm taraftarlar için tasarlanan çeşitli oyun modlarında sına.",
+    "statusAvailable": "Aktif",
+    "statusComingSoon": "Yakında",
+    "playChallenge": "Görevi Oyna",
+    "playNow": "Hemen Oyna →",
+    "inDevelopment": "Geliştiriliyor",
+    "games": {
+      "ticTacToe": {
+        "title": "Football Tic-Tac-Toe",
+        "category": "Taktik ve Bilgi",
+        "description": "Kesişen kulüplerde, milli takımlarda veya turnuvalarda oynamış futbolcuları bularak 3x3 taktik tablosunu tamamla."
+      },
+      "guessThePlayer": {
+        "title": "Guess the Player",
+        "category": "Kimlik Bulmacası",
+        "description": "Kademeli ipuçlarıyla gizemli futbolcuyu keşfet: kulüpler, milliyet, yaş ve unutulmaz istatistikler."
+      },
+      "careerPath": {
+        "title": "Career Path",
+        "category": "Transfer Bulmacası",
+        "description": "Kulüp transfer geçmişi ve zaman çizelgesini takip ederek bu yolculuğun ardındaki efsane futbolcuyu bul."
+      },
+      "lineupGuess": {
+        "title": "Lineup Guess",
+        "category": "İlk 11 Bulmacası",
+        "description": "Tarihi Şampiyonlar Ligi finalleri, Dünya Kupaları ve derbilerdeki ikonik ilk 11'leri tamamla."
+      },
+      "footballWordle": {
+        "title": "Football Wordle",
+        "category": "Günlük Kelime Oyunu",
+        "description": "Kulüp, milliyet ve mevki renk ipuçlarıyla gizli futbolcuyu altı denemede tahmin et."
+      },
+      "packOpening": {
+        "title": "Pack Opening",
+        "category": "Koleksiyon ve Kartlar",
+        "description": "Sanal futbolcu paketleri aç, nadir kartlar topla, desteler oluştur ve platform koleksiyonunu büyüt."
+      }
+    }
+  },
+  "squadBuilder": {
+    "badge": "Yakında Gelecek Özellik",
+    "title": "Hayalindeki 11'i Kur",
+    "description": "Kendi taktiksel kadronu oluştur. Liglerden oyuncuları seç, dinamik dizilişleri yapılandır, takım kimliğini yönet ve şaheserini futbolseverlerle paylaş.",
+    "feature1": "Özel Dizilişler (4-3-3, 4-2-3-1, 3-5-2 ve daha fazlası)",
+    "feature2": "Oyuncu Kimyası ve Çağlar Arası Kadro Kurulumu",
+    "feature3": "Anında Paylaşılabilir Kadro Kartları",
+    "discoverGames": "Mevcut Oyunları Keşfet →",
+    "formationTitle": "Diziliş 4-3-3 (Hücum)",
+    "tacticalSandbox": "Taktik Tahtası",
+    "positions": {
+      "winger": "Kanat",
+      "striker": "Santrafor",
+      "midfield": "Orta Saha",
+      "holding": "Ön Libero",
+      "fullback": "Bek",
+      "centerBack": "Stoper",
+      "keeper": "Kaleci"
+    }
+  },
   "footer": {
-    "tagline": "Futbol Minioyunları Evreni. 50.000+ gerçek oyuncu, taktiksel ızgaralar ve küresel futbol bilgisi.",
+    "tagline": "Futbol Minioyunları Evreni.",
+    "games": "Oyunlar",
+    "squadBuilder": "Kadro Kurucu",
+    "collection": "Koleksiyon",
+    "copyright": "© {year} FootballMiniverse. Dünya çapındaki futbolseverler için geliştirildi.",
     "allRightsReserved": "Tüm hakları saklıdır."
   },
   "difficulty": {
@@ -18,22 +100,22 @@
   },
   "mode": {
     "singlePlayer": "Tek Oyunculu",
-    "daily": "Günün Mücadelesi",
+    "daily": "Günün Görevi",
     "multiplayer": "Çok Oyunculu",
     "timeAttack": "Zamana Karşı"
   },
   "game": {
     "ticTacToe": {
-      "title": "Futbol Tic-Tac-Toe",
-      "subtitle": "Taktiksel 3x3 Futbol Izgarası",
-      "description": "Kesişen kriterleri karşılayan futbolcuları seçerek 3x3 ızgarayı tamamlayın.",
-      "dailyTitle": "Günün Izgarası — {date}",
-      "boardTitle": "{difficulty} Tahtası — {row} × {col}",
-      "instructions": "Her iki kesişim kriterini de karşılayan bir futbolcu seçmek için bir hücreye tıklayın. Bonus puan için 3'lü hat oluşturun!",
+      "title": "Football Tic-Tac-Toe",
+      "subtitle": "Taktiksel 3x3 Futbol Tablosu",
+      "description": "Kesişen kriterlerde oynamış veya bu kriterleri karşılayan futbolcuları seçerek 3x3 tabloyu tamamlayın.",
+      "dailyTitle": "Günün Tablosu — {date}",
+      "boardTitle": "{difficulty} Tablo — {row} × {col}",
+      "instructions": "Her iki kriteri de karşılayan bir futbolcu seçmek için hücreye tıklayın. 3'lü hat tamamlayarak ekstra puan kazanın!",
       "mustSatisfyBoth": "Her iki kriteri de karşılamalıdır:",
-      "generatingBoard": "Futbol veri setinden çözülebilir tahta oluşturuluyor...",
+      "generatingBoard": "Futbol veri tabanından çözülebilir tablo oluşturuluyor...",
       "actions": {
-        "newBoard": "Yeni Tahta",
+        "newBoard": "Yeni Tablo",
         "restart": "Yeniden Başlat",
         "cancelSelection": "Seçimi İptal Et",
         "requestClue": "İpucu İste ({remaining} kaldı)",
@@ -43,7 +125,7 @@
         "select": "Seç →"
       },
       "stats": {
-        "score": "Puan",
+        "score": "Skor",
         "streak": "Seri",
         "accuracy": "İsabet",
         "solved": "Çözülen",
@@ -52,41 +134,41 @@
       },
       "clue": {
         "title": "Seviye {level} İpucu:",
-        "fallback": "{row} kulübünde oynamış ve {col} kriterini karşılayan oyunculara odaklanın."
+        "fallback": "{row} formasını giymiş ve {col} kriterine uyan oyunculara odaklanın."
       },
       "search": {
         "title": "Futbolcu Seç",
         "placeholder": "Oyuncu adı yazın (örn. Messi, Ronaldo, Zidane, Benzema)...",
-        "clear": "Aramayı temizle",
-        "emptyTitle": "50.000+ Gerçek Futbolcu Arasında Arayın",
-        "emptySubtitle": "Oyuncunun her iki kriteri de karşılayıp karşılamadığını test etmek için adını yazın.",
+        "clear": "Arama kutusunu temizle",
+        "emptyTitle": "50.000+ Gerçek Futbolcu Arasında Ara",
+        "emptySubtitle": "Hücre kriterlerini karşılayıp karşılamadığını görmek için bir oyuncu adı yazın.",
         "noResultsTitle": "\"{query}\" için futbolcu bulunamadı",
-        "noResultsSubtitle": "Yazımı kontrol edin veya yaygın soyadıyla aramayı deneyin.",
+        "noResultsSubtitle": "Yazımı kontrol edin veya soyadıyla aramayı deneyin.",
         "keyboardNavigate": "↑ ↓ ile gezin",
         "keyboardSelect": "Enter ile seç",
-        "keyboardExit": "Esc ile çık"
+        "keyboardExit": "Esc ile kapat"
       },
       "completion": {
-        "title": "Tahta Tamamlandı!",
-        "subtitle": "Harika futbol bilgisi ve taktiksel zeka!",
-        "congratulations": "3x3 ızgaranın tamamını başarıyla çözdünüz.",
-        "finalScore": "Toplam Puan",
-        "perfectScore": "Kusursuz Skor Bonusu!",
-        "copiedToClipboard": "Sonuç panoya kopyalandı!"
+        "title": "Tablo Tamamlandı!",
+        "subtitle": "Harika bir taktiksel futbol bilgisi!",
+        "congratulations": "3x3 tablonun tamamını başarıyla çözdünüz.",
+        "finalScore": "Toplam Skor",
+        "perfectScore": "Kusursuz Çözüm Bonusu!",
+        "copiedToClipboard": "Tablo sonucu panoya kopyalandı!"
       },
       "validation": {
-        "moveValid": "Harika! {player} mükemmel uydu!",
-        "playerNotSelected": "Futbolcu seçilmedi.",
-        "playerNotFound": "Futbolcu veritabanında bulunamadı.",
-        "playerNotAtClub": "{player}, {club} kulübünde oynamadı.",
-        "playerNotNationality": "{player}, {nationality} vatandaşı değil.",
-        "playerNotInCompetition": "{player}, {competition} liginde hiç oynamadı.",
+        "moveValid": "Harika! {player} kriterlere tam uyuyor!",
+        "playerNotSelected": "Hiçbir futbolcu seçilmedi.",
+        "playerNotFound": "Futbolcu veri tabanında bulunamadı.",
+        "playerNotAtClub": "{player}, {club} forması giymedi.",
+        "playerNotNationality": "{player}, {nationality} milli takımında oynamadı.",
+        "playerNotInCompetition": "{player}, {competition} organizasyonunda hiç oynamadı.",
         "playerNotTrophy": "{player}, {trophy} kupasını kazanmadı.",
-        "cellAlreadyOccupied": "Hücre zaten {player} tarafından dolduruldu.",
-        "duplicatePlayer": "{player} zaten tahtada kullanıldı. Aynı oyuncuyu iki kez kullanamazsınız.",
+        "cellAlreadyOccupied": "Bu hücre zaten {player} ile dolduruldu.",
+        "duplicatePlayer": "{player} zaten tabloda yer alıyor. Aynı oyuncuyu iki kez kullanamazsınız.",
         "invalidCoordinates": "Geçersiz hücre koordinatları.",
-        "cellNotFound": "Hücre tahtada bulunamadı.",
-        "boardReset": "Tahta sıfırlandı. Başlamak için bir hücre seçin!"
+        "cellNotFound": "Hücre tabloda bulunamadı.",
+        "boardReset": "Tablo sıfırlandı. Oynamak için bir hücre seçin!"
       }
     }
   }

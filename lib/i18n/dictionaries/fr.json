@@ -6,8 +6,90 @@
     "playNow": "Jouer",
     "home": "Accueil"
   },
+  "hero": {
+    "badge": "L'Univers des Mini-Jeux de Football",
+    "titleLead": "Testez Votre Culture Football dans le ",
+    "miniverse": "Miniverse",
+    "subtitle": "Explorez une collection grandissante de mini-jeux de football, défis quiz, énigmes de carrières et outils de composition tactique conçus pour les vrais passionnés de football.",
+    "exploreGames": "Explorer les Jeux",
+    "buildSquad": "Créer une Équipe",
+    "statsGames": "6+",
+    "statsGamesLabel": "Mini-Jeux Uniques",
+    "statsKnowledge": "100%",
+    "statsKnowledgeLabel": "Culture Football",
+    "statsDaily": "Quotidien",
+    "statsDailyLabel": "Nouveaux Défis",
+    "statsTactical": "Tactique",
+    "statsTacticalLabel": "Compositions Réelles"
+  },
+  "discovery": {
+    "badge": "Univers des Mini-Jeux",
+    "title": "Jouer et Découvrir",
+    "subtitle": "Choisissez votre défi et testez votre maîtrise du football à travers des modes de jeu variés conçus pour tous les supporters.",
+    "statusAvailable": "Disponible",
+    "statusComingSoon": "Bientôt",
+    "playChallenge": "Lancer le Défi",
+    "playNow": "Jouer →",
+    "inDevelopment": "En Développement",
+    "games": {
+      "ticTacToe": {
+        "title": "Football Tic-Tac-Toe",
+        "category": "Tactique et Quiz",
+        "description": "Trouvez des joueurs ayant évolué dans les clubs, sélections ou compétitions croisés dans la grille 3x3."
+      },
+      "guessThePlayer": {
+        "title": "Guess the Player",
+        "category": "Devinette de Joueur",
+        "description": "Découvrez le joueur mystère grâce à des indices progressifs : clubs, nationalité, âge et statistiques clés."
+      },
+      "careerPath": {
+        "title": "Career Path",
+        "category": "Quiz Transferts",
+        "description": "Retracez l'historique des transferts et la chronologie des clubs pour identifier la légende derrière le parcours."
+      },
+      "lineupGuess": {
+        "title": "Lineup Guess",
+        "category": "Onze de Départ",
+        "description": "Complétez des compositions de départ historiques lors de finales d'UEFA Champions League, de Coupes du Monde et de derbys légendaires."
+      },
+      "footballWordle": {
+        "title": "Football Wordle",
+        "category": "Jeu de Lettres",
+        "description": "Devinez le joueur mystère en six tentatives avec des indices colorés sur ses clubs, sa nationalité et son poste."
+      },
+      "packOpening": {
+        "title": "Pack Opening",
+        "category": "Cartes et Collection",
+        "description": "Ouvrez des packs virtuels, collectionnez des cartes rares, créez vos decks et développez votre collection."
+      }
+    }
+  },
+  "squadBuilder": {
+    "badge": "Fonctionnalité à Venir",
+    "title": "Composez Votre Onze de Rêve",
+    "description": "Créez votre composition tactique ultime. Sélectionnez des joueurs de tous championnats, ajustez vos schémas tactiques, optimisez l'entente collective et partagez votre création avec la communauté.",
+    "feature1": "Formations Personnalisées (4-3-3, 4-2-3-1, 3-5-2 et plus)",
+    "feature2": "Entente Collective et Compositions Rétro",
+    "feature3": "Cartes Graphiques Partageables Instantanément",
+    "discoverGames": "Découvrir les Jeux Disponibles →",
+    "formationTitle": "Formation 4-3-3 (Attaque)",
+    "tacticalSandbox": "Tableau Tactique",
+    "positions": {
+      "winger": "Ailier",
+      "striker": "Buteur",
+      "midfield": "Milieu",
+      "holding": "Sentinelle",
+      "fullback": "Latéral",
+      "centerBack": "Défenseur Central",
+      "keeper": "Gardien"
+    }
+  },
   "footer": {
-    "tagline": "L'Univers des Mini-jeux de Football. Plus de 50 000 vrais joueurs, grilles tactiques et quiz mondial.",
+    "tagline": "L'Univers des Mini-Jeux de Football.",
+    "games": "Jeux",
+    "squadBuilder": "Créateur d'Équipe",
+    "collection": "Collection",
+    "copyright": "© {year} FootballMiniverse. Développé pour les passionnés de football du monde entier.",
     "allRightsReserved": "Tous droits réservés."
   },
   "difficulty": {
@@ -20,70 +102,70 @@
     "singlePlayer": "Solo",
     "daily": "Défi du Jour",
     "multiplayer": "Multijoueur",
-    "timeAttack": "Contre-la-montre"
+    "timeAttack": "Contre-la-Montre"
   },
   "game": {
     "ticTacToe": {
-      "title": "Morpion Football",
-      "subtitle": "Quiz Tactique sur Grille 3x3",
-      "description": "Remplissez la grille 3x3 en sélectionnant des footballeurs répondant aux critères croisés.",
-      "dailyTitle": "Grille du Jour — {date}",
+      "title": "Football Tic-Tac-Toe",
+      "subtitle": "Morpion Tactique de Football",
+      "description": "Remplissez la grille 3x3 en sélectionnant des footballeurs qui ont évolué pour les clubs ou critères croisés.",
+      "dailyTitle": "Grille Quotidienne — {date}",
       "boardTitle": "Grille {difficulty} — {row} × {col}",
-      "instructions": "Cliquez sur une case pour choisir un joueur ayant évolué pour les deux critères croisés. Alignez-en 3 pour marquer des points bonus !",
+      "instructions": "Cliquez sur une case pour choisir un joueur ayant satisfait aux deux critères d'intersection. Alignez 3 cases pour un bonus !",
       "mustSatisfyBoth": "Doit respecter les deux critères :",
-      "generatingBoard": "Génération d'une grille avec solution à partir des données réelles...",
+      "generatingBoard": "Génération d'une grille résoluble depuis la base de données...",
       "actions": {
         "newBoard": "Nouvelle Grille",
         "restart": "Recommencer",
-        "cancelSelection": "Annuler la sélection",
-        "requestClue": "Indice ({remaining} restant)",
+        "cancelSelection": "Annuler la Sélection",
+        "requestClue": "Demander un Indice ({remaining} restant)",
         "dismiss": "Fermer",
         "playAgain": "Rejouer",
         "shareResult": "Partager le Résultat",
-        "select": "Choisir →"
+        "select": "Sélectionner →"
       },
       "stats": {
         "score": "Score",
         "streak": "Série",
         "accuracy": "Précision",
-        "solved": "Trouvés",
-        "attempts": "Essais",
+        "solved": "Résolues",
+        "attempts": "Tentatives",
         "lines": "Lignes"
       },
       "clue": {
         "title": "Indice Niveau {level} :",
-        "fallback": "Pensez aux footballeurs ayant joué pour {row} et correspondant à {col}."
+        "fallback": "Pensez aux joueurs passés par {row} et correspondant à {col}."
       },
       "search": {
-        "title": "Sélectionner un Footballeur",
+        "title": "Sélectionner un Joueur",
         "placeholder": "Tapez le nom d'un joueur (ex. Messi, Ronaldo, Zidane, Benzema)...",
         "clear": "Effacer la recherche",
-        "emptyTitle": "Recherchez parmi 50 000+ vrais footballeurs",
-        "emptySubtitle": "Tapez le nom d'un joueur pour vérifier s'il répond aux critères de la case.",
-        "noResultsTitle": "Aucun joueur trouvé pour \"{query}\"",
-        "noResultsSubtitle": "Vérifiez l'orthographe ou cherchez par le nom de famille.",
-        "keyboardNavigate": "Naviguer avec ↑ ↓",
-        "keyboardSelect": "Entrée pour valider",
+        "emptyTitle": "Recherchez parmi 50 000+ Vrais Footballeurs",
+        "emptySubtitle": "Tapez un nom pour vérifier s'il répond aux deux critères d'intersection.",
+        "noResultsTitle": "Aucun footballeur trouvé pour \"{query}\"",
+        "noResultsSubtitle": "Vérifiez l'orthographe ou cherchez par nom de famille.",
+        "keyboardNavigate": "Utilisez ↑ ↓",
+        "keyboardSelect": "Entrée pour choisir",
         "keyboardExit": "Échap pour quitter"
       },
       "completion": {
-        "title": "Grille Complétée !",
-        "subtitle": "Connaissance tactique et footballistique impressionnante !",
-        "congratulations": "Vous avez résolu l'ensemble de la grille 3x3 avec succès.",
+        "title": "Grille Terminée !",
+        "subtitle": "Excellente culture footballistique !",
+        "congratulations": "Vous avez résolu avec succès l'ensemble de la grille 3x3.",
         "finalScore": "Score Final",
         "perfectScore": "Bonus de Score Parfait !",
-        "copiedToClipboard": "Résultat copié dans le presse-papiers !"
+        "copiedToClipboard": "Résultat de la grille copié dans le presse-papiers !"
       },
       "validation": {
-        "moveValid": "Brillant ! {player} correspond parfaitement !",
-        "playerNotSelected": "Aucun footballeur sélectionné.",
+        "moveValid": "Excellent ! {player} correspond parfaitement !",
+        "playerNotSelected": "Aucun footballeur n'a été sélectionné.",
         "playerNotFound": "Footballeur introuvable dans la base de données.",
-        "playerNotAtClub": "{player} n'a pas joué pour {club}.",
+        "playerNotAtClub": "{player} n'a jamais joué pour {club}.",
         "playerNotNationality": "{player} ne représente pas {nationality}.",
-        "playerNotInCompetition": "{player} n'a jamais joué en {competition}.",
+        "playerNotInCompetition": "{player} n'a jamais disputé {competition}.",
         "playerNotTrophy": "{player} n'a pas remporté {trophy}.",
         "cellAlreadyOccupied": "La case est déjà occupée par {player}.",
-        "duplicatePlayer": "{player} est déjà placé sur la grille. Vous ne pouvez pas utiliser le même joueur deux fois.",
+        "duplicatePlayer": "{player} est déjà placé sur la grille. Vous ne pouvez pas utiliser deux fois le même joueur.",
         "invalidCoordinates": "Coordonnées de case invalides.",
         "cellNotFound": "Case introuvable sur la grille.",
         "boardReset": "Grille réinitialisée. Choisissez une case pour jouer !"

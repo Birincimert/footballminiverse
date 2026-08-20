@@ -1,6 +1,11 @@
+"use client";
+
 import Link from "next/link";
+import { useTranslation } from "@/lib/i18n";
 
 export function SquadBuilderPromo() {
+  const { t } = useTranslation();
+
   return (
     <section id="squad-builder" className="py-16 md:py-24 border-t border-border/60 scroll-mt-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -8,13 +13,13 @@ export function SquadBuilderPromo() {
           {/* Left Column: Copy & Value Proposition */}
           <div className="lg:col-span-6 flex flex-col items-start">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-surface px-3 py-0.5 text-xs font-semibold text-primary mb-4">
-              Coming Feature
+              {t("squadBuilder.badge")}
             </span>
             <h2 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl leading-tight">
-              Build Your Dream XI
+              {t("squadBuilder.title")}
             </h2>
             <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed">
-              Create your ultimate tactical lineup. Select players from across leagues, configure dynamic formations, manage chemistry, bench depth, and share your masterpiece with the football community.
+              {t("squadBuilder.description")}
             </p>
 
             {/* Feature List */}
@@ -25,7 +30,7 @@ export function SquadBuilderPromo() {
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                 </div>
-                <span>Custom Formations (4-3-3, 4-2-3-1, 3-5-2 & more)</span>
+                <span>{t("squadBuilder.feature1")}</span>
               </div>
               <div className="flex items-center gap-3">
                 <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/20 text-primary">
@@ -33,7 +38,7 @@ export function SquadBuilderPromo() {
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                 </div>
-                <span>Player Chemistry & Cross-Era Lineup Crafting</span>
+                <span>{t("squadBuilder.feature2")}</span>
               </div>
               <div className="flex items-center gap-3">
                 <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/20 text-primary">
@@ -41,7 +46,7 @@ export function SquadBuilderPromo() {
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                 </div>
-                <span>Instant Shareable Squad Graphic Cards</span>
+                <span>{t("squadBuilder.feature3")}</span>
               </div>
             </div>
 
@@ -50,7 +55,7 @@ export function SquadBuilderPromo() {
                 href="#games"
                 className="inline-flex h-11 items-center justify-center rounded-xl bg-surface border border-border px-6 text-sm font-semibold text-foreground transition-all hover:bg-surface-elevated hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
-                Discover Available Games &rarr;
+                {t("squadBuilder.discoverGames")}
               </Link>
             </div>
           </div>
@@ -73,15 +78,15 @@ export function SquadBuilderPromo() {
                   <div className="flex justify-around items-center">
                     <div className="flex flex-col items-center gap-1">
                       <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-md">LW</div>
-                      <span className="text-[9px] text-muted-foreground">Winger</span>
+                      <span className="text-[9px] text-muted-foreground">{t("squadBuilder.positions.winger")}</span>
                     </div>
                     <div className="flex flex-col items-center gap-1">
                       <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-md">ST</div>
-                      <span className="text-[9px] text-muted-foreground">Striker</span>
+                      <span className="text-[9px] text-muted-foreground">{t("squadBuilder.positions.striker")}</span>
                     </div>
                     <div className="flex flex-col items-center gap-1">
                       <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-md">RW</div>
-                      <span className="text-[9px] text-muted-foreground">Winger</span>
+                      <span className="text-[9px] text-muted-foreground">{t("squadBuilder.positions.winger")}</span>
                     </div>
                   </div>
 
@@ -89,15 +94,15 @@ export function SquadBuilderPromo() {
                   <div className="flex justify-around items-center px-4">
                     <div className="flex flex-col items-center gap-1">
                       <div className="flex h-8 w-8 items-center justify-center rounded-full bg-surface-elevated border border-border text-foreground shadow-md">LCM</div>
-                      <span className="text-[9px] text-muted-foreground">Midfield</span>
+                      <span className="text-[9px] text-muted-foreground">{t("squadBuilder.positions.midfield")}</span>
                     </div>
                     <div className="flex flex-col items-center gap-1">
                       <div className="flex h-8 w-8 items-center justify-center rounded-full bg-surface-elevated border border-border text-foreground shadow-md">CDM</div>
-                      <span className="text-[9px] text-muted-foreground">Holding</span>
+                      <span className="text-[9px] text-muted-foreground">{t("squadBuilder.positions.holding")}</span>
                     </div>
                     <div className="flex flex-col items-center gap-1">
                       <div className="flex h-8 w-8 items-center justify-center rounded-full bg-surface-elevated border border-border text-foreground shadow-md">RCM</div>
-                      <span className="text-[9px] text-muted-foreground">Midfield</span>
+                      <span className="text-[9px] text-muted-foreground">{t("squadBuilder.positions.midfield")}</span>
                     </div>
                   </div>
 
@@ -105,19 +110,19 @@ export function SquadBuilderPromo() {
                   <div className="flex justify-around items-center">
                     <div className="flex flex-col items-center gap-1">
                       <div className="flex h-8 w-8 items-center justify-center rounded-full bg-surface-elevated border border-border text-foreground shadow-md">LB</div>
-                      <span className="text-[9px] text-muted-foreground">Fullback</span>
+                      <span className="text-[9px] text-muted-foreground">{t("squadBuilder.positions.fullback")}</span>
                     </div>
                     <div className="flex flex-col items-center gap-1">
                       <div className="flex h-8 w-8 items-center justify-center rounded-full bg-surface-elevated border border-border text-foreground shadow-md">CB</div>
-                      <span className="text-[9px] text-muted-foreground">Center</span>
+                      <span className="text-[9px] text-muted-foreground">{t("squadBuilder.positions.centerBack")}</span>
                     </div>
                     <div className="flex flex-col items-center gap-1">
                       <div className="flex h-8 w-8 items-center justify-center rounded-full bg-surface-elevated border border-border text-foreground shadow-md">CB</div>
-                      <span className="text-[9px] text-muted-foreground">Center</span>
+                      <span className="text-[9px] text-muted-foreground">{t("squadBuilder.positions.centerBack")}</span>
                     </div>
                     <div className="flex flex-col items-center gap-1">
                       <div className="flex h-8 w-8 items-center justify-center rounded-full bg-surface-elevated border border-border text-foreground shadow-md">RB</div>
-                      <span className="text-[9px] text-muted-foreground">Fullback</span>
+                      <span className="text-[9px] text-muted-foreground">{t("squadBuilder.positions.fullback")}</span>
                     </div>
                   </div>
 
@@ -125,7 +130,7 @@ export function SquadBuilderPromo() {
                   <div className="flex justify-center items-center">
                     <div className="flex flex-col items-center gap-1">
                       <div className="flex h-8 w-8 items-center justify-center rounded-full bg-warning text-black font-extrabold shadow-md">GK</div>
-                      <span className="text-[9px] text-muted-foreground">Keeper</span>
+                      <span className="text-[9px] text-muted-foreground">{t("squadBuilder.positions.keeper")}</span>
                     </div>
                   </div>
                 </div>
@@ -135,9 +140,9 @@ export function SquadBuilderPromo() {
               <div className="mt-4 flex items-center justify-between text-xs text-muted-foreground">
                 <span className="flex items-center gap-1.5 font-medium text-foreground">
                   <span className="h-2 w-2 rounded-full bg-primary" />
-                  Formation 4-3-3 (Attack)
+                  {t("squadBuilder.formationTitle")}
                 </span>
-                <span>Tactical Sandbox</span>
+                <span>{t("squadBuilder.tacticalSandbox")}</span>
               </div>
             </div>
           </div>

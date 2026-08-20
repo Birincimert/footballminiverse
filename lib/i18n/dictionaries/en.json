@@ -6,8 +6,90 @@
     "playNow": "Play Now",
     "home": "Home"
   },
+  "hero": {
+    "badge": "The Universe of Football Minigames",
+    "titleLead": "Test Your Football IQ Across the ",
+    "miniverse": "Miniverse",
+    "subtitle": "Explore an ever-growing collection of football minigames, trivia challenges, career puzzles, and squad building tools engineered for true football enthusiasts.",
+    "exploreGames": "Explore Games",
+    "buildSquad": "Build Your Squad",
+    "statsGames": "6+",
+    "statsGamesLabel": "Unique Minigames",
+    "statsKnowledge": "100%",
+    "statsKnowledgeLabel": "Football Knowledge",
+    "statsDaily": "Daily",
+    "statsDailyLabel": "New Challenges",
+    "statsTactical": "Tactical",
+    "statsTacticalLabel": "Squad Formations"
+  },
+  "discovery": {
+    "badge": "Minigame Universe",
+    "title": "Play & Discover",
+    "subtitle": "Choose your challenge and test your football mastery across diverse game modes designed for all fans.",
+    "statusAvailable": "Available",
+    "statusComingSoon": "Coming Soon",
+    "playChallenge": "Play Challenge",
+    "playNow": "Play Now →",
+    "inDevelopment": "In Development",
+    "games": {
+      "ticTacToe": {
+        "title": "Football Tic-Tac-Toe",
+        "category": "Tactics & Trivia",
+        "description": "Match players who played for intersecting clubs, nations, or competitions to conquer the 3x3 tactical grid."
+      },
+      "guessThePlayer": {
+        "title": "Guess the Player",
+        "category": "Identity Challenge",
+        "description": "Uncover the mystery footballer through progressive clues: clubs, nationality, age, and iconic stats."
+      },
+      "careerPath": {
+        "title": "Career Path",
+        "category": "Transfer Trivia",
+        "description": "Trace the transfer history and timeline of clubs to identify the legendary player behind the journey."
+      },
+      "lineupGuess": {
+        "title": "Lineup Guess",
+        "category": "Starting XI",
+        "description": "Complete iconic starting lineups from historic UEFA Champions League finals, World Cups, and classic derbies."
+      },
+      "footballWordle": {
+        "title": "Football Wordle",
+        "category": "Daily Wordplay",
+        "description": "Guess the mystery footballer in six attempts with color-coded feedback on clubs, nationality, and position."
+      },
+      "packOpening": {
+        "title": "Pack Opening",
+        "category": "Collection & Cards",
+        "description": "Open virtual player packs, collect rare cards, assemble player decks, and build your platform collection."
+      }
+    }
+  },
+  "squadBuilder": {
+    "badge": "Coming Feature",
+    "title": "Build Your Dream XI",
+    "description": "Create your ultimate tactical lineup. Select players from across leagues, configure dynamic formations, manage chemistry, bench depth, and share your masterpiece with the football community.",
+    "feature1": "Custom Formations (4-3-3, 4-2-3-1, 3-5-2 & more)",
+    "feature2": "Player Chemistry & Cross-Era Lineup Crafting",
+    "feature3": "Instant Shareable Squad Graphic Cards",
+    "discoverGames": "Discover Available Games →",
+    "formationTitle": "Formation 4-3-3 (Attack)",
+    "tacticalSandbox": "Tactical Sandbox",
+    "positions": {
+      "winger": "Winger",
+      "striker": "Striker",
+      "midfield": "Midfield",
+      "holding": "Holding",
+      "fullback": "Fullback",
+      "centerBack": "Center",
+      "keeper": "Keeper"
+    }
+  },
   "footer": {
-    "tagline": "The Universe of Football Minigames. 50,000+ real players, tactical grids, and global trivia.",
+    "tagline": "The Universe of Football Minigames.",
+    "games": "Games",
+    "squadBuilder": "Squad Builder",
+    "collection": "Collection",
+    "copyright": "© {year} FootballMiniverse. Built for football fans worldwide.",
     "allRightsReserved": "All rights reserved."
   },
   "difficulty": {

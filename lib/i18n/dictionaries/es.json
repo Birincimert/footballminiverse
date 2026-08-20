@@ -6,8 +6,90 @@
     "playNow": "Jugar Ahora",
     "home": "Inicio"
   },
+  "hero": {
+    "badge": "El Universo de Minijuegos de Fútbol",
+    "titleLead": "Pon a Prueba tu Conocimiento en el ",
+    "miniverse": "Miniverse",
+    "subtitle": "Explora una colección en constante crecimiento de minijuegos de fútbol, desafíos de trivia, acertijos de carreras y creadores tácticos de plantillas diseñados para verdaderos aficionados.",
+    "exploreGames": "Explorar Juegos",
+    "buildSquad": "Crear Plantilla",
+    "statsGames": "6+",
+    "statsGamesLabel": "Minijuegos Únicos",
+    "statsKnowledge": "100%",
+    "statsKnowledgeLabel": "Pasión Futbolera",
+    "statsDaily": "Diario",
+    "statsDailyLabel": "Nuevos Desafíos",
+    "statsTactical": "Táctico",
+    "statsTacticalLabel": "Alineaciones Reales"
+  },
+  "discovery": {
+    "badge": "Universo de Minijuegos",
+    "title": "Jugar y Descubrir",
+    "subtitle": "Elige tu desafío y demuestra tu dominio futbolístico en diversos modos de juego diseñados para todos los hinchas.",
+    "statusAvailable": "Disponible",
+    "statusComingSoon": "Próximamente",
+    "playChallenge": "Jugar Desafío",
+    "playNow": "Jugar Ahora →",
+    "inDevelopment": "En Desarrollo",
+    "games": {
+      "ticTacToe": {
+        "title": "Football Tic-Tac-Toe",
+        "category": "Táctica y Trivia",
+        "description": "Encuentra futbolistas que hayan jugado en los clubes, selecciones o competiciones que se cruzan en la cuadrícula 3x3."
+      },
+      "guessThePlayer": {
+        "title": "Guess the Player",
+        "category": "Adivina el Jugador",
+        "description": "Descubre al futbolista misterioso mediante pistas progresivas: clubes, nacionalidad, edad y estadísticas icónicas."
+      },
+      "careerPath": {
+        "title": "Career Path",
+        "category": "Trivia de Fichajes",
+        "description": "Sigue el historial de traspasos y la cronología de clubes para identificar a la leyenda detrás de la trayectoria."
+      },
+      "lineupGuess": {
+        "title": "Lineup Guess",
+        "category": "Once Inicial",
+        "description": "Completa alineaciones titulares históricas de finales de UEFA Champions League, Copas del Mundo y clásicos."
+      },
+      "footballWordle": {
+        "title": "Football Wordle",
+        "category": "Juego de Palabras",
+        "description": "Adivina el futbolista oculto en seis intentos con pistas codificadas por colores sobre clubes, país y posición."
+      },
+      "packOpening": {
+        "title": "Pack Opening",
+        "category": "Colección de Cartas",
+        "description": "Abre sobres virtuales, colecciona cartas exclusivas, arma tus plantillas y expande tu colección."
+      }
+    }
+  },
+  "squadBuilder": {
+    "badge": "Próxima Función",
+    "title": "Crea tu Once Ideal",
+    "description": "Diseña tu alineación táctica definitiva. Selecciona jugadores de las grandes ligas, configura formaciones dinámicas, gestiona la química y comparte tu obra maestra con la comunidad del fútbol.",
+    "feature1": "Formaciones Personalizadas (4-3-3, 4-2-3-1, 3-5-2 y más)",
+    "feature2": "Química de Jugadores y Alineaciones Históricas",
+    "feature3": "Tarjetas Gráficas de Plantilla para Compartir",
+    "discoverGames": "Descubrir Juegos Disponibles →",
+    "formationTitle": "Formación 4-3-3 (Ataque)",
+    "tacticalSandbox": "Pizarra Táctica",
+    "positions": {
+      "winger": "Extremo",
+      "striker": "Delantero",
+      "midfield": "Centrocampista",
+      "holding": "Pivote",
+      "fullback": "Lateral",
+      "centerBack": "Central",
+      "keeper": "Portero"
+    }
+  },
   "footer": {
-    "tagline": "El Universo de Minijuegos de Fútbol. Más de 50.000 jugadores reales, cuadrículas tácticas y trivia global.",
+    "tagline": "El Universo de Minijuegos de Fútbol.",
+    "games": "Juegos",
+    "squadBuilder": "Creador de Plantillas",
+    "collection": "Colección",
+    "copyright": "© {year} FootballMiniverse. Creado para los amantes del fútbol en todo el mundo.",
     "allRightsReserved": "Todos los derechos reservados."
   },
   "difficulty": {
@@ -24,14 +106,14 @@
   },
   "game": {
     "ticTacToe": {
-      "title": "Tres en Raya de Fútbol",
-      "subtitle": "Trivia Táctica en Cuadrícula 3x3",
-      "description": "Completa la cuadrícula 3x3 seleccionando futbolistas que cumplan con los criterios que se cruzan.",
+      "title": "Football Tic-Tac-Toe",
+      "subtitle": "Tres en Raya Táctico de Fútbol",
+      "description": "Completa la cuadrícula 3x3 seleccionando futbolistas que hayan jugado o cumplan con los criterios que se cruzan.",
       "dailyTitle": "Cuadrícula Diaria — {date}",
       "boardTitle": "Tablero {difficulty} — {row} × {col}",
-      "instructions": "Haz clic en cualquier casilla para elegir un futbolista que haya jugado para ambos equipos o criterios. ¡Conecta 3 en línea para obtener puntos extra!",
+      "instructions": "Haz clic en una casilla para elegir un jugador que haya defendido ambos criterios cruzados. ¡Forma 3 en raya para obtener puntos extra!",
       "mustSatisfyBoth": "Debe cumplir ambos criterios:",
-      "generatingBoard": "Generando tablero con solución a partir de la base de datos de fútbol...",
+      "generatingBoard": "Generando tablero resoluble a partir de la base de datos de fútbol...",
       "actions": {
         "newBoard": "Nuevo Tablero",
         "restart": "Reiniciar",
@@ -46,45 +128,45 @@
         "score": "Puntuación",
         "streak": "Racha",
         "accuracy": "Precisión",
-        "solved": "Resueltos",
+        "solved": "Resueltas",
         "attempts": "Intentos",
         "lines": "Líneas"
       },
       "clue": {
         "title": "Pista Nivel {level}:",
-        "fallback": "Piensa en futbolistas que hayan jugado en el {row} y cumplan con {col}."
+        "fallback": "Enfócate en jugadores que vistieron la camiseta de {row} y cumplen con {col}."
       },
       "search": {
         "title": "Seleccionar Futbolista",
         "placeholder": "Escribe el nombre del jugador (ej. Messi, Ronaldo, Zidane, Benzema)...",
         "clear": "Borrar búsqueda",
-        "emptyTitle": "Busca entre más de 50.000 futbolistas reales",
-        "emptySubtitle": "Escribe el nombre de cualquier jugador para comprobar si cumple los criterios de la casilla.",
+        "emptyTitle": "Busca entre más de 50.000 Futbolistas Reales",
+        "emptySubtitle": "Escribe el nombre de un jugador para verificar si cumple ambos criterios de la casilla.",
         "noResultsTitle": "No se encontraron futbolistas para \"{query}\"",
-        "noResultsSubtitle": "Comprueba la ortografía o intenta buscar por el apellido.",
+        "noResultsSubtitle": "Revisa la ortografía o intenta buscar por apellido.",
         "keyboardNavigate": "Usa ↑ ↓",
         "keyboardSelect": "Enter para elegir",
         "keyboardExit": "Esc para salir"
       },
       "completion": {
         "title": "¡Tablero Completado!",
-        "subtitle": "¡Gran conocimiento y visión futbolística!",
+        "subtitle": "¡Extraordinario conocimiento futbolístico!",
         "congratulations": "Has resuelto con éxito toda la cuadrícula 3x3.",
         "finalScore": "Puntuación Final",
-        "perfectScore": "¡Bonus por Puntuación Perfecta!",
+        "perfectScore": "¡Bonificación por Tablero Perfecto!",
         "copiedToClipboard": "¡Resultado copiado al portapapeles!"
       },
       "validation": {
-        "moveValid": "¡Excelente! ¡{player} encaja a la perfección!",
-        "playerNotSelected": "No se seleccionó ningún futbolista.",
+        "moveValid": "¡Excelente! ¡{player} encaja perfectamente!",
+        "playerNotSelected": "No se ha seleccionado ningún futbolista.",
         "playerNotFound": "Futbolista no encontrado en la base de datos.",
-        "playerNotAtClub": "{player} no jugó en el {club}.",
+        "playerNotAtClub": "{player} no jugó en {club}.",
         "playerNotNationality": "{player} no representa a {nationality}.",
-        "playerNotInCompetition": "{player} nunca jugó en {competition}.",
-        "playerNotTrophy": "{player} no ha ganado el título {trophy}.",
+        "playerNotInCompetition": "{player} nunca ha jugado en {competition}.",
+        "playerNotTrophy": "{player} no ha ganado el trofeo {trophy}.",
         "cellAlreadyOccupied": "La casilla ya está ocupada por {player}.",
         "duplicatePlayer": "{player} ya está en el tablero. No puedes usar al mismo jugador dos veces.",
-        "invalidCoordinates": "Coordenadas de casilla inválidas.",
+        "invalidCoordinates": "Coordenadas de celda no válidas.",
         "cellNotFound": "Casilla no encontrada en el tablero.",
         "boardReset": "Tablero reiniciado. ¡Elige una casilla para empezar a jugar!"
       }

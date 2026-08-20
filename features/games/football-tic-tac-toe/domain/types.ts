@@ -33,6 +33,7 @@ export interface CellCriterion {
     flagEmoji?: string;
     primaryColor?: string;
     competitionType?: string;
+    domesticCompetitionId?: string;
   };
 }
 

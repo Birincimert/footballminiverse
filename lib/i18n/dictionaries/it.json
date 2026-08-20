@@ -1,13 +1,95 @@
 {
   "nav": {
     "games": "Giochi",
-    "squadBuilder": "Crea Formazione",
+    "squadBuilder": "Crea Squadra",
     "collection": "Collezione",
     "playNow": "Gioca Ora",
     "home": "Home"
   },
+  "hero": {
+    "badge": "L'Universo dei Minigiochi di Calcio",
+    "titleLead": "Metti alla Prova la Tua Cultura Calcistica nel ",
+    "miniverse": "Miniverse",
+    "subtitle": "Esplora una collezione in continua espansione di minigiochi di calcio, sfide quiz, enigmi sulle carriere e strumenti per la creazione di formazioni per veri appassionati.",
+    "exploreGames": "Esplora i Giochi",
+    "buildSquad": "Crea Formazione",
+    "statsGames": "6+",
+    "statsGamesLabel": "Minigiochi Unici",
+    "statsKnowledge": "100%",
+    "statsKnowledgeLabel": "Cultura Calcistica",
+    "statsDaily": "Giornaliero",
+    "statsDailyLabel": "Nuove Sfide",
+    "statsTactical": "Tattica",
+    "statsTacticalLabel": "Moduli di Gioco"
+  },
+  "discovery": {
+    "badge": "Universo dei Minigiochi",
+    "title": "Gioca e Scopri",
+    "subtitle": "Scegli la tua sfida e dimostra la tua padronanza del calcio attraverso diverse modalità create per tutti i tifosi.",
+    "statusAvailable": "Disponibile",
+    "statusComingSoon": "Prossimamente",
+    "playChallenge": "Gioca la Sfida",
+    "playNow": "Gioca Ora →",
+    "inDevelopment": "In Sviluppo",
+    "games": {
+      "ticTacToe": {
+        "title": "Football Tic-Tac-Toe",
+        "category": "Tattica e Quiz",
+        "description": "Trova calciatori che hanno giocato nei club, nelle nazionali o nelle competizioni incrociate nella griglia 3x3."
+      },
+      "guessThePlayer": {
+        "title": "Guess the Player",
+        "category": "Indovina il Calciatore",
+        "description": "Scopri il calciatore misterioso attraverso indizi progressivi: club, nazionalità, età e statistiche iconiche."
+      },
+      "careerPath": {
+        "title": "Career Path",
+        "category": "Quiz Calciomercato",
+        "description": "Ripercorri la cronologia dei trasferimenti e dei club per identificare la leggenda dietro la carriera."
+      },
+      "lineupGuess": {
+        "title": "Lineup Guess",
+        "category": "Formazione Titolare",
+        "description": "Completa le formazioni storiche di finali di UEFA Champions League, Mondiali e grandi derby."
+      },
+      "footballWordle": {
+        "title": "Football Wordle",
+        "category": "Gioco di Parole",
+        "description": "Indovina il calciatore segreto in sei tentativi con indizi a colori su club, nazionalità e ruolo."
+      },
+      "packOpening": {
+        "title": "Pack Opening",
+        "category": "Carte e Collezione",
+        "description": "Apri pacchetti virtuali, colleziona carte rare, crea i tuoi mazzi ed espandi la tua raccolta."
+      }
+    }
+  },
+  "squadBuilder": {
+    "badge": "Funzionalità in Arrivo",
+    "title": "Crea il Tuo 11 Ideale",
+    "description": "Componi la tua formazione tattica definitiva. Scegli calciatori da tutti i campionati, configura moduli dinamici, gestisci l'intesa e condividi il tuo capolavoro con la community.",
+    "feature1": "Moduli Personalizzati (4-3-3, 4-2-3-1, 3-5-2 e altri)",
+    "feature2": "Intesa di Squadra e Formazioni di Diverse Epoche",
+    "feature3": "Grafiche di Formazione Condivisibili Istantaneamente",
+    "discoverGames": "Scopri i Giochi Disponibili →",
+    "formationTitle": "Modulo 4-3-3 (Attacco)",
+    "tacticalSandbox": "Lavagna Tattica",
+    "positions": {
+      "winger": "Ala",
+      "striker": "Punta",
+      "midfield": "Centrocampista",
+      "holding": "Mediano",
+      "fullback": "Terzino",
+      "centerBack": "Centrale",
+      "keeper": "Portiere"
+    }
+  },
   "footer": {
-    "tagline": "L'Universo dei Minigiochi di Calcio. Oltre 50.000 veri calciatori, griglie tattiche e trivia mondiale.",
+    "tagline": "L'Universo dei Minigiochi di Calcio.",
+    "games": "Giochi",
+    "squadBuilder": "Crea Squadra",
+    "collection": "Collezione",
+    "copyright": "© {year} FootballMiniverse. Sviluppato per gli appassionati di calcio di tutto il mondo.",
     "allRightsReserved": "Tutti i diritti riservati."
   },
   "difficulty": {
@@ -24,69 +106,69 @@
   },
   "game": {
     "ticTacToe": {
-      "title": "Tris Calcio (Tic-Tac-Toe)",
-      "subtitle": "Trivia Tattico su Griglia 3x3",
-      "description": "Completa la griglia 3x3 selezionando calciatori che soddisfano i criteri di intersezione.",
+      "title": "Football Tic-Tac-Toe",
+      "subtitle": "Tris Tattico di Calcio",
+      "description": "Riempi la griglia 3x3 selezionando calciatori che hanno giocato per i club o soddisfano i criteri incrociati.",
       "dailyTitle": "Griglia del Giorno — {date}",
-      "boardTitle": "Tabellone {difficulty} — {row} × {col}",
-      "instructions": "Clicca su una casella per scegliere un calciatore che soddisfi entrambi i criteri incrociati. Allineane 3 per ottenere punti bonus!",
+      "boardTitle": "Griglia {difficulty} — {row} × {col}",
+      "instructions": "Clicca su una casella per scegliere un calciatore che soddisfa entrambi i criteri incrociati. Completa una linea da 3 per punti bonus!",
       "mustSatisfyBoth": "Deve soddisfare entrambi i criteri:",
-      "generatingBoard": "Generazione del tabellone con soluzione dai dati reali...",
+      "generatingBoard": "Generazione di una griglia risolvibile dal database calcistico...",
       "actions": {
-        "newBoard": "Nuovo Tabellone",
-        "restart": "Ricomincia",
+        "newBoard": "Nuova Griglia",
+        "restart": "Riavvia",
         "cancelSelection": "Annulla Selezione",
-        "requestClue": "Chiedi Indizio ({remaining} rimasti)",
+        "requestClue": "Richiedi Indizio ({remaining} rimasti)",
         "dismiss": "Chiudi",
         "playAgain": "Gioca Ancora",
         "shareResult": "Condividi Risultato",
         "select": "Seleziona →"
       },
       "stats": {
-        "score": "Punteggio",
+        "score": "Punti",
         "streak": "Serie",
         "accuracy": "Precisione",
-        "solved": "Risolti",
+        "solved": "Risolte",
         "attempts": "Tentativi",
         "lines": "Linee"
       },
       "clue": {
         "title": "Indizio Livello {level}:",
-        "fallback": "Pensa a calciatori che hanno giocato per il {row} e soddisfano {col}."
+        "fallback": "Pensa ai calciatori che hanno militato nel {row} e corrispondono a {col}."
       },
       "search": {
         "title": "Seleziona Calciatore",
         "placeholder": "Digita il nome del calciatore (es. Messi, Ronaldo, Zidane, Benzema)...",
         "clear": "Cancella ricerca",
-        "emptyTitle": "Cerca tra oltre 50.000 calciatori reali",
-        "emptySubtitle": "Digita il nome di un giocatore per verificare se soddisfa entrambi i criteri.",
+        "emptyTitle": "Cerca tra oltre 50.000 Calciatori Reali",
+        "emptySubtitle": "Digita il nome di un giocatore per verificare se soddisfa entrambi i criteri della casella.",
         "noResultsTitle": "Nessun calciatore trovato per \"{query}\"",
-        "noResultsSubtitle": "Controlla l'ortografia o prova a cercare per cognome.",
+        "noResultsSubtitle": "Verifica l'ortografia o prova a cercare per cognome.",
         "keyboardNavigate": "Usa ↑ ↓",
-        "keyboardSelect": "Invio per selezionare",
+        "keyboardSelect": "Invio per scegliere",
         "keyboardExit": "Esc per uscire"
       },
       "completion": {
-        "title": "Tabellone Completato!",
-        "subtitle": "Conoscenza calcistica e tattica impeccabile!",
-        "congratulations": "Hai completato con successo l'intera griglia 3x3.",
+        "title": "Griglia Completata!",
+        "subtitle": "Conoscenza calcistica straordinaria!",
+        "congratulations": "Hai risolto con successo l'intera griglia 3x3.",
         "finalScore": "Punteggio Finale",
-        "perfectScore": "Bonus Punteggio Perfetto!",
+        "perfectScore": "Bonus Griglia Perfetta!",
         "copiedToClipboard": "Risultato copiato negli appunti!"
       },
       "validation": {
-        "moveValid": "Fantastico! {player} è perfetto!",
+        "moveValid": "Eccellente! {player} si adatta perfettamente!",
         "playerNotSelected": "Nessun calciatore selezionato.",
         "playerNotFound": "Calciatore non trovato nel database.",
         "playerNotAtClub": "{player} non ha giocato per il {club}.",
-        "playerNotNationality": "{player} non rappresenta {nationality}.",
+        "playerNotNationality": "{player} non rappresenta la nazionale {nationality}.",
         "playerNotInCompetition": "{player} non ha mai giocato in {competition}.",
         "playerNotTrophy": "{player} non ha vinto il trofeo {trophy}.",
         "cellAlreadyOccupied": "La casella è già occupata da {player}.",
-        "duplicatePlayer": "{player} è già stato inserito nel tabellone. Non puoi usare lo stesso giocatore due volte.",
+        "duplicatePlayer": "{player} è già presente sulla griglia. Non puoi usare lo stesso giocatore due volte.",
         "invalidCoordinates": "Coordinate della casella non valide.",
-        "cellNotFound": "Casella non trovata nel tabellone.",
-        "boardReset": "Tabellone azzerato. Scegli una casella per iniziare a giocare!"
+        "cellNotFound": "Casella non trovata sulla griglia.",
+        "boardReset": "Griglia azzerata. Seleziona una casella per iniziare a giocare!"
       }
     }
   }

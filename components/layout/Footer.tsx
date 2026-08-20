@@ -1,6 +1,11 @@
+"use client";
+
 import Link from "next/link";
+import { useTranslation } from "@/lib/i18n";
 
 export function Footer() {
+  const { t } = useTranslation();
+
   return (
     <footer className="w-full border-t border-border bg-surface/50 text-muted-foreground">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
@@ -24,6 +29,14 @@ export function Footer() {
                 >
                   <circle cx="12" cy="12" r="10" />
                   <polygon points="12 6 16.5 9.5 15 15 9 15 7.5 9.5 12 6" />
+                  <path d="M12 2v4" />
+                  <path d="M22 12h-4" />
+                  <path d="M12 22v-4" />
+                  <path d="M2 12h4" />
+                  <path d="m19 19-3-3" />
+                  <path d="m5 5 3 3" />
+                  <path d="m19 5-3 3" />
+                  <path d="m5 19 3-3" />
                 </svg>
               </div>
               <span>
@@ -31,7 +44,7 @@ export function Footer() {
               </span>
             </Link>
             <p className="text-xs text-muted-foreground">
-              The Universe of Football Minigames.
+              {t("footer.tagline")}
             </p>
           </div>
 
@@ -44,26 +57,26 @@ export function Footer() {
               href="#games"
               className="transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm px-1 py-0.5"
             >
-              Games
+              {t("footer.games")}
             </Link>
             <Link
               href="#squad-builder"
               className="transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-primary rounded-sm px-1 py-0.5"
             >
-              Squad Builder
+              {t("footer.squadBuilder")}
             </Link>
             <Link
               href="#collection"
               className="transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-primary rounded-sm px-1 py-0.5"
             >
-              Collection
+              {t("footer.collection")}
             </Link>
           </nav>
         </div>
 
         {/* Copyright */}
         <div className="mt-8 border-t border-border/60 pt-6 text-center text-xs text-muted-foreground/80">
-          <p>© {new Date().getFullYear()} FootballMiniverse. Built for football fans worldwide.</p>
+          <p>{t("footer.copyright", { year: new Date().getFullYear() })}</p>
         </div>
       </div>
     </footer>

@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useTranslation } from "@/lib/i18n";
 import type { GamePreview } from "./types";
 
 interface GameCardProps {
@@ -119,6 +122,8 @@ function GameIcon({ type }: { type: GamePreview["iconType"] }) {
 }
 
 export function GameCard({ game }: GameCardProps) {
+  const { t } = useTranslation();
+
   return (
     <article className="group relative flex flex-col justify-between rounded-2xl border border-border bg-surface p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-primary/50 hover:bg-surface-elevated hover:shadow-lg hover:shadow-primary/5">
       <div>
@@ -153,10 +158,10 @@ export function GameCard({ game }: GameCardProps) {
           {game.status === "Available" ? (
             <>
               <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
-              Play Challenge
+              {t("discovery.playChallenge")}
             </>
           ) : (
-            "Coming Soon"
+            t("discovery.statusComingSoon")
           )}
         </span>
 
@@ -164,16 +169,16 @@ export function GameCard({ game }: GameCardProps) {
           <Link
             href={`/games/${game.slug}`}
             className="inline-flex h-8 items-center justify-center rounded-lg bg-primary px-3 text-xs font-semibold text-primary-foreground shadow-sm hover:brightness-110 active:scale-[0.98] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            aria-label={`Play ${game.title}`}
+            aria-label={`${t("discovery.playNow")} - ${game.title}`}
           >
-            Play Now &rarr;
+            {t("discovery.playNow")}
           </Link>
         ) : (
           <span
             className="inline-flex h-8 items-center justify-center rounded-lg bg-surface-elevated px-3 text-xs font-medium text-muted-foreground/80 border border-border cursor-not-allowed select-none"
-            aria-label={`${game.title} is coming soon`}
+            aria-label={`${game.title} - ${t("discovery.inDevelopment")}`}
           >
-            In Development
+            {t("discovery.inDevelopment")}
           </span>
         )}
       </div>
