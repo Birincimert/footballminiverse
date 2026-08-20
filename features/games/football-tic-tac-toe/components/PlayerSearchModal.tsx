@@ -47,99 +47,134 @@ export function PlayerSearchModal({
   const [searchQuery, setSearchQuery] = useState("");
   const [candidates, setCandidates] = useState<CandidatePlayerDto[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [searchError, setSearchError] = useState<string | null>(null);
   const [highlightedIndex, setHighlightedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Focus input when modal opens
+  // Reset all state when modal opens, focus input
   useEffect(() => {
     if (isOpen) {
-      inputRef.current?.focus();
+      setSearchQuery("");
+      setCandidates([]);
+      setSearchError(null);
+      setHighlightedIndex(0);
+      setIsLoading(false);
+      const timer = setTimeout(() => inputRef.current?.focus(), 50);
+      return () => clearTimeout(timer);
     }
   }, [isOpen]);
 
-  // Fetch search results from live database API with debounce
+  // Debounced fetch from live database API
   useEffect(() => {
     const trimmedQuery = searchQuery.trim();
+
     if (!trimmedQuery) {
+      setCandidates([]);
+      setSearchError(null);
+      setIsLoading(false);
       return;
     }
 
-    let isCurrent = true;
+    let cancelled = false;
     const controller = new AbortController();
 
-    const fetchPlayers = async () => {
-      setIsLoading(true);
+    // Show loading immediately before the debounce fires
+    setIsLoading(true);
+    setSearchError(null);
+
+    const timer = setTimeout(async () => {
+      if (cancelled) return;
+
       try {
-        const res = await fetch(
-          `/api/players/search?q=${encodeURIComponent(trimmedQuery)}&limit=30`,
-          { signal: controller.signal }
-        );
-        if (!res.ok) throw new Error("Search failed");
-        const json = await res.json();
-        const rawList = Array.isArray(json.data)
-          ? json.data
+        const url = `/api/players/search?q=${encodeURIComponent(trimmedQuery)}&limit=30`;
+        const res = await fetch(url, { signal: controller.signal });
+
+        if (cancelled) return;
+
+        if (!res.ok) {
+          const errText = await res.text().catch(() => "");
+          throw new Error(`HTTP ${res.status}: ${errText.slice(0, 120)}`);
+        }
+
+        const json: { data?: unknown; results?: unknown } = await res.json();
+
+        const rawList: Record<string, unknown>[] = Array.isArray(json.data)
+          ? (json.data as Record<string, unknown>[])
           : Array.isArray(json)
-          ? json
-          : Array.isArray(json?.results)
-          ? json.results
+          ? (json as Record<string, unknown>[])
+          : Array.isArray((json as Record<string, unknown>).results)
+          ? ((json as Record<string, unknown>).results as Record<string, unknown>[])
           : [];
 
-        if (isCurrent) {
-          const mapped: CandidatePlayerDto[] = rawList.map(
-            (item: { player?: Record<string, unknown> } & Record<string, unknown>) => {
-              const p = (item.player || item) as {
-                id: string;
-                fullName?: string;
-                displayName?: string;
-                slug?: string;
-                avatarUrl?: string | null;
-                nationality?: { id?: string; name?: string; code?: string; flagEmoji?: string };
-                nationalityId?: string;
-                positionCategory?: string;
-                specificPosition?: string;
-                clubHistory?: Array<{ clubId: string }>;
-              };
-              return {
-                id: p.id,
-                fullName: p.fullName || p.displayName || "",
-                displayName: p.displayName || p.fullName || "",
-                slug: p.slug || "",
-                avatarUrl:
-                  p.avatarUrl ||
-                  item.avatarUrl ||
-                  ((item.media as Record<string, unknown>)?.url as string) ||
-                  ((p as Record<string, unknown>).imageUrl as string) ||
-                  null,
-                avatarInitial: (p.displayName || p.fullName || "FB").slice(0, 2).toUpperCase(),
-                nationality: {
-                  id: p.nationality?.id || p.nationalityId || "unknown",
-                  name: p.nationality?.name || "International",
-                  code: p.nationality?.code || "GL",
-                  flagEmoji: p.nationality?.flagEmoji || "🌐",
-                },
-                positionCategory: p.positionCategory || "Midfielder",
-                specificPosition: p.specificPosition || p.positionCategory || "Player",
-                clubsPlayedFor: p.clubHistory?.map((ch) => ch.clubId) || [],
-              };
-            }
-          );
-          setCandidates(mapped);
-          setHighlightedIndex(0);
-        }
-      } catch (err: unknown) {
-        if ((err as Error)?.name !== "AbortError" && isCurrent) {
-          console.error("Player search failed:", err);
-          setCandidates([]);
-        }
-      } finally {
-        if (isCurrent) setIsLoading(false);
-      }
-    };
+        if (cancelled) return;
 
-    const timer = setTimeout(fetchPlayers, 150);
+        const mapped: CandidatePlayerDto[] = rawList.map((item) => {
+          // IMPORTANT: The API DTO has all fields at the top level.
+          // item.player is a nested full entity kept for backward compat,
+          // but it does NOT have clubHistory → clubsPlayedFor would be empty.
+          // Always read from top-level item fields first.
+          const id = (item.id as string) ?? "";
+          const displayName =
+            (item.displayName as string) ||
+            (item.name as string) ||
+            "";
+          const fullName = (item.fullName as string) || displayName;
+          const slug = (item.slug as string) ?? "";
+          const avatarUrl =
+            (item.avatarUrl as string | null) ||
+            ((item.media as Record<string, unknown> | undefined)?.url as string | null) ||
+            null;
+          const nat = item.nationality as
+            | { id?: string; name?: string; code?: string; flagEmoji?: string }
+            | undefined;
+          const positionCategory = (item.positionCategory as string) || "Midfielder";
+          const specificPosition = (item.specificPosition as string) || positionCategory;
+
+          // clubHistory is on the top-level DTO response
+          const clubHistory = item.clubHistory as Array<{ clubId: string }> | undefined;
+          // Also check currentClubId as a fallback so at least the current club is present
+          const currentClubId = item.currentClubId as string | null | undefined;
+          const clubsFromHistory = clubHistory?.map((ch) => ch.clubId) ?? [];
+          const clubsPlayedFor =
+            clubsFromHistory.length > 0
+              ? clubsFromHistory
+              : currentClubId
+              ? [currentClubId]
+              : [];
+
+          return {
+            id,
+            fullName,
+            displayName,
+            slug,
+            avatarUrl,
+            avatarInitial: (displayName || fullName || "FB").slice(0, 2).toUpperCase(),
+            nationality: {
+              id: nat?.id || (item.nationalityId as string) || "unknown",
+              name: nat?.name || "International",
+              code: nat?.code || "GL",
+              flagEmoji: nat?.flagEmoji || "🌐",
+            },
+            positionCategory,
+            specificPosition,
+            clubsPlayedFor,
+          };
+        });
+
+        setCandidates(mapped);
+        setHighlightedIndex(0);
+      } catch (err: unknown) {
+        if (cancelled || (err as Error)?.name === "AbortError") return;
+        console.error("[PlayerSearchModal] fetch error:", err);
+        setSearchError((err as Error)?.message ?? "Search failed");
+        setCandidates([]);
+      } finally {
+        if (!cancelled) setIsLoading(false);
+      }
+    }, 300);
 
     return () => {
-      isCurrent = false;
+      cancelled = true;
       clearTimeout(timer);
       controller.abort();
     };
@@ -253,6 +288,7 @@ export function PlayerSearchModal({
                 if (!val.trim()) {
                   setCandidates([]);
                   setHighlightedIndex(0);
+                  setSearchError(null);
                 }
               }}
               placeholder={t("game.ticTacToe.search.placeholder")}
@@ -265,6 +301,7 @@ export function PlayerSearchModal({
                   setSearchQuery("");
                   setCandidates([]);
                   setHighlightedIndex(0);
+                  setSearchError(null);
                 }}
                 className="absolute inset-y-0 right-0 pr-3 flex items-center text-muted-foreground hover:text-foreground cursor-pointer"
                 aria-label={t("game.ticTacToe.search.clear")}
@@ -282,7 +319,7 @@ export function PlayerSearchModal({
           </div>
         </div>
 
-        {/* Candidate Results List — Strictly ONLY Player Name and Position */}
+        {/* Candidate Results List */}
         <div className="flex-1 overflow-y-auto p-2 divide-y divide-border/30" role="listbox">
           {candidates.length > 0 ? (
             candidates.map((player, idx) => {
@@ -300,7 +337,7 @@ export function PlayerSearchModal({
                       : "hover:bg-surface text-foreground"
                   }`}
                 >
-                  {/* Left: Avatar + STRICTLY Player Name & Position */}
+                  {/* Left: Avatar + Player Name & Position */}
                   <div className="flex items-center gap-3 min-w-0">
                     <PlayerAvatar
                       playerId={player.id}
@@ -341,7 +378,22 @@ export function PlayerSearchModal({
                 </div>
               );
             })
-          ) : searchQuery.trim() ? (
+          ) : searchError ? (
+            <div className="p-8 text-center text-muted-foreground">
+              <div className="w-10 h-10 mx-auto mb-2 rounded-full bg-red-500/10 flex items-center justify-center text-red-400">
+                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
+                </svg>
+              </div>
+              <p className="text-sm font-bold text-foreground">Arama hatası</p>
+              <p className="text-xs mt-1 font-mono opacity-70">{searchError}</p>
+            </div>
+          ) : searchQuery.trim() && !isLoading ? (
             <div className="p-8 text-center text-muted-foreground">
               <div className="w-10 h-10 mx-auto mb-2 rounded-full bg-surface flex items-center justify-center text-muted-foreground">
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -360,7 +412,7 @@ export function PlayerSearchModal({
                 {t("game.ticTacToe.search.noResultsSubtitle")}
               </p>
             </div>
-          ) : (
+          ) : !searchQuery.trim() ? (
             <div className="p-8 text-center text-muted-foreground">
               <div className="w-10 h-10 mx-auto mb-2 rounded-full bg-primary/10 flex items-center justify-center text-primary">
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -379,7 +431,7 @@ export function PlayerSearchModal({
                 {t("game.ticTacToe.search.emptySubtitle")}
               </p>
             </div>
-          )}
+          ) : null}
         </div>
 
         {/* Modal Footer / Keyboard Hint */}
