@@ -118,6 +118,7 @@ export function calculatePlayerMatchRank(player: Player, rawQuery: string): Sear
   }
 
   // 4. Any individual word token in primary names, knownAs, or surname starts with query prefix (e.g. "Messi", "Varane", "Ronaldo", "Kessié")
+  //    No minimum length — even 1-2 char prefixes are valid (e.g. "mb" → "Mbappé")
   const primaryTokens = Array.from(
     new Set([
       ...primaryNames.flatMap((name) => extractSearchTokens(name)),

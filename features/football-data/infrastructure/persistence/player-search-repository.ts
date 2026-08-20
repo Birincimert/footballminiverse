@@ -140,6 +140,9 @@ export class PlayerSearchRepository {
       if (options.nationalityId) {
         conditions.push(Prisma.sql`p."nationalityId" = ${options.nationalityId}`);
       }
+      if (options.clubId) {
+        conditions.push(Prisma.sql`p."currentClubId" = ${options.clubId}`);
+      }
       if (options.isRetired !== undefined) {
         conditions.push(Prisma.sql`p."isRetired" = ${options.isRetired}`);
       }
@@ -240,14 +243,16 @@ export class PlayerSearchRepository {
 
       const ranked: PlayerSearchResult[] = [];
       for (const player of players) {
+        // SQL already confirmed this player matches the query.
+        // calculatePlayerMatchRank is used only for fine-grained scoring;
+        // if it returns null (e.g. short queries < 3 chars), we still keep
+        // the player with a fallback rank so SQL-matched results are never lost.
         const match = calculatePlayerMatchRank(player, trimmed);
-        if (match) {
-          ranked.push({
-            player,
-            matchRank: match.rank,
-            relevanceScore: match.score,
-          });
-        }
+        ranked.push({
+          player,
+          matchRank: match?.rank ?? 4,
+          relevanceScore: match?.score ?? 0.3,
+        });
       }
 
       ranked.sort((a, b) => {
