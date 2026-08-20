@@ -1,10 +1,15 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest } from "next/server";
 import { z } from "zod";
 import { clubQueryService } from "../../../../../server/services/football-data";
+import { apiError, apiSuccess, apiValidationError } from "../../../../../server/lib/api-response";
+
+const paramsSchema = z.object({
+  id: z.string().min(1).max(100),
+});
 
 const querySchema = z.object({
   limit: z.coerce.number().int().min(1).max(50).default(20),
-  offset: z.coerce.number().int().min(0).default(0),
+  offset: z.coerce.number().int().min(0).max(1000).default(0),
 });
 
 export async function GET(
@@ -12,38 +17,34 @@ export async function GET(
   context: { params: Promise<{ id: string }> }
 ) {
   try {
-    const { id } = await context.params;
-    if (!id) {
-      return NextResponse.json({ error: "Club ID is required" }, { status: 400 });
+    const rawParams = await context.params;
+    const parsedParams = paramsSchema.safeParse(rawParams);
+
+    if (!parsedParams.success) {
+      return apiValidationError(parsedParams.error.issues, "Invalid club ID parameter");
     }
 
+    const { id } = parsedParams.data;
     const { searchParams } = new URL(req.url);
-    const parsed = querySchema.safeParse({
+    const parsedQuery = querySchema.safeParse({
       limit: searchParams.get("limit") ?? undefined,
       offset: searchParams.get("offset") ?? undefined,
     });
 
-    if (!parsed.success) {
-      return NextResponse.json(
-        { error: "Validation failed", details: parsed.error.issues },
-        { status: 400 }
-      );
+    if (!parsedQuery.success) {
+      return apiValidationError(parsedQuery.error.issues, "Invalid match query parameters");
     }
 
-    const { limit, offset } = parsed.data;
+    const { limit, offset } = parsedQuery.data;
     const matches = await clubQueryService.getClubMatches(id, limit, offset);
 
-    return NextResponse.json({
-      data: matches,
-      meta: {
-        clubId: id,
-        count: matches.length,
-        limit,
-        offset,
-      },
+    return apiSuccess(matches, {
+      clubId: id,
+      count: matches.length,
+      limit,
+      offset,
     });
   } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : "Internal Server Error";
-    return NextResponse.json({ error: msg }, { status: 500 });
+    return apiError(err, "Failed to retrieve club matches", 500, "CLUB_MATCHES_ERROR");
   }
 }

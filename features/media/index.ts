@@ -54,4 +54,4 @@ export {
   type AcquisitionReportStats,
   type ProviderCoverageStats,
 } from "./application/media-acquisition-service";
-export { MediaResolver, type MediaVariantOptions, type ResolvedMediaAsset } from "./application/media-resolver";
+export { MediaResolver, mediaResolver, type MediaVariantOptions, type ResolvedMediaAsset } from "./application/media-resolver";

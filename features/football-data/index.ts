@@ -111,11 +111,6 @@ export {
 // Infrastructure - Adapters
 export { TransfermarktDatasetImporter, type ImportResult } from "./infrastructure/adapters/transfermarkt/importer";
 export {
-  StreamingTransfermarktImporter,
-  type IngestionResult,
-  type IngestionStats,
-} from "./infrastructure/adapters/transfermarkt/streaming-importer";
-export {
   generateCanonicalSlug,
   normalizePositionCategory,
   normalizePreferredFoot,

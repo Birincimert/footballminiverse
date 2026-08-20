@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import type { Player } from "../../features/football-data";
 import { InMemoryPlayerRepository } from "../../features/football-data";
+import { db } from "../../server/db/client";
+import { PrismaPlayerRepository } from "../../features/football-data/infrastructure/persistence/prisma-player-repository";
+import { FootballPlayerSearchService } from "../../features/football-data/application/player-search-service";
 
 describe("Phase 3 & 15: Player Search Deterministic Relevance Ranking Engine", () => {
   const sampleDataset: Player[] = [
@@ -189,5 +192,51 @@ describe("Phase 3 & 15: Player Search Deterministic Relevance Ranking Engine", (
 
     const activeOnly = await repo.search("varane", { isRetired: false });
     expect(activeOnly.length).toBe(0);
+  });
+
+  describe("Live PostgreSQL 50k Dataset Authoritative Search Ranking", () => {
+    const liveRepo = new PrismaPlayerRepository(db);
+    const liveSearchService = new FootballPlayerSearchService(liveRepo);
+
+    it("1. 'messi' ranks Lionel Messi at top rank", async () => {
+      const results = await liveSearchService.searchDto("messi", { limit: 5 });
+      expect(results.length).toBeGreaterThan(0);
+      expect(results[0].displayName).toBe("Lionel Messi");
+      expect(results[0].matchRank).toBe(1);
+    });
+
+    it("2. 're' returns prefix matches outranking unrelated substring matches", async () => {
+      const results = await liveSearchService.searchDto("re", { limit: 10 });
+      expect(results.length).toBeGreaterThan(0);
+      // Top result must be a prefix match (e.g. Reece James, Renato Sanches, etc.)
+      const topName = results[0].displayName;
+      const normalizedTop = topName.toLowerCase();
+      const isPrefix = normalizedTop.startsWith("re") || topName.split(" ").some((token: string) => token.toLowerCase().startsWith("re"));
+      expect(isPrefix).toBe(true);
+    });
+
+    it("3. 'guler' / 'güler' resolves Arda Güler correctly with Turkish diacritics", async () => {
+      const guler1 = await liveSearchService.searchDto("guler", { limit: 5 });
+      expect(guler1.length).toBeGreaterThan(0);
+      expect(guler1[0].displayName).toBe("Arda Güler");
+
+      const guler2 = await liveSearchService.searchDto("güler", { limit: 5 });
+      expect(guler2.length).toBeGreaterThan(0);
+      expect(guler2[0].displayName).toBe("Arda Güler");
+    });
+
+    it("4. 'mbappe' resolves Kylian Mbappé", async () => {
+      const results = await liveSearchService.searchDto("mbappe", { limit: 5 });
+      expect(results.length).toBeGreaterThan(0);
+      expect(results[0].displayName).toBe("Kylian Mbappé");
+    });
+
+    it("5. Single-character and empty query behavior is safe", async () => {
+      const emptyRes = await liveSearchService.searchDto("", { limit: 5 });
+      expect(emptyRes.length).toBe(5);
+
+      const singleChar = await liveSearchService.searchDto("m", { limit: 5 });
+      expect(singleChar.length).toBeGreaterThan(0);
+    });
   });
 });

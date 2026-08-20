@@ -6,6 +6,7 @@
 
 import { JsonManifestMediaRegistry, LocalFileAssetStorage } from "../features/media";
 import { playerQueryService } from "../server/services/football-data";
+import { Prisma } from "@prisma/client";
 import { db } from "../server/db/client";
 
 async function main() {
@@ -74,8 +75,8 @@ async function main() {
     // Database disk size
     let dbSizeStr = "Unknown";
     try {
-      const dbSizeRes = await db.$queryRawUnsafe<Array<{ size: string }>>(
-        `SELECT pg_size_pretty(pg_database_size(current_database())) as size`
+      const dbSizeRes = await db.$queryRaw<Array<{ size: string }>>(
+        Prisma.sql`SELECT pg_size_pretty(pg_database_size(current_database())) as size`
       );
       if (dbSizeRes && dbSizeRes[0]?.size) {
         dbSizeStr = dbSizeRes[0].size;

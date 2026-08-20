@@ -1,24 +1,33 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest } from "next/server";
+import { z } from "zod";
 import { matchQueryService } from "../../../../server/services/football-data";
+import { apiError, apiSuccess, apiValidationError } from "../../../../server/lib/api-response";
+
+const paramsSchema = z.object({
+  id: z.string().min(1).max(100),
+});
 
 export async function GET(
   _req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
   try {
-    const { id } = await context.params;
-    if (!id) {
-      return NextResponse.json({ error: "Game ID is required" }, { status: 400 });
+    const rawParams = await context.params;
+    const parsed = paramsSchema.safeParse(rawParams);
+
+    if (!parsed.success) {
+      return apiValidationError(parsed.error.issues, "Invalid game ID parameter");
     }
 
+    const { id } = parsed.data;
     const game = await matchQueryService.getGameById(id);
+
     if (!game) {
-      return NextResponse.json({ error: "Game not found" }, { status: 404 });
+      return apiError(new Error("Game not found"), "Game not found", 404, "GAME_NOT_FOUND");
     }
 
-    return NextResponse.json({ data: game });
+    return apiSuccess(game);
   } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : "Internal Server Error";
-    return NextResponse.json({ error: msg }, { status: 500 });
+    return apiError(err, "Failed to retrieve game", 500, "GAME_LOOKUP_ERROR");
   }
 }

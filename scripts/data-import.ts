@@ -5,7 +5,8 @@
 
 import { existsSync, lstatSync, readFileSync } from "fs";
 import { resolve } from "path";
-import { StreamingTransfermarktImporter, TransfermarktDatasetImporter } from "../features/football-data";
+import { TransfermarktDatasetImporter } from "../features/football-data";
+import { StreamingTransfermarktImporter } from "../features/football-data/infrastructure/adapters/transfermarkt/streaming-importer";
 import { db } from "../server/db/client";
 
 async function main() {

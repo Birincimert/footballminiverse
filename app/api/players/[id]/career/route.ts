@@ -1,24 +1,33 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest } from "next/server";
+import { z } from "zod";
 import { careerQueryService } from "../../../../../server/services/football-data";
+import { apiError, apiSuccess, apiValidationError } from "../../../../../server/lib/api-response";
+
+const paramsSchema = z.object({
+  id: z.string().min(1).max(100),
+});
 
 export async function GET(
   _req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
   try {
-    const { id } = await context.params;
-    if (!id) {
-      return NextResponse.json({ error: "Player ID is required" }, { status: 400 });
+    const rawParams = await context.params;
+    const parsed = paramsSchema.safeParse(rawParams);
+
+    if (!parsed.success) {
+      return apiValidationError(parsed.error.issues, "Invalid player ID parameter");
     }
 
+    const { id } = parsed.data;
     const career = await careerQueryService.getPlayerCareer(id);
+
     if (!career) {
-      return NextResponse.json({ error: "Player or career not found" }, { status: 404 });
+      return apiError(new Error("Career not found"), "Player career not found", 404, "CAREER_NOT_FOUND");
     }
 
-    return NextResponse.json({ data: career });
+    return apiSuccess(career);
   } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : "Internal Server Error";
-    return NextResponse.json({ error: msg }, { status: 500 });
+    return apiError(err, "Failed to retrieve player career", 500, "CAREER_LOOKUP_ERROR");
   }
 }

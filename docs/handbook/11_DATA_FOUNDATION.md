@@ -70,21 +70,27 @@ Located in `features/football-data/domain/entities.ts`:
 
 # 4. Relational Database Schema (`prisma/schema.prisma`)
 
-Persisted in PostgreSQL:
+Persisted in PostgreSQL (17 Canonical Tables | 7,228,917 Rows | 1,663 MB Disk Footprint):
 
-| Table | Primary Key | Key Relations & Constraints | Indexes |
-|---|---|---|---|
-| `countries` | `id` (text) | `code` UNIQUE | `code` |
-| `national_teams` | `id` (text) | FK `countryId` -> `countries.id` | `countryId` |
-| `clubs` | `id` (text) | FK `countryId` -> `countries.id` | `countryId` |
-| `players` | `id` (text) | `slug` UNIQUE, FK `nationalityId` -> `countries.id` | `slug`, `nationalityId`, `positionCategory`, `displayName`, `fullName` |
-| `player_clubs` | `id` (UUID) | FK `playerId`, FK `clubId`, UNIQUE(`playerId`, `clubId`, `startYear`) | `playerId`, `clubId` |
-| `player_national_teams` | `id` (UUID) | FK `playerId`, FK `nationalTeamId`, UNIQUE(`playerId`, `nationalTeamId`) | `playerId`, `nationalTeamId` |
-| `transfers` | `id` (UUID) | FK `playerId`, FK `fromClubId` (nullable), FK `toClubId` | `playerId`, `fromClubId`, `toClubId` |
-| `player_valuations` | `id` (UUID) | FK `playerId` -> `players.id` | `playerId` |
-| `external_identities` | `id` (UUID) | UNIQUE(`provider`, `entityType`, `externalId`) | `internalId` |
-| `data_releases` | `id` (UUID) | `version` UNIQUE | `version` |
-| `media_assets` | `id` (UUID) | UNIQUE(`entityType`, `entityId`, `assetType`) | `entityId` |
+| Table | Primary Key | Key Relations & Constraints | Indexed Lookups | Disk Allocation |
+|---|---|---|---|---|
+| `game_lineups` | `id` (text) | FK `gameId`, FK `clubId`, FK `playerId` | `gameId`, `playerId`, `clubId` | 707 MB (2,830,416 rows) |
+| `appearances` | `id` (text) | FK `gameId`, FK `playerId`, FK `playerClubId` | `gameId`, `playerId`, `playerClubId` | 350 MB (1,880,148 rows) |
+| `game_events` | `id` (text) | FK `gameId`, FK `clubId`, FK `playerId` | `gameId`, `clubId`, `playerId` | 285 MB (1,130,846 rows) |
+| `player_valuations` | `id` (UUID) | FK `playerId` -> `players.id` | `playerId`, `date` | 103 MB (656,301 rows) |
+| `players` | `id` (text) | `slug` UNIQUE, FK `nationalityId` -> `countries.id` | `slug`, `nationalityId`, `positionCategory`, `displayName`, `fullName` | 55 MB (50,149 rows) |
+| `player_clubs` | `id` (UUID) | FK `playerId`, FK `clubId`, UNIQUE(`playerId`, `clubId`, `startYear`) | `playerId`, `clubId`, `startYear` | 36 MB (170,111 rows) |
+| `transfers` | `id` (UUID) | FK `playerId`, FK `fromClubId` (nullable), FK `toClubId` | `playerId`, `fromClubId`, `toClubId` | 36 MB (175,165 rows) |
+| `games` | `id` (text) | FK `competitionId`, FK `homeClubId`, FK `awayClubId` | `competitionId`, `season`, `date` | 33 MB (87,744 rows) |
+| `club_games` | `id` (text) | FK `gameId`, FK `clubId`, FK `opponentId` | `gameId`, `clubId`, `opponentId` | 32 MB (175,488 rows) |
+| `external_identities` | `id` (UUID) | UNIQUE(`provider`, `entityType`, `externalId`) | `internalId` | 15 MB (50,149 rows) |
+| `clubs` | `id` (text) | FK `countryId` -> `countries.id`, FK `domesticCompetitionId` | `countryId`, `domesticCompetitionId` | 2.8 MB (18,719 rows) |
+| `player_national_teams` | `id` (UUID) | FK `playerId`, FK `nationalTeamId`, UNIQUE(`playerId`, `nationalTeamId`) | `playerId`, `nationalTeamId` | 832 kB (3,154 rows) |
+| `countries` | `id` (text) | `code` UNIQUE | `code` | 152 kB (337 rows) |
+| `competitions` | `id` (text) | FK `countryId` (nullable) -> `countries.id` | `countryId`, `type` | 80 kB (65 rows) |
+| `national_teams` | `id` (text) | FK `countryId` -> `countries.id` | `countryId` | 64 kB (124 rows) |
+| `data_releases` | `id` (UUID) | `version` UNIQUE | `version` | 48 kB (1 active snapshot) |
+| `media_assets` | `id` (UUID) | UNIQUE(`entityType`, `entityId`, `assetType`) | `entityId` | 32 kB (verified registry) |
 
 ---
 

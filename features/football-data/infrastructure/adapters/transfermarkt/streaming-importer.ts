@@ -143,8 +143,10 @@ export class StreamingTransfermarktImporter {
 
     const client = await this.pool.connect();
     try {
-      // Chunk into blocks of at most 2,000 rows to respect parameter limits
-      const chunkSize = 2000;
+      // Dynamically calculate safe batch size to strictly respect PostgreSQL 65,535 parameter limit
+      const maxParams = 32768;
+      const chunkSize = Math.max(1, Math.floor(maxParams / colCount));
+
       for (let i = 0; i < rows.length; i += chunkSize) {
         const chunk = rows.slice(i, i + chunkSize);
         const valuePlaceholders: string[] = [];

@@ -1,0 +1,547 @@
+/**
+ * Specialized Player Relationship Repository
+ * Handles graph relationships: career history, club intersections, transfers, national teams,
+ * and multi-criteria eligibility queries.
+ * Following docs/handbook/04_ARCHITECTURE.md and 07_DATABASE.md
+ */
+
+import {
+  Prisma,
+  type PrismaClient,
+  type Club as PrismaClub,
+  type NationalTeam as PrismaNationalTeam,
+  type PlayerNationalTeam as PrismaPlayerNationalTeam,
+  type Transfer as PrismaTransfer,
+} from "@prisma/client";
+import type {
+  Player,
+  PlayerClubHistory,
+  PlayerNationalTeamHistory,
+  Transfer,
+} from "../../domain/entities";
+import type {
+  IPlayerRepository,
+  PlayerEligibilityFilter,
+} from "../../domain/repository-contracts";
+import type { PositionCategory, PreferredFoot } from "../../domain/value-objects";
+import { mapPrismaPlayerRecord } from "./player-query-repository";
+
+export class PlayerRelationshipRepository {
+  constructor(
+    private readonly db: PrismaClient,
+    private readonly fallbackRepo?: IPlayerRepository
+  ) {}
+
+  async getEligiblePlayers(filter: PlayerEligibilityFilter, limit: number = 20): Promise<Player[]> {
+    try {
+      const boundedLimit = Math.min(limit, 50);
+      const where: Prisma.PlayerWhereInput = {};
+
+      if (filter.positionCategories && filter.positionCategories.length > 0) {
+        where.positionCategory = { in: filter.positionCategories };
+      }
+
+      if (filter.nationalityIds && filter.nationalityIds.length > 0) {
+        const normalizedIds = Array.from(
+          new Set(
+            filter.nationalityIds.flatMap((nid) => [
+              nid,
+              nid.toLowerCase(),
+              nid.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+            ])
+          )
+        );
+        where.OR = [
+          { nationalityId: { in: normalizedIds } },
+          { countryOfBirth: { in: filter.nationalityIds, mode: "insensitive" } },
+          { nationality: { name: { in: filter.nationalityIds, mode: "insensitive" } } },
+        ];
+      }
+
+      if (filter.nationalityCodes && filter.nationalityCodes.length > 0) {
+        where.nationality = {
+          code: { in: filter.nationalityCodes },
+        };
+      }
+
+      if (filter.clubIds && filter.clubIds.length > 0) {
+        const clubId = filter.clubIds[0];
+        const natList = filter.nationalityIds?.length
+          ? Array.from(
+              new Set(
+                filter.nationalityIds.flatMap((nid) => [
+                  nid,
+                  nid.toLowerCase(),
+                  nid.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+                ])
+              )
+            )
+          : null;
+
+        const posList = filter.positionCategories?.length ? filter.positionCategories : null;
+        const conditions: Prisma.Sql[] = [Prisma.sql`pc."clubId" = ${clubId}`];
+
+        if (posList && posList.length > 0) {
+          conditions.push(Prisma.sql`p."positionCategory" = ANY(${posList}::text[])`);
+        }
+
+        if (natList && natList.length > 0) {
+          conditions.push(
+            Prisma.sql`(p."nationalityId" = ANY(${natList}::text[]) OR LOWER(c.name) = ANY(${natList}::text[]))`
+          );
+        }
+
+        const eligibleSql = Prisma.sql`
+          SELECT p.id, p.slug, p."firstName", p."lastName", p."fullName", p."displayName", p."knownAs",
+                 p."dateOfBirth", p."countryOfBirth", p."cityOfBirth", p."nationalityId", p."heightCm",
+                 p."preferredFoot", p."positionCategory", p."specificPosition", p."avatarUrl",
+                 p."currentClubId", p."marketValueEur", p."highestMarketValueEur", p."isRetired", p."trophiesWon",
+                 p."createdAt", p."updatedAt",
+                 c.id as "c_id", c.name as "c_name", c.code as "c_code", c."flagEmoji" as "c_flagEmoji", c.continent as "c_continent"
+          FROM player_clubs pc
+          JOIN players p ON pc."playerId" = p.id
+          LEFT JOIN countries c ON p."nationalityId" = c.id
+          WHERE ${Prisma.join(conditions, " AND ")}
+          ORDER BY p."marketValueEur" DESC NULLS LAST, p."displayName" ASC
+          LIMIT ${boundedLimit};
+        `;
+
+        const rows = (await this.db.$queryRaw(eligibleSql)) as any[];
+
+        if (rows.length === 0 && this.fallbackRepo) {
+          return this.fallbackRepo.getEligiblePlayers(filter, limit);
+        }
+
+        return rows.map((r) => ({
+          id: r.id,
+          slug: r.slug,
+          firstName: r.firstName,
+          lastName: r.lastName,
+          fullName: r.fullName,
+          displayName: r.displayName,
+          knownAs: r.knownAs,
+          dateOfBirth: r.dateOfBirth,
+          countryOfBirth: r.countryOfBirth,
+          cityOfBirth: r.cityOfBirth,
+          nationalityId: r.nationalityId,
+          nationality: r.c_id
+            ? {
+                id: r.c_id,
+                name: r.c_name || "Unknown Country",
+                code: r.c_code || "XX",
+                flagEmoji: r.c_flagEmoji || "🌐",
+                continent: r.c_continent || undefined,
+                createdAt: r.createdAt,
+                updatedAt: r.updatedAt,
+              }
+            : undefined,
+          heightCm: r.heightCm,
+          preferredFoot: (r.preferredFoot || "Unknown") as PreferredFoot,
+          positionCategory: (r.positionCategory || "Midfielder") as PositionCategory,
+          specificPosition: r.specificPosition || r.positionCategory,
+          avatarUrl: r.avatarUrl,
+          currentClubId: r.currentClubId,
+          marketValueEur: r.marketValueEur != null ? Number(r.marketValueEur) : null,
+          highestMarketValueEur: r.highestMarketValueEur != null ? Number(r.highestMarketValueEur) : null,
+          isRetired: Boolean(r.isRetired),
+          trophiesWon: r.trophiesWon ?? [],
+          createdAt: r.createdAt,
+          updatedAt: r.updatedAt,
+        }));
+      }
+
+      return this.fallbackRepo ? this.fallbackRepo.getEligiblePlayers(filter, limit) : [];
+    } catch {
+      return this.fallbackRepo ? this.fallbackRepo.getEligiblePlayers(filter, limit) : [];
+    }
+  }
+
+  async getClubHistory(playerId: string): Promise<PlayerClubHistory[]> {
+    const records = await this.db.playerClub.findMany({
+      where: { playerId },
+      include: { club: true },
+      orderBy: { startYear: "asc" },
+    });
+
+    return records.map((pc) => ({
+      id: pc.id,
+      playerId: pc.playerId,
+      clubId: pc.clubId,
+      club: pc.club
+        ? {
+            id: pc.club.id,
+            name: pc.club.name,
+            shortName: pc.club.shortName,
+            countryId: pc.club.countryId,
+            logoUrl: pc.club.logoUrl,
+            foundedYear: pc.club.foundedYear,
+            stadium: pc.club.stadium,
+            primaryColor: pc.club.primaryColor,
+            createdAt: pc.club.createdAt,
+            updatedAt: pc.club.updatedAt,
+          }
+        : undefined,
+      startDate: pc.startDate,
+      endDate: pc.endDate,
+      startYear: pc.startYear,
+      endYear: pc.endYear,
+      shirtNumber: pc.shirtNumber,
+      isCurrent: pc.isCurrent,
+      createdAt: pc.createdAt,
+      updatedAt: pc.updatedAt,
+    }));
+  }
+
+  async getTransfers(playerId: string): Promise<Transfer[]> {
+    const records = await this.db.transfer.findMany({
+      where: { playerId },
+      include: {
+        fromClub: true,
+        toClub: true,
+      },
+      orderBy: { transferYear: "desc" },
+    });
+
+    return records.map((r: PrismaTransfer & { fromClub?: PrismaClub | null; toClub?: PrismaClub | null }) => ({
+      id: r.id,
+      playerId: r.playerId,
+      fromClubId: r.fromClubId,
+      fromClub: r.fromClub
+        ? {
+            id: r.fromClub.id,
+            name: r.fromClub.name,
+            shortName: r.fromClub.shortName,
+            countryId: r.fromClub.countryId,
+            logoUrl: r.fromClub.logoUrl,
+            createdAt: r.fromClub.createdAt,
+            updatedAt: r.fromClub.updatedAt,
+          }
+        : null,
+      toClubId: r.toClubId,
+      toClub: r.toClub
+        ? {
+            id: r.toClub.id,
+            name: r.toClub.name,
+            shortName: r.toClub.shortName,
+            countryId: r.toClub.countryId,
+            logoUrl: r.toClub.logoUrl,
+            createdAt: r.toClub.createdAt,
+            updatedAt: r.toClub.updatedAt,
+          }
+        : undefined,
+      transferDate: r.transferDate,
+      transferYear: r.transferYear,
+      fee: r.feeAmount != null ? { amount: r.feeAmount, currency: r.feeCurrency || "EUR" } : null,
+      isLoan: r.isLoan,
+      isFree: r.isFree,
+      createdAt: r.createdAt,
+      updatedAt: r.updatedAt,
+    }));
+  }
+
+  async getNationalTeamHistory(playerId: string): Promise<PlayerNationalTeamHistory[]> {
+    const records = await this.db.playerNationalTeam.findMany({
+      where: { playerId },
+      include: { nationalTeam: true },
+      orderBy: { startDate: "desc" },
+    });
+
+    return records.map(
+      (r: PrismaPlayerNationalTeam & { nationalTeam?: PrismaNationalTeam | null }) => ({
+        id: r.id,
+        playerId: r.playerId,
+        nationalTeamId: r.nationalTeamId,
+        nationalTeam: r.nationalTeam
+          ? {
+              id: r.nationalTeam.id,
+              countryId: r.nationalTeam.countryId,
+              name: r.nationalTeam.name,
+              shortName: r.nationalTeam.shortName,
+              gender: r.nationalTeam.gender as "MALE" | "FEMALE",
+              confederation: r.nationalTeam.confederation,
+              continent: r.nationalTeam.continent,
+              createdAt: r.nationalTeam.createdAt,
+              updatedAt: r.nationalTeam.updatedAt,
+            }
+          : undefined,
+        caps: r.caps,
+        goals: r.goals,
+        startDate: r.startDate,
+        endDate: r.endDate,
+        createdAt: r.createdAt,
+        updatedAt: r.updatedAt,
+      })
+    );
+  }
+
+  async getPlayersPlayedForBothClubs(
+    clubIdA: string,
+    clubIdB: string,
+    limit: number = 20
+  ): Promise<Player[]> {
+    try {
+      const boundedLimit = Math.min(limit, 50);
+      const sql = Prisma.sql`
+        SELECT p.id, p.slug, p."firstName", p."lastName", p."fullName", p."displayName", p."knownAs",
+               p."dateOfBirth", p."countryOfBirth", p."cityOfBirth", p."nationalityId", p."heightCm",
+               p."preferredFoot", p."positionCategory", p."specificPosition", p."avatarUrl",
+               p."currentClubId", p."marketValueEur", p."highestMarketValueEur", p."isRetired", p."trophiesWon",
+               p."createdAt", p."updatedAt",
+               c.id as "c_id", c.name as "c_name", c.code as "c_code", c."flagEmoji" as "c_flagEmoji", c.continent as "c_continent"
+        FROM player_clubs pc1
+        JOIN player_clubs pc2 ON pc1."playerId" = pc2."playerId" AND pc2."clubId" = ${clubIdB}
+        JOIN players p ON pc1."playerId" = p.id
+        LEFT JOIN countries c ON p."nationalityId" = c.id
+        WHERE pc1."clubId" = ${clubIdA}
+        ORDER BY p."marketValueEur" DESC NULLS LAST, p."displayName" ASC
+        LIMIT ${boundedLimit};
+      `;
+
+      const rows = (await this.db.$queryRaw(sql)) as any[];
+
+      if (rows.length === 0 && this.fallbackRepo) {
+        return this.fallbackRepo.getPlayersPlayedForBothClubs(clubIdA, clubIdB, limit);
+      }
+
+      return rows.map((r) => ({
+        id: r.id,
+        slug: r.slug,
+        firstName: r.firstName,
+        lastName: r.lastName,
+        fullName: r.fullName,
+        displayName: r.displayName,
+        knownAs: r.knownAs,
+        dateOfBirth: r.dateOfBirth,
+        countryOfBirth: r.countryOfBirth,
+        cityOfBirth: r.cityOfBirth,
+        nationalityId: r.nationalityId,
+        nationality: r.c_id
+          ? {
+              id: r.c_id,
+              name: r.c_name || "Unknown Country",
+              code: r.c_code || "XX",
+              flagEmoji: r.c_flagEmoji || "🌐",
+              continent: r.c_continent || undefined,
+              createdAt: r.createdAt,
+              updatedAt: r.updatedAt,
+            }
+          : undefined,
+        heightCm: r.heightCm,
+        preferredFoot: (r.preferredFoot || "Unknown") as PreferredFoot,
+        positionCategory: (r.positionCategory || "Midfielder") as PositionCategory,
+        specificPosition: r.specificPosition || r.positionCategory,
+        avatarUrl: r.avatarUrl,
+        currentClubId: r.currentClubId,
+        marketValueEur: r.marketValueEur != null ? Number(r.marketValueEur) : null,
+        highestMarketValueEur: r.highestMarketValueEur != null ? Number(r.highestMarketValueEur) : null,
+        isRetired: Boolean(r.isRetired),
+        trophiesWon: r.trophiesWon ?? [],
+        createdAt: r.createdAt,
+        updatedAt: r.updatedAt,
+      }));
+    } catch {
+      return this.fallbackRepo ? this.fallbackRepo.getPlayersPlayedForBothClubs(clubIdA, clubIdB, limit) : [];
+    }
+  }
+
+  async getPlayersByClubAndCompetition(
+    clubId: string,
+    competitionId: string,
+    limit: number = 20
+  ): Promise<Player[]> {
+    try {
+      const boundedLimit = Math.min(limit, 50);
+
+      // Check if club is already in this domestic competition
+      const club = await this.db.club.findUnique({
+        where: { id: clubId },
+        select: { domesticCompetitionId: true },
+      });
+
+      let querySql: Prisma.Sql;
+
+      if (club?.domesticCompetitionId === competitionId) {
+        querySql = Prisma.sql`
+          SELECT p.id, p.slug, p."firstName", p."lastName", p."fullName", p."displayName", p."knownAs",
+                 p."dateOfBirth", p."countryOfBirth", p."cityOfBirth", p."nationalityId", p."heightCm",
+                 p."preferredFoot", p."positionCategory", p."specificPosition", p."avatarUrl",
+                 p."currentClubId", p."marketValueEur", p."highestMarketValueEur", p."isRetired", p."trophiesWon",
+                 p."createdAt", p."updatedAt",
+                 c.id as "c_id", c.name as "c_name", c.code as "c_code", c."flagEmoji" as "c_flagEmoji", c.continent as "c_continent"
+          FROM player_clubs pc
+          JOIN players p ON pc."playerId" = p.id
+          LEFT JOIN countries c ON p."nationalityId" = c.id
+          WHERE pc."clubId" = ${clubId}
+          ORDER BY p."marketValueEur" DESC NULLS LAST, p."displayName" ASC
+          LIMIT ${boundedLimit};
+        `;
+      } else {
+        querySql = Prisma.sql`
+          SELECT p.id, p.slug, p."firstName", p."lastName", p."fullName", p."displayName", p."knownAs",
+                 p."dateOfBirth", p."countryOfBirth", p."cityOfBirth", p."nationalityId", p."heightCm",
+                 p."preferredFoot", p."positionCategory", p."specificPosition", p."avatarUrl",
+                 p."currentClubId", p."marketValueEur", p."highestMarketValueEur", p."isRetired", p."trophiesWon",
+                 p."createdAt", p."updatedAt",
+                 c.id as "c_id", c.name as "c_name", c.code as "c_code", c."flagEmoji" as "c_flagEmoji", c.continent as "c_continent"
+          FROM player_clubs pc1
+          JOIN player_clubs pc2 ON pc1."playerId" = pc2."playerId"
+          JOIN clubs c2 ON pc2."clubId" = c2.id AND c2."domesticCompetitionId" = ${competitionId}
+          JOIN players p ON pc1."playerId" = p.id
+          LEFT JOIN countries c ON p."nationalityId" = c.id
+          WHERE pc1."clubId" = ${clubId}
+          ORDER BY p."marketValueEur" DESC NULLS LAST, p."displayName" ASC
+          LIMIT ${boundedLimit};
+        `;
+      }
+
+      const rows = (await this.db.$queryRaw(querySql)) as any[];
+
+      if (rows.length === 0 && this.fallbackRepo) {
+        return this.fallbackRepo.getPlayersByClubAndCompetition(clubId, competitionId, limit);
+      }
+
+      return rows.map((r) => ({
+        id: r.id,
+        slug: r.slug,
+        firstName: r.firstName,
+        lastName: r.lastName,
+        fullName: r.fullName,
+        displayName: r.displayName,
+        knownAs: r.knownAs,
+        dateOfBirth: r.dateOfBirth,
+        countryOfBirth: r.countryOfBirth,
+        cityOfBirth: r.cityOfBirth,
+        nationalityId: r.nationalityId,
+        nationality: r.c_id
+          ? {
+              id: r.c_id,
+              name: r.c_name || "Unknown Country",
+              code: r.c_code || "XX",
+              flagEmoji: r.c_flagEmoji || "🌐",
+              continent: r.c_continent || undefined,
+              createdAt: r.createdAt,
+              updatedAt: r.updatedAt,
+            }
+          : undefined,
+        heightCm: r.heightCm,
+        preferredFoot: (r.preferredFoot || "Unknown") as PreferredFoot,
+        positionCategory: (r.positionCategory || "Midfielder") as PositionCategory,
+        specificPosition: r.specificPosition || r.positionCategory,
+        avatarUrl: r.avatarUrl,
+        currentClubId: r.currentClubId,
+        marketValueEur: r.marketValueEur != null ? Number(r.marketValueEur) : null,
+        highestMarketValueEur: r.highestMarketValueEur != null ? Number(r.highestMarketValueEur) : null,
+        isRetired: Boolean(r.isRetired),
+        trophiesWon: r.trophiesWon ?? [],
+        createdAt: r.createdAt,
+        updatedAt: r.updatedAt,
+      }));
+    } catch {
+      return this.fallbackRepo ? this.fallbackRepo.getPlayersByClubAndCompetition(clubId, competitionId, limit) : [];
+    }
+  }
+
+  async getPlayersByClub(clubId: string, limit: number = 20, offset: number = 0): Promise<Player[]> {
+    try {
+      const boundedLimit = Math.min(limit, 50);
+      const records = await this.db.player.findMany({
+        where: {
+          playerClubs: { some: { clubId } },
+        },
+        include: {
+          nationality: true,
+          playerClubs: {
+            include: { club: true },
+          },
+        },
+        take: boundedLimit,
+        skip: offset,
+        orderBy: { displayName: "asc" },
+      });
+
+      if (records.length === 0 && this.fallbackRepo) {
+        return this.fallbackRepo.getPlayersByClub(clubId, limit, offset);
+      }
+
+      return records.map((r) => mapPrismaPlayerRecord(r));
+    } catch {
+      return this.fallbackRepo ? this.fallbackRepo.getPlayersByClub(clubId, limit, offset) : [];
+    }
+  }
+
+  async getPlayersByNationality(
+    nationalityId: string,
+    limit: number = 20,
+    offset: number = 0
+  ): Promise<Player[]> {
+    try {
+      const boundedLimit = Math.min(limit, 50);
+      const records = await this.db.player.findMany({
+        where: { nationalityId },
+        include: {
+          nationality: true,
+          playerClubs: {
+            include: { club: true },
+          },
+        },
+        take: boundedLimit,
+        skip: offset,
+        orderBy: { marketValueEur: "desc" },
+      });
+
+      if (records.length === 0 && this.fallbackRepo) {
+        return this.fallbackRepo.getPlayersByNationality(nationalityId, limit, offset);
+      }
+
+      return records.map((r) => mapPrismaPlayerRecord(r));
+    } catch {
+      return this.fallbackRepo ? this.fallbackRepo.getPlayersByNationality(nationalityId, limit, offset) : [];
+    }
+  }
+
+  async getPlayersByCountry(
+    countryId: string,
+    limit: number = 20,
+    offset: number = 0
+  ): Promise<Player[]> {
+    return this.getPlayersByNationality(countryId, limit, offset);
+  }
+
+  async getPlayersByCompetition(
+    competitionId: string,
+    limit: number = 20,
+    offset: number = 0
+  ): Promise<Player[]> {
+    try {
+      const boundedLimit = Math.min(limit, 50);
+      const records = await this.db.player.findMany({
+        where: {
+          playerClubs: {
+            some: {
+              club: {
+                domesticCompetitionId: competitionId,
+              },
+            },
+          },
+        },
+        include: {
+          nationality: true,
+          playerClubs: {
+            include: { club: true },
+          },
+        },
+        take: boundedLimit,
+        skip: offset,
+        orderBy: { marketValueEur: "desc" },
+      });
+
+      if (records.length === 0 && this.fallbackRepo) {
+        return this.fallbackRepo.getPlayersByCompetition(competitionId, limit, offset);
+      }
+
+      return records.map((r) => mapPrismaPlayerRecord(r));
+    } catch {
+      return this.fallbackRepo ? this.fallbackRepo.getPlayersByCompetition(competitionId, limit, offset) : [];
+    }
+  }
+}

@@ -5,7 +5,8 @@
 
 import { existsSync, lstatSync, readFileSync } from "fs";
 import { resolve } from "path";
-import { DatasetValidator, StreamingTransfermarktImporter } from "../features/football-data";
+import { DatasetValidator } from "../features/football-data";
+import { StreamingTransfermarktImporter } from "../features/football-data/infrastructure/adapters/transfermarkt/streaming-importer";
 
 async function main() {
   const targetPath =

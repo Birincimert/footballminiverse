@@ -16,6 +16,7 @@
     "data:release": "tsx scripts/data-release.ts",
     "data:stats": "tsx scripts/data-stats.ts",
     "data:audit": "tsx scripts/data-audit.ts",
+    "data:integrity": "tsx scripts/verify-integrity.ts",
     "data:coverage": "tsx scripts/data-coverage.ts",
     "media:acquire": "tsx scripts/media-acquire.ts",
     "media:sync": "tsx scripts/media-sync.ts",
@@ -30,7 +31,6 @@
   "dependencies": {
     "@prisma/adapter-pg": "^7.9.1",
     "@prisma/client": "^7.9.1",
-    "@types/sharp": "^0.31.1",
     "csv-parse": "^7.0.2",
     "dotenv": "^17.4.2",
     "next": "16.2.12",
@@ -46,6 +46,7 @@
     "@types/pg": "^8.21.0",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/sharp": "^0.31.1",
     "eslint": "^9",
     "eslint-config-next": "16.2.12",
     "prisma": "^7.9.1",

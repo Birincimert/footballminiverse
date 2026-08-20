@@ -1,15 +1,17 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest } from "next/server";
 import { z } from "zod";
 import { footballPlayerSearchService } from "../../../../server/services/football-data";
 import type { PositionCategory } from "../../../../features/football-data";
+import { apiError, apiSuccess, apiValidationError } from "../../../../server/lib/api-response";
+import { checkRateLimit } from "../../../../server/lib/rate-limiter";
 
 const searchSchema = z.object({
-  q: z.string().default(""),
+  q: z.string().max(100).default(""),
   limit: z.coerce.number().int().min(1).max(50).default(20),
-  offset: z.coerce.number().int().min(0).default(0),
+  offset: z.coerce.number().int().min(0).max(1000).default(0),
   position: z.enum(["Goalkeeper", "Defender", "Midfielder", "Forward"]).optional(),
-  nationalityId: z.string().optional(),
-  clubId: z.string().optional(),
+  nationalityId: z.string().max(50).optional(),
+  clubId: z.string().max(50).optional(),
   isRetired: z
     .enum(["true", "false"])
     .transform((val) => val === "true")
@@ -17,6 +19,17 @@ const searchSchema = z.object({
 });
 
 export async function GET(req: NextRequest) {
+  // 1. Rate Limiting Check (120 req/min for player search)
+  const rateLimit = await checkRateLimit(req, "players:search", 120, 60000);
+  if (!rateLimit.isAllowed) {
+    return apiError(
+      new Error("Rate limit exceeded"),
+      `Rate limit exceeded. Try again in ${rateLimit.retryAfterSeconds} seconds.`,
+      429,
+      "RATE_LIMITED"
+    );
+  }
+
   try {
     const { searchParams } = new URL(req.url);
     const parsed = searchSchema.safeParse({
@@ -30,10 +43,7 @@ export async function GET(req: NextRequest) {
     });
 
     if (!parsed.success) {
-      return NextResponse.json(
-        { error: "Validation failed", details: parsed.error.issues },
-        { status: 400 }
-      );
+      return apiValidationError(parsed.error.issues, "Validation failed");
     }
 
     const { q, limit, offset, position, nationalityId, clubId, isRetired } = parsed.data;
@@ -47,18 +57,13 @@ export async function GET(req: NextRequest) {
       isRetired,
     });
 
-    return NextResponse.json({
-      success: true,
-      data: formatted,
-      meta: {
-        query: q,
-        count: formatted.length,
-        limit,
-        offset,
-      },
+    return apiSuccess(formatted, {
+      query: q,
+      count: formatted.length,
+      limit,
+      offset,
     });
   } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : "Internal Server Error";
-    return NextResponse.json({ success: false, error: msg }, { status: 500 });
+    return apiError(err, "Failed to search players", 500, "PLAYER_SEARCH_ERROR");
   }
 }
