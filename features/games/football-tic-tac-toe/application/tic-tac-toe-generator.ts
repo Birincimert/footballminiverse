@@ -1,6 +1,8 @@
 /**
  * Football Tic-Tac-Toe - Deterministic Board Generator
- * Implements IGameGenerator contract with strict difficulty thresholds and solvability validation.
+ * Implements IGameGenerator contract with independent axis category randomization,
+ * Country x Country prevention, difficulty restrictions (no leagues in Hard/Expert),
+ * and 100% cell solvability validation.
  */
 
 import type {
@@ -14,7 +16,7 @@ import { difficultyService } from "../../core";
 import { SeededRandomSource } from "../../../football-data/domain/random-source";
 import type { TicTacToeQueryService } from "../../../football-data/application/tic-tac-toe-query-service";
 import { getCriteriaPoolForDifficulty } from "../domain/criteria-pools";
-import type { CellCriterion, GridCell, TicTacToeBoard } from "../domain/types";
+import type { CellCriterion, CriterionType, GridCell, TicTacToeBoard } from "../domain/types";
 
 /**
  * Generates a numeric 32-bit hash from an arbitrary seed string.
@@ -31,7 +33,7 @@ export function hashSeed(seed: GameSeed): number {
 
 export interface TicTacToeGeneratorOptions {
   maxGenerationRetries?: number;
-  skipCandidateValidation?: boolean; // For fast mock testing
+  skipCandidateValidation?: boolean; // For fast unit testing
 }
 
 export class TicTacToeGenerator implements IGameGenerator<TicTacToeGeneratorOptions, TicTacToeBoard> {
@@ -51,31 +53,68 @@ export class TicTacToeGenerator implements IGameGenerator<TicTacToeGeneratorOpti
     options: TicTacToeGeneratorOptions = {}
   ): Promise<GameQuestion<TicTacToeBoard>> {
     const { seed, difficulty, mode } = context;
-    const maxRetries = options.maxGenerationRetries ?? 3;
+    const maxRetries = options.maxGenerationRetries ?? 8;
     const targetMinCandidates = difficultyService.getMinCandidatesForDifficulty(difficulty);
 
     for (let attempt = 0; attempt < maxRetries; attempt++) {
       const currentSeedStr = attempt === 0 ? String(seed) : `${seed}:sub_${attempt}`;
       const rng = new SeededRandomSource(hashSeed(currentSeedStr));
 
-      // 1. Pick criteria pools for current difficulty
+      // 1. Get categorized criteria pools for the difficulty tier
       const poolBundle = getCriteriaPoolForDifficulty(difficulty);
 
-      // 2. Select 3 distinct row criteria
-      const shuffledRowPool = rng.shuffle(poolBundle.rowClubPool);
-      const rowCriteria = shuffledRowPool.slice(0, 3) as [CellCriterion, CellCriterion, CellCriterion];
+      // 2. Select independent Axis Types
+      // Hard & Expert tiers NEVER contain League/Competition criteria
+      const allowsLeagues = difficulty === "easy" || difficulty === "medium";
 
-      // 3. Select 3 distinct col criteria that do not overlap with row criteria
-      const rowValues = new Set(rowCriteria.map((c) => c.value));
-      const filteredColPool = poolBundle.colPool.filter((c) => !rowValues.has(c.value));
-      const shuffledColPool = rng.shuffle(filteredColPool);
-      const colCriteria = shuffledColPool.slice(0, 3) as [CellCriterion, CellCriterion, CellCriterion];
+      // Candidate category combinations for the two axes [rowType, colType]
+      // STRICT RULE: Country x Country ("NATIONALITY" x "NATIONALITY") is NEVER allowed.
+      const validAxisPairs: Array<[CriterionType, CriterionType]> = [
+        ["CLUB", "CLUB"],
+        ["CLUB", "NATIONALITY"],
+        ["NATIONALITY", "CLUB"],
+      ];
+
+      if (allowsLeagues && poolBundle.competitionPool.length > 0) {
+        validAxisPairs.push(
+          ["CLUB", "COMPETITION"],
+          ["COMPETITION", "CLUB"],
+          ["NATIONALITY", "COMPETITION"],
+          ["COMPETITION", "NATIONALITY"],
+          ["COMPETITION", "COMPETITION"]
+        );
+      }
+
+      // Pick a randomized axis strategy
+      const chosenPair = rng.pickOne(validAxisPairs) || ["CLUB", "NATIONALITY"];
+      const [rowType, colType] = chosenPair;
+
+      // Select row criteria
+      const rowSourcePool = this.getSourcePool(rowType, poolBundle);
+      const shuffledRow = rng.shuffle(rowSourcePool);
+      const rowCriteria = shuffledRow.slice(0, 3) as [CellCriterion, CellCriterion, CellCriterion];
+
+      // Select col criteria that do not overlap with row criteria values
+      const usedValues = new Set(rowCriteria.map((c) => c.value));
+      const colSourcePool = this.getSourcePool(colType, poolBundle).filter(
+        (c) => !usedValues.has(c.value)
+      );
+      const shuffledCol = rng.shuffle(colSourcePool);
+      const colCriteria = shuffledCol.slice(0, 3) as [CellCriterion, CellCriterion, CellCriterion];
 
       if (rowCriteria.length < 3 || colCriteria.length < 3) {
         continue;
       }
 
-      // 4. Construct initial 3x3 grid with concurrent candidate evaluation
+      // STRICT VALIDATION: Verify no Country x Country cell exists anywhere
+      const hasCountryIntersection = rowCriteria.some((r) =>
+        colCriteria.some((c) => r.type === "NATIONALITY" && c.type === "NATIONALITY")
+      );
+      if (hasCountryIntersection) {
+        continue;
+      }
+
+      // 3. Construct 3x3 grid and evaluate candidate solvability across all 9 cells
       const cellEvaluations = await Promise.all(
         rowCriteria.flatMap((rowCrit, r) =>
           colCriteria.map(async (colCrit, c) => {
@@ -88,8 +127,11 @@ export class TicTacToeGenerator implements IGameGenerator<TicTacToeGeneratorOpti
         )
       );
 
-      const effectiveMinCandidates = attempt >= 1 ? 1 : targetMinCandidates;
-      const isSolvable = cellEvaluations.every((cell) => cell.candidateCount >= effectiveMinCandidates);
+      const effectiveMinCandidates = attempt >= 4 ? 1 : targetMinCandidates;
+      const isSolvable = cellEvaluations.every(
+        (cell) => cell.candidateCount >= effectiveMinCandidates
+      );
+
       if (!isSolvable) {
         continue;
       }
@@ -110,8 +152,8 @@ export class TicTacToeGenerator implements IGameGenerator<TicTacToeGeneratorOpti
         });
       }
 
-      // If all 9 cells satisfy the difficulty constraint, return the generated board!
-      if (isSolvable && grid.length === 3) {
+      // Solvable board confirmed!
+      if (grid.length === 3 && grid.every((row) => row.length === 3)) {
         const boardTitle =
           mode === "daily"
             ? `Daily Grid — ${context.dateKey || new Date().toISOString().slice(0, 10)}`
@@ -140,12 +182,31 @@ export class TicTacToeGenerator implements IGameGenerator<TicTacToeGeneratorOpti
       }
     }
 
-    // Fallback if max retries exceeded: produce deterministic board from base seed
+    // Fallback if max retries exceeded
     return this.createDeterministicFallback(seed, difficulty);
   }
 
   /**
-   * Fast evaluation of candidate count for an intersection cell using query service.
+   * Helper to retrieve criteria pool for a category type
+   */
+  private getSourcePool(
+    type: CriterionType,
+    bundle: ReturnType<typeof getCriteriaPoolForDifficulty>
+  ): CellCriterion[] {
+    switch (type) {
+      case "CLUB":
+        return bundle.clubPool;
+      case "NATIONALITY":
+        return bundle.nationPool;
+      case "COMPETITION":
+        return bundle.competitionPool;
+      default:
+        return bundle.clubPool;
+    }
+  }
+
+  /**
+   * Fast evaluation of candidate count for any pair of criteria using query service.
    */
   private async evaluateCellCandidates(
     rowCrit: CellCriterion,
@@ -160,7 +221,7 @@ export class TicTacToeGenerator implements IGameGenerator<TicTacToeGeneratorOpti
 
     let count = 8;
     try {
-      // 1. Two Clubs
+      // 1. Two Clubs (Club x Club)
       if (rowCrit.type === "CLUB" && colCrit.type === "CLUB") {
         const players = await this.queryService.findPlayersWhoPlayedForBothClubs(
           rowCrit.value,
@@ -168,37 +229,61 @@ export class TicTacToeGenerator implements IGameGenerator<TicTacToeGeneratorOpti
           10
         );
         count = players.length;
-      } else {
-        // 2. Club + Nationality / Position / Competition (Symmetric)
-        const clubCrit = rowCrit.type === "CLUB" ? rowCrit : colCrit.type === "CLUB" ? colCrit : null;
-        const natCrit = rowCrit.type === "NATIONALITY" ? rowCrit : colCrit.type === "NATIONALITY" ? colCrit : null;
-        const posCrit = rowCrit.type === "POSITION" ? rowCrit : colCrit.type === "POSITION" ? colCrit : null;
-        const compCrit = rowCrit.type === "COMPETITION" ? rowCrit : colCrit.type === "COMPETITION" ? colCrit : null;
-
-        if (clubCrit && natCrit) {
-          const players = await this.queryService.findPlayersByClubAndNationality(
-            clubCrit.value,
-            natCrit.value,
-            10
-          );
-          count = players.length;
-        } else if (clubCrit && posCrit) {
-          // 3. Club + Position (Symmetric)
-          const players = await this.queryService.findPlayersByClubAndPosition(
-            clubCrit.value,
-            posCrit.value as any,
-            10
-          );
-          count = players.length;
-        } else if (clubCrit && compCrit) {
-          // 4. Club + Competition (Symmetric)
-          const players = await this.queryService.findPlayersByClubAndCompetition(
-            clubCrit.value,
-            compCrit.value,
-            10
-          );
-          count = players.length;
-        }
+      }
+      // 2. Club + Nationality (Symmetric)
+      else if (
+        (rowCrit.type === "CLUB" && colCrit.type === "NATIONALITY") ||
+        (rowCrit.type === "NATIONALITY" && colCrit.type === "CLUB")
+      ) {
+        const club = rowCrit.type === "CLUB" ? rowCrit : colCrit;
+        const nation = rowCrit.type === "NATIONALITY" ? rowCrit : colCrit;
+        const players = await this.queryService.findPlayersByClubAndNationality(
+          club.value,
+          nation.value,
+          10
+        );
+        count = players.length;
+      }
+      // 3. Club + Competition (Symmetric)
+      else if (
+        (rowCrit.type === "CLUB" && colCrit.type === "COMPETITION") ||
+        (rowCrit.type === "COMPETITION" && colCrit.type === "CLUB")
+      ) {
+        const club = rowCrit.type === "CLUB" ? rowCrit : colCrit;
+        const comp = rowCrit.type === "COMPETITION" ? rowCrit : colCrit;
+        const players = await this.queryService.findPlayersByClubAndCompetition(
+          club.value,
+          comp.value,
+          10
+        );
+        count = players.length;
+      }
+      // 4. Nationality + Competition (Symmetric)
+      else if (
+        (rowCrit.type === "NATIONALITY" && colCrit.type === "COMPETITION") ||
+        (rowCrit.type === "COMPETITION" && colCrit.type === "NATIONALITY")
+      ) {
+        const nation = rowCrit.type === "NATIONALITY" ? rowCrit : colCrit;
+        const comp = rowCrit.type === "COMPETITION" ? rowCrit : colCrit;
+        const players = await this.queryService.findPlayersByNationalityAndCompetition(
+          nation.value,
+          comp.value,
+          10
+        );
+        count = players.length;
+      }
+      // 5. Competition + Competition (League x League)
+      else if (rowCrit.type === "COMPETITION" && colCrit.type === "COMPETITION") {
+        const players = await this.queryService.findPlayersByBothCompetitions(
+          rowCrit.value,
+          colCrit.value,
+          10
+        );
+        count = players.length;
+      }
+      // 6. Country x Country is invalid
+      else if (rowCrit.type === "NATIONALITY" && colCrit.type === "NATIONALITY") {
+        count = 0;
       }
     } catch {
       count = 0;
@@ -217,9 +302,13 @@ export class TicTacToeGenerator implements IGameGenerator<TicTacToeGeneratorOpti
   ): GameQuestion<TicTacToeBoard> {
     const poolBundle = getCriteriaPoolForDifficulty(difficulty);
     const rng = new SeededRandomSource(hashSeed(seed));
-    const rowCriteria = rng.shuffle(poolBundle.rowClubPool).slice(0, 3) as [CellCriterion, CellCriterion, CellCriterion];
+    const rowCriteria = rng.shuffle(poolBundle.clubPool).slice(0, 3) as [
+      CellCriterion,
+      CellCriterion,
+      CellCriterion
+    ];
     const colCriteria = rng
-      .shuffle(poolBundle.colPool.filter((c) => !rowCriteria.some((r) => r.value === c.value)))
+      .shuffle(poolBundle.nationPool.filter((c) => !rowCriteria.some((r) => r.value === c.value)))
       .slice(0, 3) as [CellCriterion, CellCriterion, CellCriterion];
 
     const grid: GridCell[][] = [];
@@ -242,7 +331,7 @@ export class TicTacToeGenerator implements IGameGenerator<TicTacToeGeneratorOpti
     const board: TicTacToeBoard = {
       id: `ttt_fallback_${hashSeed(seed).toString(36)}`,
       title: `Tactical 3x3 Grid (${difficulty})`,
-      description: `Match world-class footballers who satisfy club, nationality, and position criteria in a 3x3 grid.`,
+      description: `Match world-class footballers who satisfy club and nationality criteria in a 3x3 grid.`,
       seed,
       difficulty,
       rowCriteria,

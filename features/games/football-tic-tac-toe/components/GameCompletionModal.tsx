@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import type { GridCell, TicTacToeStats } from "../domain/types";
 import { PlayerAvatar } from "../../../../components/football";
+import { useTranslation } from "@/lib/i18n";
 
 interface GameCompletionModalProps {
   isOpen: boolean;
@@ -19,6 +20,7 @@ export function GameCompletionModal({
   onRestart,
   onSwitchBoard,
 }: GameCompletionModalProps) {
+  const { t } = useTranslation();
   const [copied, setCopied] = useState(false);
 
   if (!isOpen) return null;
@@ -66,23 +68,23 @@ export function GameCompletionModal({
         </div>
 
         <span className="text-[11px] font-black uppercase tracking-widest text-primary drop-shadow-xs">
-          Tactical Masterclass!
+          {t("game.ticTacToe.completion.subtitle")}
         </span>
         <h2
           id="completion-modal-title"
           className="text-2xl sm:text-3xl font-black text-foreground tracking-tight mt-0.5"
         >
-          Grid Conquered
+          {t("game.ticTacToe.completion.title")}
         </h2>
         <p className="text-xs text-muted-foreground mt-1 max-w-sm mx-auto leading-relaxed">
-          You matched world-class footballers across all 9 intersections.
+          {t("game.ticTacToe.completion.congratulations")}
         </p>
 
         {/* Stats Summary Box */}
         <div className="grid grid-cols-3 gap-2 sm:gap-3 my-4 sm:my-5 p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-surface/90 border border-border/80 shadow-xs">
           <div className="flex flex-col">
             <span className="text-[10px] sm:text-[11px] font-extrabold text-muted-foreground uppercase">
-              Final Score
+              {t("game.ticTacToe.completion.finalScore")}
             </span>
             <span className="text-xl sm:text-2xl font-black text-primary tabular-nums mt-0.5">
               {scoreValue}
@@ -90,7 +92,7 @@ export function GameCompletionModal({
           </div>
           <div className="flex flex-col border-x border-border/80">
             <span className="text-[10px] sm:text-[11px] font-extrabold text-muted-foreground uppercase">
-              Accuracy
+              {t("game.ticTacToe.stats.accuracy")}
             </span>
             <span className="text-xl sm:text-2xl font-black text-foreground tabular-nums mt-0.5">
               {stats.accuracy !== null ? `${stats.accuracy}%` : "100%"}
@@ -98,7 +100,7 @@ export function GameCompletionModal({
           </div>
           <div className="flex flex-col">
             <span className="text-[10px] sm:text-[11px] font-extrabold text-muted-foreground uppercase">
-              Lines Formed
+              {t("game.ticTacToe.stats.lines")}
             </span>
             <span className="text-xl sm:text-2xl font-black text-foreground tabular-nums mt-0.5">
               {stats.completedLines}
@@ -134,7 +136,7 @@ export function GameCompletionModal({
                         {player.displayName}
                       </p>
                       <p className="text-[8px] sm:text-[9px] text-muted-foreground truncate">
-                        {player.nationality.flagEmoji} {player.specificPosition}
+                        {player.specificPosition}
                       </p>
                     </div>
                   </div>
@@ -152,14 +154,14 @@ export function GameCompletionModal({
               onClick={onRestart}
               className="w-full sm:flex-1 inline-flex h-11 items-center justify-center rounded-xl sm:rounded-2xl bg-surface-elevated px-4 text-xs font-black text-foreground border border-border hover:border-primary/50 hover:bg-surface transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-primary active:scale-98"
             >
-              Replay Grid
+              {t("game.ticTacToe.actions.restart")}
             </button>
             <button
               type="button"
               onClick={onSwitchBoard}
               className="w-full sm:flex-1 inline-flex h-11 items-center justify-center rounded-xl sm:rounded-2xl bg-primary px-4 text-xs font-black text-primary-foreground shadow-lg shadow-primary/25 hover:brightness-110 active:scale-98 transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-primary"
             >
-              New Challenge &rarr;
+              {t("game.ticTacToe.actions.playAgain")} &rarr;
             </button>
           </div>
 
@@ -171,7 +173,7 @@ export function GameCompletionModal({
           >
             {copied ? (
               <span className="text-primary font-black flex items-center gap-1">
-                ✓ Copied grid summary to clipboard!
+                ✓ {t("game.ticTacToe.completion.copiedToClipboard")}
               </span>
             ) : (
               <span className="flex items-center gap-1.5">
@@ -183,7 +185,7 @@ export function GameCompletionModal({
                     d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"
                   />
                 </svg>
-                Share Result
+                {t("game.ticTacToe.actions.shareResult")}
               </span>
             )}
           </button>
@@ -192,4 +194,3 @@ export function GameCompletionModal({
     </div>
   );
 }
-

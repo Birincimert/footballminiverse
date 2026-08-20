@@ -6,6 +6,7 @@ import type {
   CandidatePlayerDto,
   TicTacToeBoard,
   TicTacToeSession,
+  TicTacToeValidationCode,
 } from "../domain/types";
 import { TicTacToeGenerator } from "../application/tic-tac-toe-generator";
 import { TicTacToeValidator } from "../application/tic-tac-toe-validator";
@@ -15,12 +16,46 @@ import { GameStats } from "./GameStats";
 import { TicTacToeBoard as TicTacToeBoardView } from "./TicTacToeBoard";
 import { PlayerSearchModal } from "./PlayerSearchModal";
 import { GameCompletionModal } from "./GameCompletionModal";
+import { useTranslation } from "@/lib/i18n";
 
 const fallbackGenerator = new TicTacToeGenerator();
 const fallbackValidator = new TicTacToeValidator();
 const fallbackService = new TicTacToeService(fallbackGenerator, fallbackValidator);
 
+/**
+ * Maps semantic validation error codes to localized strings
+ */
+function resolveValidationMessage(
+  code: TicTacToeValidationCode | string | undefined,
+  params: Record<string, string | number> | undefined,
+  fallbackMessage: string | undefined,
+  t: (key: string, params?: Record<string, string | number>) => string
+): string {
+  if (!code) return fallbackMessage || "";
+
+  const codeMap: Record<string, string> = {
+    MOVE_VALID: "game.ticTacToe.validation.moveValid",
+    PLAYER_NOT_SELECTED: "game.ticTacToe.validation.playerNotSelected",
+    PLAYER_NOT_FOUND: "game.ticTacToe.validation.playerNotFound",
+    PLAYER_NOT_AT_CLUB: "game.ticTacToe.validation.playerNotAtClub",
+    PLAYER_NOT_NATIONALITY: "game.ticTacToe.validation.playerNotNationality",
+    PLAYER_NOT_IN_COMPETITION: "game.ticTacToe.validation.playerNotInCompetition",
+    PLAYER_NOT_TROPHY: "game.ticTacToe.validation.playerNotTrophy",
+    CELL_ALREADY_OCCUPIED: "game.ticTacToe.validation.cellAlreadyOccupied",
+    DUPLICATE_PLAYER: "game.ticTacToe.validation.duplicatePlayer",
+    INVALID_COORDINATES: "game.ticTacToe.validation.invalidCoordinates",
+    CELL_NOT_FOUND: "game.ticTacToe.validation.cellNotFound",
+  };
+
+  const key = codeMap[code];
+  if (key) {
+    return t(key, params);
+  }
+  return fallbackMessage || code;
+}
+
 export function TicTacToeGame() {
+  const { t } = useTranslation();
   const [difficulty, setDifficulty] = useState<GameDifficulty>("medium");
   const [mode, setMode] = useState<GameMode>("single-player");
   const [session, setSession] = useState<TicTacToeSession | null>(null);
@@ -77,8 +112,9 @@ export function TicTacToeGame() {
 
         if (genRes.ok) {
           const genJson = await genRes.json();
-          if (genJson.success && genJson.data.question?.content) {
-            const board: TicTacToeBoard = genJson.data.question.content;
+          const board: TicTacToeBoard | undefined =
+            genJson.data?.board || genJson.data?.question?.content;
+          if (genJson.success && board) {
             const newSession = await fallbackService.createSession({
               difficulty: targetDifficulty,
               seed: genJson.data.seed,
@@ -170,7 +206,7 @@ export function TicTacToeGame() {
     setHintLevel(0);
     setFeedback({
       type: "info",
-      message: "Board reset. Pick a cell to start playing!",
+      message: t("game.ticTacToe.validation.boardReset"),
     });
   };
 
@@ -181,7 +217,9 @@ export function TicTacToeGame() {
     if (targetCell.occupiedBy !== null) {
       setFeedback({
         type: "info",
-        message: `Cell is already claimed by ${targetCell.occupiedBy.displayName}.`,
+        message: t("game.ticTacToe.validation.cellAlreadyOccupied", {
+          player: targetCell.occupiedBy.displayName,
+        }),
       });
       return;
     }
@@ -232,9 +270,15 @@ export function TicTacToeGame() {
                 : null
             );
             setSelectedCellCoords(null);
+            const localizedMessage = resolveValidationMessage(
+              validation.code || "MOVE_VALID",
+              validation.params || { player: player.displayName },
+              validation.message,
+              t
+            );
             setFeedback({
               type: "success",
-              message: validation.message || `Great knowledge! ${player.displayName} fits perfectly!`,
+              message: localizedMessage,
             });
             return;
           } else {
@@ -245,9 +289,15 @@ export function TicTacToeGame() {
               );
             }
             setSelectedCellCoords(null);
+            const localizedMessage = resolveValidationMessage(
+              validation.code,
+              validation.params || { player: player.displayName },
+              validation.message,
+              t
+            );
             setFeedback({
               type: "error",
-              message: validation.message || "Player does not satisfy cell criteria.",
+              message: localizedMessage,
             });
             return;
           }
@@ -260,9 +310,15 @@ export function TicTacToeGame() {
     const result = await fallbackService.submitMove(session, row, col, player);
     setSession(result.session);
     setSelectedCellCoords(null);
+    const localizedMessage = resolveValidationMessage(
+      result.isSuccess ? "MOVE_VALID" : "PLAYER_NOT_AT_CLUB",
+      { player: player.displayName },
+      result.message,
+      t
+    );
     setFeedback({
       type: result.isSuccess ? "success" : "error",
-      message: result.message,
+      message: localizedMessage,
     });
   };
 
@@ -302,7 +358,12 @@ export function TicTacToeGame() {
       // Fallback
     }
 
-    setHintMessage(`Clue: Focus on players who played for ${targetCell.rowCriterion.label} and meet ${targetCell.colCriterion.label}.`);
+    setHintMessage(
+      t("game.ticTacToe.clue.fallback", {
+        row: targetCell.rowCriterion.label,
+        col: targetCell.colCriterion.label,
+      })
+    );
     setHintLevel(nextLevel);
   };
 
@@ -311,7 +372,7 @@ export function TicTacToeGame() {
       <div className="flex flex-col items-center justify-center min-h-[500px] gap-4">
         <div className="w-12 h-12 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin" />
         <p className="text-sm font-medium text-slate-300">
-          Generating deterministic solvable board from football dataset...
+          {t("game.ticTacToe.generatingBoard")}
         </p>
       </div>
     );
@@ -376,7 +437,9 @@ export function TicTacToeGame() {
           <div className="flex items-center gap-2 min-w-0">
             <span className="text-base sm:text-lg shrink-0">💡</span>
             <span className="truncate">
-              <strong className="text-amber-400 font-black">Level {hintLevel} Clue:</strong>{" "}
+              <strong className="text-amber-400 font-black">
+                {t("game.ticTacToe.clue.title", { level: hintLevel })}
+              </strong>{" "}
               {hintMessage}
             </span>
           </div>
@@ -385,7 +448,7 @@ export function TicTacToeGame() {
             onClick={() => setHintMessage(null)}
             className="text-xs text-amber-400 hover:text-amber-200 px-2.5 py-1 rounded-lg bg-amber-900/50 font-bold shrink-0 cursor-pointer"
           >
-            Dismiss
+            {t("game.ticTacToe.actions.dismiss")}
           </button>
         </div>
       )}
@@ -408,24 +471,26 @@ export function TicTacToeGame() {
             onClick={handleRequestHint}
             className="px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer shadow-xs active:scale-95"
           >
-            <span>💡 Request Clue ({3 - hintLevel} remaining)</span>
+            <span>
+              💡{" "}
+              {t("game.ticTacToe.actions.requestClue", {
+                remaining: 3 - hintLevel,
+              })}
+            </span>
           </button>
           <button
             type="button"
             onClick={() => setSelectedCellCoords(null)}
             className="px-3.5 py-2 rounded-xl bg-surface-elevated hover:bg-surface-overlay text-muted-foreground hover:text-foreground text-xs font-bold transition-all cursor-pointer active:scale-95"
           >
-            Cancel Selection
+            {t("game.ticTacToe.actions.cancelSelection")}
           </button>
         </div>
       )}
 
       {/* 7. Instructions */}
       <div className="mt-6 text-center text-xs text-muted-foreground/80 max-w-md leading-relaxed px-2">
-        <p>
-          Click any cell to pick a footballer who represented <strong>both</strong> intersected
-          teams/criteria. Connect 3-in-a-row for bonus points!
-        </p>
+        <p>{t("game.ticTacToe.instructions")}</p>
       </div>
 
       {/* 8. Search Modal */}

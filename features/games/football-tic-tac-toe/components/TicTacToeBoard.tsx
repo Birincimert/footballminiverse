@@ -125,9 +125,9 @@ export function TicTacToeBoard({
                 ? "Club"
                 : colCriterion.type === "NATIONALITY"
                 ? "Nation"
-                : colCriterion.type === "POSITION"
-                ? "Position"
-                : "League"}
+                : colCriterion.type === "COMPETITION"
+                ? "League"
+                : "Criterion"}
             </span>
 
             {renderCriterionMedia(colCriterion)}
@@ -154,8 +154,8 @@ export function TicTacToeBoard({
                     ? "Club"
                     : rowCriterion.type === "NATIONALITY"
                     ? "Nation"
-                    : rowCriterion.type === "POSITION"
-                    ? "Pos"
+                    : rowCriterion.type === "COMPETITION"
+                    ? "League"
                     : "Criterion"}
                 </span>
 

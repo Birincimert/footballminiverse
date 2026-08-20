@@ -62,23 +62,23 @@ describe("TicTacToeValidator & Domain Rules", () => {
         colCriteria: [
           { id: "c0", type: "NATIONALITY", label: "Brazil", value: "brazil" },
           { id: "c1", type: "NATIONALITY", label: "Portugal", value: "portugal" },
-          { id: "c2", type: "POSITION", label: "Midfielder", value: "Midfielder" },
+          { id: "c2", type: "NATIONALITY", label: "Croatia", value: "croatia" },
         ],
         grid: [
           [
             { row: 0, col: 0, rowCriterion: { id: "r0", type: "CLUB", label: "Real Madrid", value: "real-madrid" }, colCriterion: { id: "c0", type: "NATIONALITY", label: "Brazil", value: "brazil" }, occupiedBy: null, status: "EMPTY" },
             { row: 0, col: 1, rowCriterion: { id: "r0", type: "CLUB", label: "Real Madrid", value: "real-madrid" }, colCriterion: { id: "c1", type: "NATIONALITY", label: "Portugal", value: "portugal" }, occupiedBy: null, status: "EMPTY" },
-            { row: 0, col: 2, rowCriterion: { id: "r0", type: "CLUB", label: "Real Madrid", value: "real-madrid" }, colCriterion: { id: "c2", type: "POSITION", label: "Midfielder", value: "Midfielder" }, occupiedBy: null, status: "EMPTY" },
+            { row: 0, col: 2, rowCriterion: { id: "r0", type: "CLUB", label: "Real Madrid", value: "real-madrid" }, colCriterion: { id: "c2", type: "NATIONALITY", label: "Croatia", value: "croatia" }, occupiedBy: null, status: "EMPTY" },
           ],
           [
             { row: 1, col: 0, rowCriterion: { id: "r1", type: "CLUB", label: "Man United", value: "manchester-united" }, colCriterion: { id: "c0", type: "NATIONALITY", label: "Brazil", value: "brazil" }, occupiedBy: null, status: "EMPTY" },
             { row: 1, col: 1, rowCriterion: { id: "r1", type: "CLUB", label: "Man United", value: "manchester-united" }, colCriterion: { id: "c1", type: "NATIONALITY", label: "Portugal", value: "portugal" }, occupiedBy: null, status: "EMPTY" },
-            { row: 1, col: 2, rowCriterion: { id: "r1", type: "CLUB", label: "Man United", value: "manchester-united" }, colCriterion: { id: "c2", type: "POSITION", label: "Midfielder", value: "Midfielder" }, occupiedBy: null, status: "EMPTY" },
+            { row: 1, col: 2, rowCriterion: { id: "r1", type: "CLUB", label: "Man United", value: "manchester-united" }, colCriterion: { id: "c2", type: "NATIONALITY", label: "Croatia", value: "croatia" }, occupiedBy: null, status: "EMPTY" },
           ],
           [
             { row: 2, col: 0, rowCriterion: { id: "r2", type: "CLUB", label: "Juventus", value: "juventus-fc" }, colCriterion: { id: "c0", type: "NATIONALITY", label: "Brazil", value: "brazil" }, occupiedBy: null, status: "EMPTY" },
             { row: 2, col: 1, rowCriterion: { id: "r2", type: "CLUB", label: "Juventus", value: "juventus-fc" }, colCriterion: { id: "c1", type: "NATIONALITY", label: "Portugal", value: "portugal" }, occupiedBy: null, status: "EMPTY" },
-            { row: 2, col: 2, rowCriterion: { id: "r2", type: "CLUB", label: "Juventus", value: "juventus-fc" }, colCriterion: { id: "c2", type: "POSITION", label: "Midfielder", value: "Midfielder" }, occupiedBy: null, status: "EMPTY" },
+            { row: 2, col: 2, rowCriterion: { id: "r2", type: "CLUB", label: "Juventus", value: "juventus-fc" }, colCriterion: { id: "c2", type: "NATIONALITY", label: "Croatia", value: "croatia" }, occupiedBy: null, status: "EMPTY" },
           ],
         ],
       },

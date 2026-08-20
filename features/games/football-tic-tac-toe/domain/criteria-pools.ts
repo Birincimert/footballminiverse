@@ -1,6 +1,7 @@
 /**
  * Football Tic-Tac-Toe - Curated Criteria Catalogs & Difficulty Pools
  * Mapped to canonical primary keys in the PostgreSQL dataset.
+ * Adheres strictly to docs/handbook/04_ARCHITECTURE.md and 08_GAME_ENGINE.md.
  */
 
 import type { GameDifficulty } from "../../core";
@@ -50,6 +51,7 @@ export const TIER_2_CLUBS: CellCriterion[] = [
   { id: "club-valencia", type: "CLUB", label: "Valencia CF", value: "1049", badgeIcon: "🦇", metadata: { countryCode: "ES", flagEmoji: "🇪🇸" } },
   { id: "club-villarreal", type: "CLUB", label: "Villarreal CF", value: "1050", badgeIcon: "🟡", metadata: { countryCode: "ES", flagEmoji: "🇪🇸" } },
   { id: "club-psv", type: "CLUB", label: "PSV Eindhoven", value: "383", badgeIcon: "🔴⚪", metadata: { countryCode: "NL", flagEmoji: "🇳🇱" } },
+  { id: "club-ajax", type: "CLUB", label: "Ajax", value: "610", badgeIcon: "⚪🔴", metadata: { countryCode: "NL", flagEmoji: "🇳🇱" } },
 ];
 
 // ==========================================
@@ -91,17 +93,7 @@ export const TIER_2_NATIONS: CellCriterion[] = [
 ];
 
 // ==========================================
-// 5. POSITION CRITERIA
-// ==========================================
-export const POSITION_CRITERIA: CellCriterion[] = [
-  { id: "pos-forward", type: "POSITION", label: "Forward", value: "Forward", badgeIcon: "⚡" },
-  { id: "pos-midfielder", type: "POSITION", label: "Midfielder", value: "Midfielder", badgeIcon: "🎯" },
-  { id: "pos-defender", type: "POSITION", label: "Defender", value: "Defender", badgeIcon: "🛡️" },
-  { id: "pos-goalkeeper", type: "POSITION", label: "Goalkeeper", value: "Goalkeeper", badgeIcon: "🧤" },
-];
-
-// ==========================================
-// 6. MAJOR COMPETITIONS
+// 5. MAJOR DOMESTIC COMPETITIONS / LEAGUES
 // ==========================================
 export const COMPETITION_CRITERIA: CellCriterion[] = [
   { id: "comp-premier-league", type: "COMPETITION", label: "Premier League", value: "GB1", badgeIcon: "🦁" },
@@ -112,39 +104,79 @@ export const COMPETITION_CRITERIA: CellCriterion[] = [
 ];
 
 // ==========================================
-// 7. DIFFICULTY POOL RESOLVER
+// 6. DIFFICULTY POOL RESOLVER
 // ==========================================
 export interface CriteriaPoolBundle {
+  /** Legacy alias for backward compatibility */
   rowClubPool: CellCriterion[];
+  /** Legacy alias for backward compatibility */
   colPool: CellCriterion[];
+  /** Categorized pools for dynamic axis generation */
+  clubPool: CellCriterion[];
+  nationPool: CellCriterion[];
+  competitionPool: CellCriterion[];
 }
 
 export function getCriteriaPoolForDifficulty(difficulty: GameDifficulty): CriteriaPoolBundle {
   switch (difficulty) {
-    case "easy":
+    case "easy": {
+      const clubs = TIER_1_CLUBS;
+      const nations = TIER_1_NATIONS;
+      const competitions = COMPETITION_CRITERIA;
       return {
-        rowClubPool: TIER_1_CLUBS,
-        colPool: [...TIER_1_NATIONS.slice(0, 8), ...POSITION_CRITERIA.slice(0, 3)],
+        rowClubPool: clubs,
+        colPool: [...nations, ...competitions],
+        clubPool: clubs,
+        nationPool: nations,
+        competitionPool: competitions,
       };
-    case "medium":
+    }
+    case "medium": {
+      const clubs = [...TIER_1_CLUBS, ...TIER_2_CLUBS.slice(0, 10)];
+      const nations = [...TIER_1_NATIONS, ...TIER_2_NATIONS.slice(0, 8)];
+      const competitions = COMPETITION_CRITERIA;
       return {
-        rowClubPool: [...TIER_1_CLUBS, ...TIER_2_CLUBS.slice(0, 10)],
-        colPool: [...TIER_1_NATIONS, ...TIER_2_NATIONS.slice(0, 6), ...POSITION_CRITERIA, ...COMPETITION_CRITERIA.slice(0, 3)],
+        rowClubPool: clubs,
+        colPool: [...nations, ...competitions, ...clubs.slice(0, 6)],
+        clubPool: clubs,
+        nationPool: nations,
+        competitionPool: competitions,
       };
-    case "hard":
+    }
+    case "hard": {
+      // League criteria must NOT appear in Hard tier
+      const clubs = [...TIER_1_CLUBS, ...TIER_2_CLUBS];
+      const nations = [...TIER_1_NATIONS, ...TIER_2_NATIONS];
       return {
-        rowClubPool: [...TIER_1_CLUBS, ...TIER_2_CLUBS],
-        colPool: [...TIER_1_NATIONS, ...TIER_2_NATIONS, ...POSITION_CRITERIA, ...COMPETITION_CRITERIA, ...TIER_1_CLUBS.slice(0, 5)],
+        rowClubPool: clubs,
+        colPool: [...nations, ...clubs],
+        clubPool: clubs,
+        nationPool: nations,
+        competitionPool: [], // Strictly no leagues in Hard
       };
-    case "expert":
+    }
+    case "expert": {
+      // League criteria must NOT appear in Expert tier
+      const clubs = [...TIER_2_CLUBS, ...TIER_1_CLUBS];
+      const nations = [...TIER_2_NATIONS, ...TIER_1_NATIONS];
       return {
-        rowClubPool: [...TIER_2_CLUBS, ...TIER_1_CLUBS],
-        colPool: [...TIER_2_NATIONS, ...TIER_1_NATIONS, ...POSITION_CRITERIA, ...COMPETITION_CRITERIA, ...TIER_2_CLUBS.slice(0, 5)],
+        rowClubPool: clubs,
+        colPool: [...nations, ...clubs],
+        clubPool: clubs,
+        nationPool: nations,
+        competitionPool: [], // Strictly no leagues in Expert
       };
-    default:
+    }
+    default: {
+      const clubs = TIER_1_CLUBS;
+      const nations = TIER_1_NATIONS;
       return {
-        rowClubPool: TIER_1_CLUBS,
-        colPool: [...TIER_1_NATIONS, ...POSITION_CRITERIA],
+        rowClubPool: clubs,
+        colPool: nations,
+        clubPool: clubs,
+        nationPool: nations,
+        competitionPool: [],
       };
+    }
   }
 }

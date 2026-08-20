@@ -28,7 +28,7 @@ export class TicTacToeHintProvider
     const penalty = difficultyService.getHintPenalty("medium", level);
 
     // If query service is available, get real candidates to build tailored hints
-    let candidateSummary: any = null;
+    let candidateSummary: { nationalityCode?: string; positionCategory?: string } | null = null;
     if (this.queryService) {
       try {
         if (cell.rowCriterion.type === "CLUB" && cell.colCriterion.type === "CLUB") {
@@ -45,10 +45,10 @@ export class TicTacToeHintProvider
             5
           );
           if (players.length > 0) candidateSummary = players[0];
-        } else if (cell.rowCriterion.type === "CLUB" && cell.colCriterion.type === "POSITION") {
-          const players = await this.queryService.findPlayersByClubAndPosition(
+        } else if (cell.rowCriterion.type === "CLUB" && cell.colCriterion.type === "COMPETITION") {
+          const players = await this.queryService.findPlayersByClubAndCompetition(
             cell.rowCriterion.value,
-            cell.colCriterion.value as any,
+            cell.colCriterion.value,
             5
           );
           if (players.length > 0) candidateSummary = players[0];
@@ -81,22 +81,20 @@ export class TicTacToeHintProvider
     }
 
     if (level === 2) {
-      // Level 2: Tactical / Position hint
+      // Level 2: Tactical role hint
       const posClue = candidateSummary?.positionCategory
         ? `A valid player for this cell plays as a ${candidateSummary.positionCategory}.`
-        : cell.colCriterion.type === "POSITION"
-        ? `The target player must specifically be a registered ${cell.colCriterion.label}.`
         : `Think about attackers or midfielders who made headline transfers between these sides.`;
 
       return {
         id: `hint_${cell.row}_${cell.col}_lvl2`,
         level: 2,
-        type: "POSITION",
-        label: "Position Clue",
+        type: "ERA",
+        label: "Tactical Role Clue",
         scorePenalty: penalty,
         data: {
           hintLevel: 2,
-          revealedCategory: "POSITION",
+          revealedCategory: "ERA",
           clue: posClue,
         },
       };

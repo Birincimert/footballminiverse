@@ -1,0 +1,93 @@
+{
+  "nav": {
+    "games": "Games",
+    "squadBuilder": "Squad Builder",
+    "collection": "Collection",
+    "playNow": "Play Now",
+    "home": "Home"
+  },
+  "footer": {
+    "tagline": "The Universe of Football Minigames. 50,000+ real players, tactical grids, and global trivia.",
+    "allRightsReserved": "All rights reserved."
+  },
+  "difficulty": {
+    "easy": "Easy",
+    "medium": "Medium",
+    "hard": "Hard",
+    "expert": "Expert"
+  },
+  "mode": {
+    "singlePlayer": "Single Player",
+    "daily": "Daily Challenge",
+    "multiplayer": "Multiplayer",
+    "timeAttack": "Time Attack"
+  },
+  "game": {
+    "ticTacToe": {
+      "title": "Football Tic-Tac-Toe",
+      "subtitle": "Tactical 3x3 Grid Trivia",
+      "description": "Fill the 3x3 grid by selecting footballers who played for or represent intersecting criteria.",
+      "dailyTitle": "Daily Grid — {date}",
+      "boardTitle": "{difficulty} Board — {row} × {col}",
+      "instructions": "Click any cell to pick a footballer who represented both intersected teams/criteria. Connect 3-in-a-row for bonus points!",
+      "mustSatisfyBoth": "Must satisfy both criteria:",
+      "generatingBoard": "Generating deterministic solvable board from football dataset...",
+      "actions": {
+        "newBoard": "New Board",
+        "restart": "Restart",
+        "cancelSelection": "Cancel Selection",
+        "requestClue": "Request Clue ({remaining} remaining)",
+        "dismiss": "Dismiss",
+        "playAgain": "Play Again",
+        "shareResult": "Share Result",
+        "select": "Select →"
+      },
+      "stats": {
+        "score": "Score",
+        "streak": "Streak",
+        "accuracy": "Accuracy",
+        "solved": "Solved",
+        "attempts": "Attempts",
+        "lines": "Lines"
+      },
+      "clue": {
+        "title": "Level {level} Clue:",
+        "fallback": "Focus on players who played for {row} and meet {col}."
+      },
+      "search": {
+        "title": "Select Footballer",
+        "placeholder": "Type player name (e.g. Messi, Ronaldo, Zidane, Benzema)...",
+        "clear": "Clear search input",
+        "emptyTitle": "Search 50,000+ Real Footballers",
+        "emptySubtitle": "Type any player's name to test if they meet both grid intersection criteria.",
+        "noResultsTitle": "No footballers found for \"{query}\"",
+        "noResultsSubtitle": "Check spelling or try searching by common last name.",
+        "keyboardNavigate": "Use ↑ ↓",
+        "keyboardSelect": "Enter to pick",
+        "keyboardExit": "Esc to exit"
+      },
+      "completion": {
+        "title": "Board Completed!",
+        "subtitle": "Brilliant tactical football knowledge!",
+        "congratulations": "You successfully solved the entire 3x3 grid.",
+        "finalScore": "Final Score",
+        "perfectScore": "Perfect Score Bonus!",
+        "copiedToClipboard": "Grid result copied to clipboard!"
+      },
+      "validation": {
+        "moveValid": "Brilliant! {player} fits perfectly!",
+        "playerNotSelected": "No footballer was selected.",
+        "playerNotFound": "Footballer not found in database.",
+        "playerNotAtClub": "{player} did not play for {club}.",
+        "playerNotNationality": "{player} does not represent {nationality}.",
+        "playerNotInCompetition": "{player} never played in {competition}.",
+        "playerNotTrophy": "{player} has not won the {trophy}.",
+        "cellAlreadyOccupied": "Cell is already claimed by {player}.",
+        "duplicatePlayer": "{player} is already placed on the board. You cannot use the same player twice.",
+        "invalidCoordinates": "Invalid cell coordinates.",
+        "cellNotFound": "Cell not found on board.",
+        "boardReset": "Board reset. Pick a cell to start playing!"
+      }
+    }
+  }
+}

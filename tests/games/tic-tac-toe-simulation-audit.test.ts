@@ -12,6 +12,7 @@ import {
   isBoardFullyClaimed,
   type CandidatePlayerDto,
   type GridCell,
+  type TicTacToeStats,
 } from "../../features/games/football-tic-tac-toe";
 import { TicTacToeGenerator } from "../../features/games/football-tic-tac-toe/application/tic-tac-toe-generator";
 import { TicTacToeValidator } from "../../features/games/football-tic-tac-toe/application/tic-tac-toe-validator";
@@ -108,7 +109,7 @@ describe("Production Audit: Football Tic-Tac-Toe Deep Verification", () => {
       const colCriteria = [
         { id: "c0", type: "NATIONALITY" as const, label: "Brazil", value: "Brazil" },
         { id: "c1", type: "NATIONALITY" as const, label: "France", value: "France" },
-        { id: "c2", type: "POSITION" as const, label: "Forward", value: "Forward" },
+        { id: "c2", type: "CLUB" as const, label: "Chelsea", value: "chelsea" },
       ];
 
       const grid: GridCell[][] = [];
@@ -142,18 +143,18 @@ describe("Production Audit: Football Tic-Tac-Toe Deep Verification", () => {
 
     it("Scenario 1: Perfect player executes 9 valid moves claiming board with 100% accuracy", async () => {
       let grid = createTestGrid();
-      let currentStats: any = undefined;
+      let currentStats: TicTacToeStats | undefined = undefined;
 
       const players: [number, number, CandidatePlayerDto][] = [
         [0, 0, makePlayer("p1", "Vinicius Jr", ["real-madrid"], "Brazil", "Forward")],
         [0, 1, makePlayer("p2", "Karim Benzema", ["real-madrid"], "France", "Forward")],
-        [0, 2, makePlayer("p3", "Rodrygo", ["real-madrid"], "Brazil", "Forward")],
+        [0, 2, makePlayer("p3", "Eden Hazard", ["real-madrid", "chelsea"], "Belgium", "Forward")],
         [1, 0, makePlayer("p4", "Raphinha", ["fc-barcelona"], "Brazil", "Forward")],
         [1, 1, makePlayer("p5", "Thierry Henry", ["fc-barcelona", "arsenal-fc"], "France", "Forward")],
-        [1, 2, makePlayer("p6", "Robert Lewandowski", ["fc-barcelona"], "Poland", "Forward")],
+        [1, 2, makePlayer("p6", "Cesc Fabregas", ["fc-barcelona", "chelsea"], "Spain", "Midfielder")],
         [2, 0, makePlayer("p7", "Gabriel Martinelli", ["arsenal-fc"], "Brazil", "Forward")],
         [2, 1, makePlayer("p8", "William Saliba", ["arsenal-fc"], "France", "Defender")],
-        [2, 2, makePlayer("p9", "Bukayo Saka", ["arsenal-fc"], "England", "Forward")],
+        [2, 2, makePlayer("p9", "Petr Cech", ["arsenal-fc", "chelsea"], "Czech Republic", "Goalkeeper")],
       ];
 
       for (let i = 0; i < players.length; i++) {
@@ -174,9 +175,9 @@ describe("Production Audit: Football Tic-Tac-Toe Deep Verification", () => {
         } else {
           expect(res.isGameOver).toBe(true);
           expect(isBoardFullyClaimed(grid)).toBe(true);
-          expect(currentStats.accuracy).toBe(100);
-          expect(currentStats.correctMoves).toBe(9);
-          expect(currentStats.incorrectMoves).toBe(0);
+          expect(currentStats?.accuracy).toBe(100);
+          expect(currentStats?.correctMoves).toBe(9);
+          expect(currentStats?.incorrectMoves).toBe(0);
           expect(res.completedLines?.length).toBe(8); // Full grid = 8 lines
         }
       }

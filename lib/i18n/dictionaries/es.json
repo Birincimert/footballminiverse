@@ -1,0 +1,93 @@
+{
+  "nav": {
+    "games": "Juegos",
+    "squadBuilder": "Creador de Plantillas",
+    "collection": "Colección",
+    "playNow": "Jugar Ahora",
+    "home": "Inicio"
+  },
+  "footer": {
+    "tagline": "El Universo de Minijuegos de Fútbol. Más de 50.000 jugadores reales, cuadrículas tácticas y trivia global.",
+    "allRightsReserved": "Todos los derechos reservados."
+  },
+  "difficulty": {
+    "easy": "Fácil",
+    "medium": "Medio",
+    "hard": "Difícil",
+    "expert": "Experto"
+  },
+  "mode": {
+    "singlePlayer": "Un Jugador",
+    "daily": "Desafío Diario",
+    "multiplayer": "Multijugador",
+    "timeAttack": "Contrarreloj"
+  },
+  "game": {
+    "ticTacToe": {
+      "title": "Tres en Raya de Fútbol",
+      "subtitle": "Trivia Táctica en Cuadrícula 3x3",
+      "description": "Completa la cuadrícula 3x3 seleccionando futbolistas que cumplan con los criterios que se cruzan.",
+      "dailyTitle": "Cuadrícula Diaria — {date}",
+      "boardTitle": "Tablero {difficulty} — {row} × {col}",
+      "instructions": "Haz clic en cualquier casilla para elegir un futbolista que haya jugado para ambos equipos o criterios. ¡Conecta 3 en línea para obtener puntos extra!",
+      "mustSatisfyBoth": "Debe cumplir ambos criterios:",
+      "generatingBoard": "Generando tablero con solución a partir de la base de datos de fútbol...",
+      "actions": {
+        "newBoard": "Nuevo Tablero",
+        "restart": "Reiniciar",
+        "cancelSelection": "Cancelar Selección",
+        "requestClue": "Pedir Pista ({remaining} restantes)",
+        "dismiss": "Cerrar",
+        "playAgain": "Jugar de Nuevo",
+        "shareResult": "Compartir Resultado",
+        "select": "Seleccionar →"
+      },
+      "stats": {
+        "score": "Puntuación",
+        "streak": "Racha",
+        "accuracy": "Precisión",
+        "solved": "Resueltos",
+        "attempts": "Intentos",
+        "lines": "Líneas"
+      },
+      "clue": {
+        "title": "Pista Nivel {level}:",
+        "fallback": "Piensa en futbolistas que hayan jugado en el {row} y cumplan con {col}."
+      },
+      "search": {
+        "title": "Seleccionar Futbolista",
+        "placeholder": "Escribe el nombre del jugador (ej. Messi, Ronaldo, Zidane, Benzema)...",
+        "clear": "Borrar búsqueda",
+        "emptyTitle": "Busca entre más de 50.000 futbolistas reales",
+        "emptySubtitle": "Escribe el nombre de cualquier jugador para comprobar si cumple los criterios de la casilla.",
+        "noResultsTitle": "No se encontraron futbolistas para \"{query}\"",
+        "noResultsSubtitle": "Comprueba la ortografía o intenta buscar por el apellido.",
+        "keyboardNavigate": "Usa ↑ ↓",
+        "keyboardSelect": "Enter para elegir",
+        "keyboardExit": "Esc para salir"
+      },
+      "completion": {
+        "title": "¡Tablero Completado!",
+        "subtitle": "¡Gran conocimiento y visión futbolística!",
+        "congratulations": "Has resuelto con éxito toda la cuadrícula 3x3.",
+        "finalScore": "Puntuación Final",
+        "perfectScore": "¡Bonus por Puntuación Perfecta!",
+        "copiedToClipboard": "¡Resultado copiado al portapapeles!"
+      },
+      "validation": {
+        "moveValid": "¡Excelente! ¡{player} encaja a la perfección!",
+        "playerNotSelected": "No se seleccionó ningún futbolista.",
+        "playerNotFound": "Futbolista no encontrado en la base de datos.",
+        "playerNotAtClub": "{player} no jugó en el {club}.",
+        "playerNotNationality": "{player} no representa a {nationality}.",
+        "playerNotInCompetition": "{player} nunca jugó en {competition}.",
+        "playerNotTrophy": "{player} no ha ganado el título {trophy}.",
+        "cellAlreadyOccupied": "La casilla ya está ocupada por {player}.",
+        "duplicatePlayer": "{player} ya está en el tablero. No puedes usar al mismo jugador dos veces.",
+        "invalidCoordinates": "Coordenadas de casilla inválidas.",
+        "cellNotFound": "Casilla no encontrada en el tablero.",
+        "boardReset": "Tablero reiniciado. ¡Elige una casilla para empezar a jugar!"
+      }
+    }
+  }
+}

@@ -2,12 +2,14 @@
 
 import React from "react";
 import type { TicTacToeStats } from "../domain/types";
+import { useTranslation } from "@/lib/i18n";
 
 interface GameStatsProps {
   stats: TicTacToeStats;
 }
 
 export function GameStats({ stats }: GameStatsProps) {
+  const { t } = useTranslation();
   const scoreValue = typeof stats.score === "number" ? stats.score : stats.score?.totalScore ?? 0;
   const progressPercent = Math.min(Math.round((stats.correctMoves / 9) * 100), 100);
 
@@ -17,7 +19,7 @@ export function GameStats({ stats }: GameStatsProps) {
       <div className="flex flex-col justify-between p-3 sm:p-3.5 rounded-xl sm:rounded-2xl bg-surface/80 border border-border/80 shadow-xs backdrop-blur-xs">
         <div className="flex items-center justify-between">
           <span className="text-[10px] sm:text-[11px] font-extrabold text-muted-foreground uppercase tracking-wider">
-            Grid Progress
+            {t("game.ticTacToe.stats.solved")}
           </span>
           <span className="text-[10px] font-mono font-bold text-primary">
             {progressPercent}%
@@ -27,7 +29,7 @@ export function GameStats({ stats }: GameStatsProps) {
           <span className="text-xl sm:text-2xl font-black text-foreground tabular-nums tracking-tight">
             {stats.correctMoves}
           </span>
-          <span className="text-xs text-muted-foreground font-semibold">/ 9 cells</span>
+          <span className="text-xs text-muted-foreground font-semibold">/ 9</span>
         </div>
         {/* Visual Progress Bar */}
         <div className="w-full bg-surface-elevated h-1.5 rounded-full mt-2 overflow-hidden border border-border/40">
@@ -42,7 +44,7 @@ export function GameStats({ stats }: GameStatsProps) {
       <div className="flex flex-col justify-between p-3 sm:p-3.5 rounded-xl sm:rounded-2xl bg-surface/80 border border-border/80 shadow-xs backdrop-blur-xs">
         <div className="flex items-center justify-between">
           <span className="text-[10px] sm:text-[11px] font-extrabold text-muted-foreground uppercase tracking-wider">
-            Tactical Score
+            {t("game.ticTacToe.stats.score")}
           </span>
           <span className="text-xs text-primary">⚡</span>
         </div>
@@ -53,7 +55,9 @@ export function GameStats({ stats }: GameStatsProps) {
           <span className="text-xs text-muted-foreground font-semibold">pts</span>
         </div>
         <span className="text-[10px] text-muted-foreground font-medium truncate mt-2">
-          {typeof stats.score === "object" ? `${stats.score.baseScore} base • ${stats.score.speedBonus} bonus` : "Solve grid"}
+          {typeof stats.score === "object"
+            ? `${stats.score.baseScore} base • ${stats.score.speedBonus} bonus`
+            : "Solve grid"}
         </span>
       </div>
 
@@ -61,7 +65,7 @@ export function GameStats({ stats }: GameStatsProps) {
       <div className="flex flex-col justify-between p-3 sm:p-3.5 rounded-xl sm:rounded-2xl bg-surface/80 border border-border/80 shadow-xs backdrop-blur-xs">
         <div className="flex items-center justify-between">
           <span className="text-[10px] sm:text-[11px] font-extrabold text-muted-foreground uppercase tracking-wider">
-            Lines Formed
+            {t("game.ticTacToe.stats.lines")}
           </span>
           <span className="text-xs">🎯</span>
         </div>
@@ -72,7 +76,7 @@ export function GameStats({ stats }: GameStatsProps) {
           <span className="text-xs text-muted-foreground font-semibold">/ 8 max</span>
         </div>
         <span className="text-[10px] text-muted-foreground font-medium truncate mt-2">
-          {stats.completedLines > 0 ? "3-in-a-row bonus" : "Connect 3 in a row"}
+          {stats.completedLines > 0 ? "3-in-a-row bonus" : "3-in-a-row"}
         </span>
       </div>
 
@@ -80,7 +84,7 @@ export function GameStats({ stats }: GameStatsProps) {
       <div className="flex flex-col justify-between p-3 sm:p-3.5 rounded-xl sm:rounded-2xl bg-surface/80 border border-border/80 shadow-xs backdrop-blur-xs">
         <div className="flex items-center justify-between">
           <span className="text-[10px] sm:text-[11px] font-extrabold text-muted-foreground uppercase tracking-wider">
-            Accuracy
+            {t("game.ticTacToe.stats.accuracy")}
           </span>
           <span className="text-xs">📊</span>
         </div>
@@ -91,11 +95,10 @@ export function GameStats({ stats }: GameStatsProps) {
         </div>
         <span className="text-[10px] text-muted-foreground font-medium truncate mt-2">
           {stats.totalAttempts === 0
-            ? "0 attempts"
-            : `${stats.incorrectMoves} ${stats.incorrectMoves === 1 ? "miss" : "misses"}`}
+            ? `0 ${t("game.ticTacToe.stats.attempts")}`
+            : `${stats.incorrectMoves} miss`}
         </span>
       </div>
     </div>
   );
 }
-

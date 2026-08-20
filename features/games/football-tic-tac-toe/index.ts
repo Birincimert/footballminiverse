@@ -31,7 +31,6 @@ export {
 // Criteria Catalogs
 export {
   COMPETITION_CRITERIA,
-  POSITION_CRITERIA,
   TIER_1_CLUBS,
   TIER_1_NATIONS,
   TIER_2_CLUBS,

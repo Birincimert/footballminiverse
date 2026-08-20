@@ -53,7 +53,6 @@ export class PlayerRelationshipRepository {
         );
         where.OR = [
           { nationalityId: { in: normalizedIds } },
-          { countryOfBirth: { in: filter.nationalityIds, mode: "insensitive" } },
           { nationality: { name: { in: filter.nationalityIds, mode: "insensitive" } } },
         ];
       }
@@ -92,17 +91,21 @@ export class PlayerRelationshipRepository {
         }
 
         const eligibleSql = Prisma.sql`
-          SELECT p.id, p.slug, p."firstName", p."lastName", p."fullName", p."displayName", p."knownAs",
-                 p."dateOfBirth", p."countryOfBirth", p."cityOfBirth", p."nationalityId", p."heightCm",
-                 p."preferredFoot", p."positionCategory", p."specificPosition", p."avatarUrl",
-                 p."currentClubId", p."marketValueEur", p."highestMarketValueEur", p."isRetired", p."trophiesWon",
-                 p."createdAt", p."updatedAt",
-                 c.id as "c_id", c.name as "c_name", c.code as "c_code", c."flagEmoji" as "c_flagEmoji", c.continent as "c_continent"
-          FROM player_clubs pc
-          JOIN players p ON pc."playerId" = p.id
-          LEFT JOIN countries c ON p."nationalityId" = c.id
-          WHERE ${Prisma.join(conditions, " AND ")}
-          ORDER BY p."marketValueEur" DESC NULLS LAST, p."displayName" ASC
+          SELECT sub.* FROM (
+            SELECT DISTINCT ON (p.id)
+                   p.id, p.slug, p."firstName", p."lastName", p."fullName", p."displayName", p."knownAs",
+                   p."dateOfBirth", p."countryOfBirth", p."cityOfBirth", p."nationalityId", p."heightCm",
+                   p."preferredFoot", p."positionCategory", p."specificPosition", p."avatarUrl",
+                   p."currentClubId", p."marketValueEur", p."highestMarketValueEur", p."isRetired", p."trophiesWon",
+                   p."createdAt", p."updatedAt",
+                   c.id as "c_id", c.name as "c_name", c.code as "c_code", c."flagEmoji" as "c_flagEmoji", c.continent as "c_continent"
+            FROM player_clubs pc
+            JOIN players p ON pc."playerId" = p.id
+            LEFT JOIN countries c ON p."nationalityId" = c.id
+            WHERE ${Prisma.join(conditions, " AND ")}
+            ORDER BY p.id, p."marketValueEur" DESC NULLS LAST
+          ) sub
+          ORDER BY sub."marketValueEur" DESC NULLS LAST, sub."displayName" ASC
           LIMIT ${boundedLimit};
         `;
 
@@ -282,18 +285,22 @@ export class PlayerRelationshipRepository {
     try {
       const boundedLimit = Math.min(limit, 50);
       const sql = Prisma.sql`
-        SELECT p.id, p.slug, p."firstName", p."lastName", p."fullName", p."displayName", p."knownAs",
-               p."dateOfBirth", p."countryOfBirth", p."cityOfBirth", p."nationalityId", p."heightCm",
-               p."preferredFoot", p."positionCategory", p."specificPosition", p."avatarUrl",
-               p."currentClubId", p."marketValueEur", p."highestMarketValueEur", p."isRetired", p."trophiesWon",
-               p."createdAt", p."updatedAt",
-               c.id as "c_id", c.name as "c_name", c.code as "c_code", c."flagEmoji" as "c_flagEmoji", c.continent as "c_continent"
-        FROM player_clubs pc1
-        JOIN player_clubs pc2 ON pc1."playerId" = pc2."playerId" AND pc2."clubId" = ${clubIdB}
-        JOIN players p ON pc1."playerId" = p.id
-        LEFT JOIN countries c ON p."nationalityId" = c.id
-        WHERE pc1."clubId" = ${clubIdA}
-        ORDER BY p."marketValueEur" DESC NULLS LAST, p."displayName" ASC
+        SELECT sub.* FROM (
+          SELECT DISTINCT ON (p.id)
+                 p.id, p.slug, p."firstName", p."lastName", p."fullName", p."displayName", p."knownAs",
+                 p."dateOfBirth", p."countryOfBirth", p."cityOfBirth", p."nationalityId", p."heightCm",
+                 p."preferredFoot", p."positionCategory", p."specificPosition", p."avatarUrl",
+                 p."currentClubId", p."marketValueEur", p."highestMarketValueEur", p."isRetired", p."trophiesWon",
+                 p."createdAt", p."updatedAt",
+                 c.id as "c_id", c.name as "c_name", c.code as "c_code", c."flagEmoji" as "c_flagEmoji", c.continent as "c_continent"
+          FROM player_clubs pc1
+          JOIN player_clubs pc2 ON pc1."playerId" = pc2."playerId" AND pc2."clubId" = ${clubIdB}
+          JOIN players p ON pc1."playerId" = p.id
+          LEFT JOIN countries c ON p."nationalityId" = c.id
+          WHERE pc1."clubId" = ${clubIdA}
+          ORDER BY p.id, p."marketValueEur" DESC NULLS LAST
+        ) sub
+        ORDER BY sub."marketValueEur" DESC NULLS LAST, sub."displayName" ASC
         LIMIT ${boundedLimit};
       `;
 
@@ -362,34 +369,42 @@ export class PlayerRelationshipRepository {
 
       if (club?.domesticCompetitionId === competitionId) {
         querySql = Prisma.sql`
-          SELECT p.id, p.slug, p."firstName", p."lastName", p."fullName", p."displayName", p."knownAs",
-                 p."dateOfBirth", p."countryOfBirth", p."cityOfBirth", p."nationalityId", p."heightCm",
-                 p."preferredFoot", p."positionCategory", p."specificPosition", p."avatarUrl",
-                 p."currentClubId", p."marketValueEur", p."highestMarketValueEur", p."isRetired", p."trophiesWon",
-                 p."createdAt", p."updatedAt",
-                 c.id as "c_id", c.name as "c_name", c.code as "c_code", c."flagEmoji" as "c_flagEmoji", c.continent as "c_continent"
-          FROM player_clubs pc
-          JOIN players p ON pc."playerId" = p.id
-          LEFT JOIN countries c ON p."nationalityId" = c.id
-          WHERE pc."clubId" = ${clubId}
-          ORDER BY p."marketValueEur" DESC NULLS LAST, p."displayName" ASC
+          SELECT sub.* FROM (
+            SELECT DISTINCT ON (p.id)
+                   p.id, p.slug, p."firstName", p."lastName", p."fullName", p."displayName", p."knownAs",
+                   p."dateOfBirth", p."countryOfBirth", p."cityOfBirth", p."nationalityId", p."heightCm",
+                   p."preferredFoot", p."positionCategory", p."specificPosition", p."avatarUrl",
+                   p."currentClubId", p."marketValueEur", p."highestMarketValueEur", p."isRetired", p."trophiesWon",
+                   p."createdAt", p."updatedAt",
+                   c.id as "c_id", c.name as "c_name", c.code as "c_code", c."flagEmoji" as "c_flagEmoji", c.continent as "c_continent"
+            FROM player_clubs pc
+            JOIN players p ON pc."playerId" = p.id
+            LEFT JOIN countries c ON p."nationalityId" = c.id
+            WHERE pc."clubId" = ${clubId}
+            ORDER BY p.id, p."marketValueEur" DESC NULLS LAST
+          ) sub
+          ORDER BY sub."marketValueEur" DESC NULLS LAST, sub."displayName" ASC
           LIMIT ${boundedLimit};
         `;
       } else {
         querySql = Prisma.sql`
-          SELECT p.id, p.slug, p."firstName", p."lastName", p."fullName", p."displayName", p."knownAs",
-                 p."dateOfBirth", p."countryOfBirth", p."cityOfBirth", p."nationalityId", p."heightCm",
-                 p."preferredFoot", p."positionCategory", p."specificPosition", p."avatarUrl",
-                 p."currentClubId", p."marketValueEur", p."highestMarketValueEur", p."isRetired", p."trophiesWon",
-                 p."createdAt", p."updatedAt",
-                 c.id as "c_id", c.name as "c_name", c.code as "c_code", c."flagEmoji" as "c_flagEmoji", c.continent as "c_continent"
-          FROM player_clubs pc1
-          JOIN player_clubs pc2 ON pc1."playerId" = pc2."playerId"
-          JOIN clubs c2 ON pc2."clubId" = c2.id AND c2."domesticCompetitionId" = ${competitionId}
-          JOIN players p ON pc1."playerId" = p.id
-          LEFT JOIN countries c ON p."nationalityId" = c.id
-          WHERE pc1."clubId" = ${clubId}
-          ORDER BY p."marketValueEur" DESC NULLS LAST, p."displayName" ASC
+          SELECT sub.* FROM (
+            SELECT DISTINCT ON (p.id)
+                   p.id, p.slug, p."firstName", p."lastName", p."fullName", p."displayName", p."knownAs",
+                   p."dateOfBirth", p."countryOfBirth", p."cityOfBirth", p."nationalityId", p."heightCm",
+                   p."preferredFoot", p."positionCategory", p."specificPosition", p."avatarUrl",
+                   p."currentClubId", p."marketValueEur", p."highestMarketValueEur", p."isRetired", p."trophiesWon",
+                   p."createdAt", p."updatedAt",
+                   c.id as "c_id", c.name as "c_name", c.code as "c_code", c."flagEmoji" as "c_flagEmoji", c.continent as "c_continent"
+            FROM player_clubs pc1
+            JOIN player_clubs pc2 ON pc1."playerId" = pc2."playerId"
+            JOIN clubs c2 ON pc2."clubId" = c2.id AND c2."domesticCompetitionId" = ${competitionId}
+            JOIN players p ON pc1."playerId" = p.id
+            LEFT JOIN countries c ON p."nationalityId" = c.id
+            WHERE pc1."clubId" = ${clubId}
+            ORDER BY p.id, p."marketValueEur" DESC NULLS LAST
+          ) sub
+          ORDER BY sub."marketValueEur" DESC NULLS LAST, sub."displayName" ASC
           LIMIT ${boundedLimit};
         `;
       }

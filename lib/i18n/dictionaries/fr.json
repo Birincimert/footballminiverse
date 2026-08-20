@@ -1,0 +1,93 @@
+{
+  "nav": {
+    "games": "Jeux",
+    "squadBuilder": "Créateur d'Équipe",
+    "collection": "Collection",
+    "playNow": "Jouer",
+    "home": "Accueil"
+  },
+  "footer": {
+    "tagline": "L'Univers des Mini-jeux de Football. Plus de 50 000 vrais joueurs, grilles tactiques et quiz mondial.",
+    "allRightsReserved": "Tous droits réservés."
+  },
+  "difficulty": {
+    "easy": "Facile",
+    "medium": "Moyen",
+    "hard": "Difficile",
+    "expert": "Expert"
+  },
+  "mode": {
+    "singlePlayer": "Solo",
+    "daily": "Défi du Jour",
+    "multiplayer": "Multijoueur",
+    "timeAttack": "Contre-la-montre"
+  },
+  "game": {
+    "ticTacToe": {
+      "title": "Morpion Football",
+      "subtitle": "Quiz Tactique sur Grille 3x3",
+      "description": "Remplissez la grille 3x3 en sélectionnant des footballeurs répondant aux critères croisés.",
+      "dailyTitle": "Grille du Jour — {date}",
+      "boardTitle": "Grille {difficulty} — {row} × {col}",
+      "instructions": "Cliquez sur une case pour choisir un joueur ayant évolué pour les deux critères croisés. Alignez-en 3 pour marquer des points bonus !",
+      "mustSatisfyBoth": "Doit respecter les deux critères :",
+      "generatingBoard": "Génération d'une grille avec solution à partir des données réelles...",
+      "actions": {
+        "newBoard": "Nouvelle Grille",
+        "restart": "Recommencer",
+        "cancelSelection": "Annuler la sélection",
+        "requestClue": "Indice ({remaining} restant)",
+        "dismiss": "Fermer",
+        "playAgain": "Rejouer",
+        "shareResult": "Partager le Résultat",
+        "select": "Choisir →"
+      },
+      "stats": {
+        "score": "Score",
+        "streak": "Série",
+        "accuracy": "Précision",
+        "solved": "Trouvés",
+        "attempts": "Essais",
+        "lines": "Lignes"
+      },
+      "clue": {
+        "title": "Indice Niveau {level} :",
+        "fallback": "Pensez aux footballeurs ayant joué pour {row} et correspondant à {col}."
+      },
+      "search": {
+        "title": "Sélectionner un Footballeur",
+        "placeholder": "Tapez le nom d'un joueur (ex. Messi, Ronaldo, Zidane, Benzema)...",
+        "clear": "Effacer la recherche",
+        "emptyTitle": "Recherchez parmi 50 000+ vrais footballeurs",
+        "emptySubtitle": "Tapez le nom d'un joueur pour vérifier s'il répond aux critères de la case.",
+        "noResultsTitle": "Aucun joueur trouvé pour \"{query}\"",
+        "noResultsSubtitle": "Vérifiez l'orthographe ou cherchez par le nom de famille.",
+        "keyboardNavigate": "Naviguer avec ↑ ↓",
+        "keyboardSelect": "Entrée pour valider",
+        "keyboardExit": "Échap pour quitter"
+      },
+      "completion": {
+        "title": "Grille Complétée !",
+        "subtitle": "Connaissance tactique et footballistique impressionnante !",
+        "congratulations": "Vous avez résolu l'ensemble de la grille 3x3 avec succès.",
+        "finalScore": "Score Final",
+        "perfectScore": "Bonus de Score Parfait !",
+        "copiedToClipboard": "Résultat copié dans le presse-papiers !"
+      },
+      "validation": {
+        "moveValid": "Brillant ! {player} correspond parfaitement !",
+        "playerNotSelected": "Aucun footballeur sélectionné.",
+        "playerNotFound": "Footballeur introuvable dans la base de données.",
+        "playerNotAtClub": "{player} n'a pas joué pour {club}.",
+        "playerNotNationality": "{player} ne représente pas {nationality}.",
+        "playerNotInCompetition": "{player} n'a jamais joué en {competition}.",
+        "playerNotTrophy": "{player} n'a pas remporté {trophy}.",
+        "cellAlreadyOccupied": "La case est déjà occupée par {player}.",
+        "duplicatePlayer": "{player} est déjà placé sur la grille. Vous ne pouvez pas utiliser le même joueur deux fois.",
+        "invalidCoordinates": "Coordonnées de case invalides.",
+        "cellNotFound": "Case introuvable sur la grille.",
+        "boardReset": "Grille réinitialisée. Choisissez une case pour jouer !"
+      }
+    }
+  }
+}

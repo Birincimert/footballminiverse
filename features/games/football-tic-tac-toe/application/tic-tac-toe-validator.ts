@@ -1,6 +1,7 @@
 /**
  * Football Tic-Tac-Toe - Answer & Move Validator
  * Implements IAnswerValidator with authoritative domain rule and query verification.
+ * Emits semantic error codes and parameters for localization.
  */
 
 import type { GameAnswer, IAnswerValidator, ValidationFeedback } from "../../core";
@@ -12,7 +13,13 @@ import {
   checkPlayerEligibleForCell,
   isBoardFullyClaimed,
 } from "../domain/rules";
-import type { CandidatePlayerDto, CellCriterion, GridCell, TicTacToeStats } from "../domain/types";
+import type {
+  CandidatePlayerDto,
+  CellCriterion,
+  GridCell,
+  TicTacToeStats,
+  TicTacToeValidationCode,
+} from "../domain/types";
 
 export interface TicTacToeMovePayload {
   row: number;
@@ -24,6 +31,8 @@ export interface TicTacToeMovePayload {
 
 export interface TicTacToeValidationResult extends ValidationFeedback {
   isValid: boolean;
+  code?: TicTacToeValidationCode;
+  params?: Record<string, string | number>;
   message: string;
   reason?: string;
   isDuplicate?: boolean;
@@ -53,6 +62,7 @@ export class TicTacToeValidator
     if (row < 0 || row > 2 || col < 0 || col > 2) {
       return {
         isValid: false,
+        code: "INVALID_COORDINATES",
         message: "Invalid cell coordinates.",
         reason: "Coordinates outside 3x3 grid boundary.",
       };
@@ -62,6 +72,7 @@ export class TicTacToeValidator
     if (!targetCell) {
       return {
         isValid: false,
+        code: "CELL_NOT_FOUND",
         message: "Cell not found on board.",
       };
     }
@@ -70,6 +81,8 @@ export class TicTacToeValidator
     if (targetCell.occupiedBy !== null) {
       return {
         isValid: false,
+        code: "CELL_ALREADY_OCCUPIED",
+        params: { player: targetCell.occupiedBy.displayName },
         message: `Cell is already claimed by ${targetCell.occupiedBy.displayName}.`,
         reason: "Cell already occupied.",
       };
@@ -84,6 +97,8 @@ export class TicTacToeValidator
       return {
         isValid: false,
         isDuplicate: true,
+        code: "DUPLICATE_PLAYER",
+        params: { player: player.displayName },
         message: `${player.displayName} is already placed on the board. You cannot use the same player twice.`,
         reason: "Duplicate player placement.",
       };
@@ -113,7 +128,9 @@ export class TicTacToeValidator
 
         return {
           isValid: false,
-          message: queryValidation.reason || "Player does not satisfy both cell criteria.",
+          code: (queryValidation.code as TicTacToeValidationCode) || "PLAYER_NOT_AT_CLUB",
+          params: queryValidation.params || { player: player.displayName },
+          message: queryValidation.reason || `${player.displayName} does not satisfy cell criteria.`,
           reason: queryValidation.reason,
           updatedStats: stats,
         };
@@ -134,7 +151,9 @@ export class TicTacToeValidator
 
         return {
           isValid: false,
-          message: ruleCheck.reason || "Player does not satisfy cell criteria.",
+          code: "PLAYER_NOT_AT_CLUB",
+          params: { player: player.displayName },
+          message: ruleCheck.reason || `${player.displayName} does not satisfy cell criteria.`,
           reason: ruleCheck.reason,
           updatedStats: stats,
         };
@@ -161,7 +180,6 @@ export class TicTacToeValidator
 
     const baseCorrect = (currentStats?.correctMoves ?? 0) + 1;
     const baseIncorrect = currentStats?.incorrectMoves ?? 0;
-    const currentStreak = currentStats?.score?.streakBonus ? 1 : 0;
 
     const updatedStats = calculateTicTacToeStats({
       correctMoves: baseCorrect,
@@ -175,6 +193,8 @@ export class TicTacToeValidator
 
     return {
       isValid: true,
+      code: "MOVE_VALID",
+      params: { player: player.displayName },
       message: `Brilliant! ${player.displayName} fits perfectly!`,
       scoreEarned: 100,
       updatedGrid,
@@ -185,7 +205,7 @@ export class TicTacToeValidator
   }
 
   private mapCriteriaToQueryCriteria(rowCrit: CellCriterion, colCrit: CellCriterion) {
-    const res: any = {};
+    const res: Record<string, string | undefined> = {};
     const applyCriterion = (c: CellCriterion) => {
       if (c.type === "CLUB") {
         if (!res.clubIdA) {
@@ -198,9 +218,6 @@ export class TicTacToeValidator
       } else if (c.type === "NATIONALITY") {
         res.nationalityId = c.value;
         res.nationalityLabel = c.label;
-      } else if (c.type === "POSITION") {
-        res.positionCategory = c.value;
-        res.positionLabel = c.label;
       } else if (c.type === "COMPETITION") {
         res.competitionId = c.value;
         res.competitionLabel = c.label;

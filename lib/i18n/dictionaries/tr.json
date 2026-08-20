@@ -1,0 +1,93 @@
+{
+  "nav": {
+    "games": "Oyunlar",
+    "squadBuilder": "Kadro Kurucu",
+    "collection": "Koleksiyon",
+    "playNow": "Hemen Oyna",
+    "home": "Ana Sayfa"
+  },
+  "footer": {
+    "tagline": "Futbol Minioyunları Evreni. 50.000+ gerçek oyuncu, taktiksel ızgaralar ve küresel futbol bilgisi.",
+    "allRightsReserved": "Tüm hakları saklıdır."
+  },
+  "difficulty": {
+    "easy": "Kolay",
+    "medium": "Orta",
+    "hard": "Zor",
+    "expert": "Uzman"
+  },
+  "mode": {
+    "singlePlayer": "Tek Oyunculu",
+    "daily": "Günün Mücadelesi",
+    "multiplayer": "Çok Oyunculu",
+    "timeAttack": "Zamana Karşı"
+  },
+  "game": {
+    "ticTacToe": {
+      "title": "Futbol Tic-Tac-Toe",
+      "subtitle": "Taktiksel 3x3 Futbol Izgarası",
+      "description": "Kesişen kriterleri karşılayan futbolcuları seçerek 3x3 ızgarayı tamamlayın.",
+      "dailyTitle": "Günün Izgarası — {date}",
+      "boardTitle": "{difficulty} Tahtası — {row} × {col}",
+      "instructions": "Her iki kesişim kriterini de karşılayan bir futbolcu seçmek için bir hücreye tıklayın. Bonus puan için 3'lü hat oluşturun!",
+      "mustSatisfyBoth": "Her iki kriteri de karşılamalıdır:",
+      "generatingBoard": "Futbol veri setinden çözülebilir tahta oluşturuluyor...",
+      "actions": {
+        "newBoard": "Yeni Tahta",
+        "restart": "Yeniden Başlat",
+        "cancelSelection": "Seçimi İptal Et",
+        "requestClue": "İpucu İste ({remaining} kaldı)",
+        "dismiss": "Kapat",
+        "playAgain": "Tekrar Oyna",
+        "shareResult": "Sonucu Paylaş",
+        "select": "Seç →"
+      },
+      "stats": {
+        "score": "Puan",
+        "streak": "Seri",
+        "accuracy": "İsabet",
+        "solved": "Çözülen",
+        "attempts": "Deneme",
+        "lines": "Hatlar"
+      },
+      "clue": {
+        "title": "Seviye {level} İpucu:",
+        "fallback": "{row} kulübünde oynamış ve {col} kriterini karşılayan oyunculara odaklanın."
+      },
+      "search": {
+        "title": "Futbolcu Seç",
+        "placeholder": "Oyuncu adı yazın (örn. Messi, Ronaldo, Zidane, Benzema)...",
+        "clear": "Aramayı temizle",
+        "emptyTitle": "50.000+ Gerçek Futbolcu Arasında Arayın",
+        "emptySubtitle": "Oyuncunun her iki kriteri de karşılayıp karşılamadığını test etmek için adını yazın.",
+        "noResultsTitle": "\"{query}\" için futbolcu bulunamadı",
+        "noResultsSubtitle": "Yazımı kontrol edin veya yaygın soyadıyla aramayı deneyin.",
+        "keyboardNavigate": "↑ ↓ ile gezin",
+        "keyboardSelect": "Enter ile seç",
+        "keyboardExit": "Esc ile çık"
+      },
+      "completion": {
+        "title": "Tahta Tamamlandı!",
+        "subtitle": "Harika futbol bilgisi ve taktiksel zeka!",
+        "congratulations": "3x3 ızgaranın tamamını başarıyla çözdünüz.",
+        "finalScore": "Toplam Puan",
+        "perfectScore": "Kusursuz Skor Bonusu!",
+        "copiedToClipboard": "Sonuç panoya kopyalandı!"
+      },
+      "validation": {
+        "moveValid": "Harika! {player} mükemmel uydu!",
+        "playerNotSelected": "Futbolcu seçilmedi.",
+        "playerNotFound": "Futbolcu veritabanında bulunamadı.",
+        "playerNotAtClub": "{player}, {club} kulübünde oynamadı.",
+        "playerNotNationality": "{player}, {nationality} vatandaşı değil.",
+        "playerNotInCompetition": "{player}, {competition} liginde hiç oynamadı.",
+        "playerNotTrophy": "{player}, {trophy} kupasını kazanmadı.",
+        "cellAlreadyOccupied": "Hücre zaten {player} tarafından dolduruldu.",
+        "duplicatePlayer": "{player} zaten tahtada kullanıldı. Aynı oyuncuyu iki kez kullanamazsınız.",
+        "invalidCoordinates": "Geçersiz hücre koordinatları.",
+        "cellNotFound": "Hücre tahtada bulunamadı.",
+        "boardReset": "Tahta sıfırlandı. Başlamak için bir hücre seçin!"
+      }
+    }
+  }
+}

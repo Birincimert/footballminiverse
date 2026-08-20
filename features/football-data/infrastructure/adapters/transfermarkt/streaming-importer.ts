@@ -1242,6 +1242,45 @@ export class StreamingTransfermarktImporter {
       stats.gameLineups = totalLineups;
       console.log(`   ✅ Ingested ${stats.gameLineups.toLocaleString()} game lineups.`);
 
+      // 12.5. Comprehensive Player-Club Tenure Enrichment
+      console.log(`👥 Step 12.5: Enriching player-club tenures from appearances and lineups...`);
+      const enrichResult = await this.pool.query(`
+        WITH combined_tenures AS (
+          SELECT "playerId", "playerClubId" as "clubId",
+                 COALESCE(MIN(EXTRACT(YEAR FROM "date"))::int, 2020) as "startYear",
+                 MAX(EXTRACT(YEAR FROM "date"))::int as "endYear",
+                 false as "isCurrent"
+          FROM appearances
+          WHERE "playerClubId" IS NOT NULL AND "playerClubId" NOT IN (SELECT id FROM national_teams)
+          GROUP BY "playerId", "playerClubId"
+          UNION
+          SELECT "playerId", "clubId",
+                 COALESCE(MIN(EXTRACT(YEAR FROM "date"))::int, 2020) as "startYear",
+                 MAX(EXTRACT(YEAR FROM "date"))::int as "endYear",
+                 false as "isCurrent"
+          FROM game_lineups
+          WHERE "clubId" IS NOT NULL AND "clubId" NOT IN (SELECT id FROM national_teams)
+          GROUP BY "playerId", "clubId"
+          UNION
+          SELECT id as "playerId", "currentClubId" as "clubId",
+                 2024 as "startYear",
+                 null as "endYear",
+                 true as "isCurrent"
+          FROM players
+          WHERE "currentClubId" IS NOT NULL AND "currentClubId" NOT IN (SELECT id FROM national_teams)
+        )
+        INSERT INTO player_clubs (id, "playerId", "clubId", "startYear", "endYear", "isCurrent", "createdAt", "updatedAt")
+        SELECT ct."playerId" || '-' || ct."clubId" || '-' || ct."startYear",
+               ct."playerId", ct."clubId", ct."startYear", ct."endYear", ct."isCurrent", NOW(), NOW()
+        FROM combined_tenures ct
+        JOIN clubs c ON ct."clubId" = c.id
+        ON CONFLICT ("playerId", "clubId", "startYear") DO UPDATE SET
+          "endYear" = COALESCE(EXCLUDED."endYear", player_clubs."endYear"),
+          "isCurrent" = EXCLUDED."isCurrent" OR player_clubs."isCurrent",
+          "updatedAt" = NOW();
+      `);
+      console.log(`   ✅ Enriched ${enrichResult.rowCount ?? 0} player-club tenures from game data.`);
+
       // 13. DataRelease Stamping
       console.log(`🏷️ Step 13/14: Registering Active DataRelease '${releaseVersion}'...`);
       stats.totalRecords =

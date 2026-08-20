@@ -24,12 +24,12 @@ describe("TicTacToeHintProvider (Progressive Hints)", () => {
     expect(hint?.scorePenalty).toBeGreaterThan(0);
   });
 
-  it("generates Level 2 hint with position / tactical clue", async () => {
+  it("generates Level 2 hint with tactical clue", async () => {
     const hint = await provider.generateHint(dummyCell, 2);
     expect(hint).not.toBeNull();
     expect(hint?.level).toBe(2);
-    expect(hint?.type).toBe("POSITION");
-    expect(hint?.data.revealedCategory).toBe("POSITION");
+    expect(hint?.type).toBe("ERA");
+    expect(hint?.data.revealedCategory).toBe("ERA");
     expect(hint?.scorePenalty).toBeGreaterThan(0);
   });
 

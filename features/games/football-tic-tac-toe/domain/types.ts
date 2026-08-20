@@ -18,7 +18,6 @@ import type {
 export type CriterionType =
   | "CLUB"
   | "NATIONALITY"
-  | "POSITION"
   | "COMPETITION"
   | "TROPHY";
 
@@ -27,7 +26,7 @@ export interface CellCriterion {
   type: CriterionType;
   label: string;
   sublabel?: string;
-  value: string; // club slug/id, nationality code/id, position category, or competition id
+  value: string; // club slug/id, nationality code/id, or competition id
   badgeIcon?: string;
   metadata?: {
     countryCode?: string;
@@ -91,12 +90,27 @@ export interface TicTacToeBoard {
 // 4. MOVE & STATS
 // ==========================================
 
+export type TicTacToeValidationCode =
+  | "MOVE_VALID"
+  | "PLAYER_NOT_SELECTED"
+  | "PLAYER_NOT_FOUND"
+  | "PLAYER_NOT_AT_CLUB"
+  | "PLAYER_NOT_NATIONALITY"
+  | "PLAYER_NOT_IN_COMPETITION"
+  | "PLAYER_NOT_TROPHY"
+  | "CELL_ALREADY_OCCUPIED"
+  | "DUPLICATE_PLAYER"
+  | "INVALID_COORDINATES"
+  | "CELL_NOT_FOUND";
+
 export interface TicTacToeMove {
   timestamp: number;
   row: number;
   col: number;
   player: CandidatePlayerDto;
   isValid: boolean;
+  code?: TicTacToeValidationCode;
+  params?: Record<string, string | number>;
   rejectionReason?: string;
 }
 

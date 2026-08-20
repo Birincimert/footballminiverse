@@ -30,13 +30,6 @@ export function checkPlayerSatisfiesCriterion(
       );
     }
 
-    case "POSITION": {
-      return (
-        player.positionCategory.toLowerCase() === criterion.value.toLowerCase() ||
-        player.specificPosition.toLowerCase() === criterion.value.toLowerCase()
-      );
-    }
-
     case "COMPETITION": {
       // In canonical data, club associations or competition history are checked
       return true;

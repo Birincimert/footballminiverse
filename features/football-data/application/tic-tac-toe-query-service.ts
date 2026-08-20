@@ -16,8 +16,6 @@ export interface CellMatchCriteria {
   nationalityId?: string;
   nationalityLabel?: string;
   nationalityCode?: string;
-  positionCategory?: PositionCategory;
-  positionLabel?: string;
   competitionId?: string;
   competitionLabel?: string;
   trophyId?: string;
@@ -106,17 +104,67 @@ export class TicTacToeQueryService {
   }
 
   /**
-   * Validates whether a player satisfies compound cell criteria.
+   * Finds players with a specific nationality who played in a specific competition/league.
+   */
+  async findPlayersByNationalityAndCompetition(
+    nationalityId: string,
+    competitionId: string,
+    limit: number = 20
+  ): Promise<PlayerIntersectionSummary[]> {
+    if (!nationalityId || !competitionId) return [];
+    const natPlayers = await this.playerRepo.getPlayersByNationality(nationalityId, 100);
+    const compPlayers = await this.playerRepo.getPlayersByCompetition(competitionId, 100);
+    const compPlayerIds = new Set(compPlayers.map((p) => p.id));
+    const intersection = natPlayers.filter((p) => compPlayerIds.has(p.id)).slice(0, limit);
+    return intersection.map((p) => this.toSummary(p));
+  }
+
+  /**
+   * Finds players who played in two distinct competitions/leagues.
+   */
+  async findPlayersByBothCompetitions(
+    competitionIdA: string,
+    competitionIdB: string,
+    limit: number = 20
+  ): Promise<PlayerIntersectionSummary[]> {
+    if (!competitionIdA || !competitionIdB) return [];
+    const compAPlayers = await this.playerRepo.getPlayersByCompetition(competitionIdA, 100);
+    const compBPlayers = await this.playerRepo.getPlayersByCompetition(competitionIdB, 100);
+    const compBIds = new Set(compBPlayers.map((p) => p.id));
+    const intersection = compAPlayers.filter((p) => compBIds.has(p.id)).slice(0, limit);
+    return intersection.map((p) => this.toSummary(p));
+  }
+
+  /**
+   * Validates whether a player satisfies compound cell criteria authoritatively.
    */
   async validatePlayerForCell(
     playerId: string,
     criteria: CellMatchCriteria
-  ): Promise<{ isValid: boolean; reason?: string }> {
-    if (!playerId) return { isValid: false, reason: "Oyuncu seçilmedi." };
+  ): Promise<{
+    isValid: boolean;
+    code?: string;
+    params?: Record<string, string | number>;
+    reason?: string;
+  }> {
+    if (!playerId) {
+      return {
+        isValid: false,
+        code: "PLAYER_NOT_SELECTED",
+        reason: "No footballer was selected.",
+      };
+    }
 
     const player = await this.playerRepo.getById(playerId);
-    if (!player) return { isValid: false, reason: "Oyuncu bulunamadı." };
+    if (!player) {
+      return {
+        isValid: false,
+        code: "PLAYER_NOT_FOUND",
+        reason: "Footballer not found in database.",
+      };
+    }
 
+    const playerName = player.displayName || player.fullName;
     const clubHistory = await this.playerRepo.getClubHistory(playerId);
     const clubIds = new Set<string>();
     const compIds = new Set<string>();
@@ -131,23 +179,34 @@ export class TicTacToeQueryService {
       clubIds.add(player.currentClubId);
     }
 
+    // 1. Club A check
     if (criteria.clubIdA && !clubIds.has(criteria.clubIdA)) {
-      const name = criteria.clubLabelA || "ilgili kulüpte";
-      return { isValid: false, reason: `Oyuncu ${name} kulübünde oynamadı.` };
+      const clubName = criteria.clubLabelA || "the specified club";
+      return {
+        isValid: false,
+        code: "PLAYER_NOT_AT_CLUB",
+        params: { player: playerName, club: clubName },
+        reason: `${playerName} did not play for ${clubName}.`,
+      };
     }
 
+    // 2. Club B check (for Club x Club cells)
     if (criteria.clubIdB && !clubIds.has(criteria.clubIdB)) {
-      const name = criteria.clubLabelB || "ilgili kulüpte";
-      return { isValid: false, reason: `Oyuncu ${name} kulübünde oynamadı.` };
+      const clubName = criteria.clubLabelB || "the specified club";
+      return {
+        isValid: false,
+        code: "PLAYER_NOT_AT_CLUB",
+        params: { player: playerName, club: clubName },
+        reason: `${playerName} did not play for ${clubName}.`,
+      };
     }
 
+    // 3. Competition / League check
     if (criteria.competitionId) {
-      // Check if player ever played in this league/competition
       let playedInLeague = compIds.has(criteria.competitionId);
-      if (!playedInLeague) {
-        // Double check via player clubs in repository
+      if (!playedInLeague && player.currentClubId) {
         const matches = await this.playerRepo.getPlayersByClubAndCompetition(
-          player.currentClubId || (clubHistory[0]?.clubId ?? ""),
+          player.currentClubId,
           criteria.competitionId,
           10
         );
@@ -156,21 +215,31 @@ export class TicTacToeQueryService {
 
       if (!playedInLeague) {
         const compName = criteria.competitionLabel || criteria.competitionId;
-        return { isValid: false, reason: `Oyuncu ${compName} liginde hiç oynamadı.` };
+        return {
+          isValid: false,
+          code: "PLAYER_NOT_IN_COMPETITION",
+          params: { player: playerName, competition: compName },
+          reason: `${playerName} never played in ${compName}.`,
+        };
       }
     }
 
+    // 4. Nationality check (strictly canonical nationality, never countryOfBirth)
     if (criteria.nationalityId) {
       const targetNat = criteria.nationalityId.toLowerCase();
       const matchesNat =
         player.nationalityId?.toLowerCase() === targetNat ||
-        player.countryOfBirth?.toLowerCase() === targetNat ||
         player.nationality?.name?.toLowerCase() === targetNat ||
         player.nationality?.code?.toLowerCase() === targetNat;
 
       if (!matchesNat) {
         const natName = criteria.nationalityLabel || criteria.nationalityId;
-        return { isValid: false, reason: `Oyuncunun milliyeti ${natName} değil.` };
+        return {
+          isValid: false,
+          code: "PLAYER_NOT_NATIONALITY",
+          params: { player: playerName, nationality: natName },
+          reason: `${playerName} does not represent ${natName}.`,
+        };
       }
     }
 
@@ -179,22 +248,32 @@ export class TicTacToeQueryService {
       player.nationality?.code?.toUpperCase() !== criteria.nationalityCode.toUpperCase()
     ) {
       const natName = criteria.nationalityLabel || criteria.nationalityCode;
-      return { isValid: false, reason: `Oyuncunun milliyeti ${natName} değil.` };
+      return {
+        isValid: false,
+        code: "PLAYER_NOT_NATIONALITY",
+        params: { player: playerName, nationality: natName },
+        reason: `${playerName} does not represent ${natName}.`,
+      };
     }
 
-    if (criteria.positionCategory && player.positionCategory !== criteria.positionCategory) {
-      const posName = criteria.positionLabel || criteria.positionCategory;
-      return { isValid: false, reason: `Oyuncunun mevkisi ${posName} değil.` };
-    }
-
+    // 5. Trophy / Achievement check
     if (criteria.trophyId) {
       const trophies = player.trophiesWon || [];
       if (!trophies.includes(criteria.trophyId)) {
-        return { isValid: false, reason: `Oyuncu ${criteria.trophyId} kupasını kazanmadı.` };
+        return {
+          isValid: false,
+          code: "PLAYER_NOT_TROPHY",
+          params: { player: playerName, trophy: criteria.trophyId },
+          reason: `${playerName} has not won the ${criteria.trophyId}.`,
+        };
       }
     }
 
-    return { isValid: true };
+    return {
+      isValid: true,
+      code: "MOVE_VALID",
+      params: { player: playerName },
+    };
   }
 
   private toSummary(p: Player): PlayerIntersectionSummary {

@@ -1,0 +1,93 @@
+{
+  "nav": {
+    "games": "Giochi",
+    "squadBuilder": "Crea Formazione",
+    "collection": "Collezione",
+    "playNow": "Gioca Ora",
+    "home": "Home"
+  },
+  "footer": {
+    "tagline": "L'Universo dei Minigiochi di Calcio. Oltre 50.000 veri calciatori, griglie tattiche e trivia mondiale.",
+    "allRightsReserved": "Tutti i diritti riservati."
+  },
+  "difficulty": {
+    "easy": "Facile",
+    "medium": "Medio",
+    "hard": "Difficile",
+    "expert": "Esperto"
+  },
+  "mode": {
+    "singlePlayer": "Giocatore Singolo",
+    "daily": "Sfida del Giorno",
+    "multiplayer": "Multigiocatore",
+    "timeAttack": "Contro il Tempo"
+  },
+  "game": {
+    "ticTacToe": {
+      "title": "Tris Calcio (Tic-Tac-Toe)",
+      "subtitle": "Trivia Tattico su Griglia 3x3",
+      "description": "Completa la griglia 3x3 selezionando calciatori che soddisfano i criteri di intersezione.",
+      "dailyTitle": "Griglia del Giorno — {date}",
+      "boardTitle": "Tabellone {difficulty} — {row} × {col}",
+      "instructions": "Clicca su una casella per scegliere un calciatore che soddisfi entrambi i criteri incrociati. Allineane 3 per ottenere punti bonus!",
+      "mustSatisfyBoth": "Deve soddisfare entrambi i criteri:",
+      "generatingBoard": "Generazione del tabellone con soluzione dai dati reali...",
+      "actions": {
+        "newBoard": "Nuovo Tabellone",
+        "restart": "Ricomincia",
+        "cancelSelection": "Annulla Selezione",
+        "requestClue": "Chiedi Indizio ({remaining} rimasti)",
+        "dismiss": "Chiudi",
+        "playAgain": "Gioca Ancora",
+        "shareResult": "Condividi Risultato",
+        "select": "Seleziona →"
+      },
+      "stats": {
+        "score": "Punteggio",
+        "streak": "Serie",
+        "accuracy": "Precisione",
+        "solved": "Risolti",
+        "attempts": "Tentativi",
+        "lines": "Linee"
+      },
+      "clue": {
+        "title": "Indizio Livello {level}:",
+        "fallback": "Pensa a calciatori che hanno giocato per il {row} e soddisfano {col}."
+      },
+      "search": {
+        "title": "Seleziona Calciatore",
+        "placeholder": "Digita il nome del calciatore (es. Messi, Ronaldo, Zidane, Benzema)...",
+        "clear": "Cancella ricerca",
+        "emptyTitle": "Cerca tra oltre 50.000 calciatori reali",
+        "emptySubtitle": "Digita il nome di un giocatore per verificare se soddisfa entrambi i criteri.",
+        "noResultsTitle": "Nessun calciatore trovato per \"{query}\"",
+        "noResultsSubtitle": "Controlla l'ortografia o prova a cercare per cognome.",
+        "keyboardNavigate": "Usa ↑ ↓",
+        "keyboardSelect": "Invio per selezionare",
+        "keyboardExit": "Esc per uscire"
+      },
+      "completion": {
+        "title": "Tabellone Completato!",
+        "subtitle": "Conoscenza calcistica e tattica impeccabile!",
+        "congratulations": "Hai completato con successo l'intera griglia 3x3.",
+        "finalScore": "Punteggio Finale",
+        "perfectScore": "Bonus Punteggio Perfetto!",
+        "copiedToClipboard": "Risultato copiato negli appunti!"
+      },
+      "validation": {
+        "moveValid": "Fantastico! {player} è perfetto!",
+        "playerNotSelected": "Nessun calciatore selezionato.",
+        "playerNotFound": "Calciatore non trovato nel database.",
+        "playerNotAtClub": "{player} non ha giocato per il {club}.",
+        "playerNotNationality": "{player} non rappresenta {nationality}.",
+        "playerNotInCompetition": "{player} non ha mai giocato in {competition}.",
+        "playerNotTrophy": "{player} non ha vinto il trofeo {trophy}.",
+        "cellAlreadyOccupied": "La casella è già occupata da {player}.",
+        "duplicatePlayer": "{player} è già stato inserito nel tabellone. Non puoi usare lo stesso giocatore due volte.",
+        "invalidCoordinates": "Coordinate della casella non valide.",
+        "cellNotFound": "Casella non trovata nel tabellone.",
+        "boardReset": "Tabellone azzerato. Scegli una casella per iniziare a giocare!"
+      }
+    }
+  }
+}

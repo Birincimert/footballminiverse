@@ -92,7 +92,7 @@ function createEmpty3x3Grid(): GridCell[][] {
   const colCriteria = [
     { id: "col-0", type: "NATIONALITY" as const, label: "Brazil", value: "Brazil" },
     { id: "col-1", type: "NATIONALITY" as const, label: "France", value: "France" },
-    { id: "col-2", type: "POSITION" as const, label: "Forward", value: "Forward" },
+    { id: "col-2", type: "CLUB" as const, label: "Chelsea FC", value: "chelsea-fc" },
   ];
 
   const grid: GridCell[][] = [];
