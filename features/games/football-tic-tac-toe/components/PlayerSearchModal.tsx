@@ -3,8 +3,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import type { CandidatePlayerDto, CellCriterion } from "../domain/types";
 import { ClubCrest, CompetitionBadge, CountryFlag, PlayerAvatar } from "../../../../components/football";
-import { CURATED_FALLBACK_PLAYERS } from "../../../football-data/infrastructure/persistence/curated-fallback-data";
-import { calculatePlayerMatchRank } from "../../../football-data/infrastructure/search/text-normalizer";
 import { useTranslation } from "@/lib/i18n";
 
 interface PlayerSearchModalProps {
@@ -130,50 +128,8 @@ export function PlayerSearchModal({
         }
       } catch (err: unknown) {
         if ((err as Error)?.name !== "AbortError" && isCurrent) {
-          // Deterministic ranking search on curated fallback data
-          const rankedFallback: Array<{
-            player: (typeof CURATED_FALLBACK_PLAYERS)[number];
-            rank: number;
-            score: number;
-          }> = [];
-
-          for (const p of CURATED_FALLBACK_PLAYERS) {
-            const match = calculatePlayerMatchRank(p, trimmedQuery);
-            if (match) {
-              rankedFallback.push({ player: p, rank: match.rank, score: match.score });
-            }
-          }
-
-          rankedFallback.sort((a, b) => {
-            if (a.rank !== b.rank) return a.rank - b.rank;
-            if (a.score !== b.score) return b.score - a.score;
-            const mvA = a.player.marketValueEur || 0;
-            const mvB = b.player.marketValueEur || 0;
-            if (mvB !== mvA) return mvB - mvA;
-            return a.player.displayName.localeCompare(b.player.displayName);
-          });
-
-          const localMatches = rankedFallback.slice(0, 15).map((m) => m.player);
-
-          setCandidates(
-            localMatches.map((p) => ({
-              id: p.id,
-              fullName: p.fullName,
-              displayName: p.displayName,
-              slug: p.slug,
-              avatarUrl: p.avatarUrl,
-              avatarInitial: (p.displayName || "FB").slice(0, 2).toUpperCase(),
-              nationality: {
-                id: p.nationality?.id || p.nationalityId || "unknown",
-                name: p.nationality?.name || "International",
-                code: p.nationality?.code || "GL",
-                flagEmoji: p.nationality?.flagEmoji || "🌐",
-              },
-              positionCategory: p.positionCategory,
-              specificPosition: p.specificPosition || p.positionCategory,
-              clubsPlayedFor: p.clubHistory?.map((ch) => ch.clubId) || [],
-            }))
-          );
+          console.error("Player search failed:", err);
+          setCandidates([]);
         }
       } finally {
         if (isCurrent) setIsLoading(false);

@@ -19,8 +19,8 @@ const searchSchema = z.object({
 });
 
 export async function GET(req: NextRequest) {
-  // 1. Rate Limiting Check (600 req/min for player search to support fast typing)
-  const rateLimit = await checkRateLimit(req, "players:search", 600, 60000);
+  // 1. Rate Limiting Check (5000 req/min for instant unblocked player search)
+  const rateLimit = await checkRateLimit(req, "players:search", 5000, 60000);
   if (!rateLimit.isAllowed) {
     return apiError(
       new Error("Rate limit exceeded"),
