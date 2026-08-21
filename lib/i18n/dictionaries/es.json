@@ -163,6 +163,7 @@
         "playerNotAtClub": "{player} no jugó en {club}.",
         "playerNotNationality": "{player} no representa a {nationality}.",
         "playerNotInCompetition": "{player} nunca ha jugado en {competition}.",
+        "playerNotWonCompetition": "{player} nunca ha ganado {competition}.",
         "playerNotTrophy": "{player} no ha ganado el trofeo {trophy}.",
         "cellAlreadyOccupied": "La casilla ya está ocupada por {player}.",
         "duplicatePlayer": "{player} ya está en el tablero. No puedes usar al mismo jugador dos veces.",

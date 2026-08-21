@@ -291,6 +291,79 @@ export class InMemoryPlayerRepository implements IPlayerRepository {
     );
   }
 
+  async getPlayerHonors(playerId: string) {
+    const player = this.players.find((p) => p.id === playerId);
+    if (!player || !player.trophiesWon) return [];
+    return player.trophiesWon.map((compId) => ({
+      id: `honor_${player.id}_${compId}`,
+      playerId: player.id,
+      competitionId: compId,
+      season: 2023,
+      honorType: "WINNER",
+      source: "IN_MEMORY",
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    }));
+  }
+
+  async hasPlayerWonCompetition(playerId: string, competitionId: string): Promise<boolean> {
+    const player = this.players.find((p) => p.id === playerId);
+    if (!player || !player.trophiesWon) return false;
+    return player.trophiesWon.includes(competitionId);
+  }
+
+  async getPlayersWhoWonCompetition(competitionId: string, limit: number = 20): Promise<Player[]> {
+    const boundedLimit = Math.min(limit, 50);
+    const matched = this.players.filter((p) => p.trophiesWon?.includes(competitionId));
+    return matched.slice(0, boundedLimit);
+  }
+
+  async getPlayersByClubAndWonCompetition(
+    clubId: string,
+    competitionId: string,
+    limit: number = 20
+  ): Promise<Player[]> {
+    const boundedLimit = Math.min(limit, 50);
+    const matched = this.players.filter((p) => {
+      const clubs = p.clubHistory?.map((ch) => ch.clubId) || [];
+      const hasClub = clubs.includes(clubId) || p.currentClubId === clubId;
+      const hasWon = p.trophiesWon?.includes(competitionId);
+      return hasClub && hasWon;
+    });
+    return matched.slice(0, boundedLimit);
+  }
+
+  async getPlayersByNationalityAndWonCompetition(
+    nationalityId: string,
+    competitionId: string,
+    limit: number = 20
+  ): Promise<Player[]> {
+    const boundedLimit = Math.min(limit, 50);
+    const normalizedNat = nationalityId.toLowerCase();
+    const matched = this.players.filter((p) => {
+      const natMatch =
+        p.nationalityId?.toLowerCase() === normalizedNat ||
+        p.nationality?.name?.toLowerCase() === normalizedNat ||
+        p.nationality?.code?.toLowerCase() === normalizedNat;
+      const hasWon = p.trophiesWon?.includes(competitionId);
+      return natMatch && hasWon;
+    });
+    return matched.slice(0, boundedLimit);
+  }
+
+  async getPlayersByBothWonCompetitions(
+    competitionIdA: string,
+    competitionIdB: string,
+    limit: number = 20
+  ): Promise<Player[]> {
+    const boundedLimit = Math.min(limit, 50);
+    const matched = this.players.filter((p) => {
+      const trophies = p.trophiesWon || [];
+      return trophies.includes(competitionIdA) && trophies.includes(competitionIdB);
+    });
+    return matched.slice(0, boundedLimit);
+  }
+
   async getAll(limit: number = 50, offset: number = 0): Promise<Player[]> {
     const boundedLimit = Math.min(limit, 50);
     return this.players.slice(offset, offset + boundedLimit);

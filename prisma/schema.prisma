@@ -64,6 +64,7 @@ model Competition {
   clubs       Club[]
   games       Game[]
   appearances Appearance[]
+  playerHonors PlayerHonor[]
 
   @@index([countryId])
   @@map("competitions")
@@ -96,6 +97,7 @@ model Club {
   clubGames           ClubGame[]
   gameEvents          GameEvent[]
   gameLineups         GameLineup[]
+  playerHonors        PlayerHonor[]
 
   @@index([countryId])
   @@index([domesticCompetitionId])
@@ -135,12 +137,37 @@ model Player {
   appearances           Appearance[]
   gameEvents            GameEvent[]
   gameLineups           GameLineup[]
+  honors                PlayerHonor[]
 
   @@index([nationalityId])
   @@index([positionCategory])
   @@index([displayName])
   @@index([fullName])
   @@map("players")
+}
+
+model PlayerHonor {
+  id             String   @id @default(uuid())
+  playerId       String
+  competitionId  String
+  season         Int
+  clubId         String?
+  nationalTeamId String?
+  honorType      String   @default("WINNER")
+  source         String   @default("DERIVED_MATCH_DATA")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  player      Player      @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  competition Competition @relation(fields: [competitionId], references: [id], onDelete: Cascade)
+  club        Club?       @relation(fields: [clubId], references: [id], onDelete: SetNull)
+
+  @@unique([playerId, competitionId, season, honorType])
+  @@index([playerId])
+  @@index([competitionId])
+  @@index([clubId])
+  @@index([honorType])
+  @@map("player_honors")
 }
 
 model PlayerClub {

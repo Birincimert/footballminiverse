@@ -18,8 +18,10 @@ export interface CellMatchCriteria {
   nationalityCode?: string;
   competitionId?: string;
   competitionLabel?: string;
+  competitionRequirement?: "PLAYED" | "WINNER";
   competitionIdB?: string;
   competitionLabelB?: string;
+  competitionRequirementB?: "PLAYED" | "WINNER";
   trophyId?: string;
 }
 
@@ -106,6 +108,19 @@ export class TicTacToeQueryService {
   }
 
   /**
+   * Finds players who played for a club and won a specific competition/trophy.
+   */
+  async findPlayersByClubAndWonCompetition(
+    clubId: string,
+    competitionId: string,
+    limit: number = 20
+  ): Promise<PlayerIntersectionSummary[]> {
+    if (!clubId || !competitionId) return [];
+    const players = await this.playerRepo.getPlayersByClubAndWonCompetition(clubId, competitionId, limit);
+    return players.map((p) => this.toSummary(p));
+  }
+
+  /**
    * Finds players with a specific nationality who played in a specific competition/league.
    */
   async findPlayersByNationalityAndCompetition(
@@ -115,6 +130,23 @@ export class TicTacToeQueryService {
   ): Promise<PlayerIntersectionSummary[]> {
     if (!nationalityId || !competitionId) return [];
     const players = await this.playerRepo.getPlayersByNationalityAndCompetition(
+      nationalityId,
+      competitionId,
+      limit
+    );
+    return players.map((p) => this.toSummary(p));
+  }
+
+  /**
+   * Finds players with a specific nationality who won a specific competition/trophy.
+   */
+  async findPlayersByNationalityAndWonCompetition(
+    nationalityId: string,
+    competitionId: string,
+    limit: number = 20
+  ): Promise<PlayerIntersectionSummary[]> {
+    if (!nationalityId || !competitionId) return [];
+    const players = await this.playerRepo.getPlayersByNationalityAndWonCompetition(
       nationalityId,
       competitionId,
       limit
@@ -136,6 +168,35 @@ export class TicTacToeQueryService {
       competitionIdB,
       limit
     );
+    return players.map((p) => this.toSummary(p));
+  }
+
+  /**
+   * Finds players who won two distinct competitions/trophies.
+   */
+  async findPlayersByBothWonCompetitions(
+    competitionIdA: string,
+    competitionIdB: string,
+    limit: number = 20
+  ): Promise<PlayerIntersectionSummary[]> {
+    if (!competitionIdA || !competitionIdB) return [];
+    const players = await this.playerRepo.getPlayersByBothWonCompetitions(
+      competitionIdA,
+      competitionIdB,
+      limit
+    );
+    return players.map((p) => this.toSummary(p));
+  }
+
+  /**
+   * Finds players who won a specific competition/trophy.
+   */
+  async findPlayersWhoWonCompetition(
+    competitionId: string,
+    limit: number = 20
+  ): Promise<PlayerIntersectionSummary[]> {
+    if (!competitionId) return [];
+    const players = await this.playerRepo.getPlayersWhoWonCompetition(competitionId, limit);
     return players.map((p) => this.toSummary(p));
   }
 
@@ -205,45 +266,71 @@ export class TicTacToeQueryService {
       };
     }
 
-    // 3. Competition / League check (first competition)
+    // 3. Competition / Trophy check (first competition)
     if (criteria.competitionId) {
-      let playedInLeague = compIds.has(criteria.competitionId);
-      if (!playedInLeague) {
-        playedInLeague = await this.playerRepo.hasPlayedInCompetition(
-          playerId,
-          criteria.competitionId
-        );
-      }
+      const compName = criteria.competitionLabel || criteria.competitionId;
 
-      if (!playedInLeague) {
-        const compName = criteria.competitionLabel || criteria.competitionId;
-        return {
-          isValid: false,
-          code: "PLAYER_NOT_IN_COMPETITION",
-          params: { player: playerName, competition: compName },
-          reason: `${playerName} never played in ${compName}.`,
-        };
+      if (criteria.competitionRequirement === "WINNER") {
+        const hasWon = await this.playerRepo.hasPlayerWonCompetition(playerId, criteria.competitionId);
+        if (!hasWon) {
+          return {
+            isValid: false,
+            code: "PLAYER_NOT_WON_COMPETITION",
+            params: { player: playerName, competition: compName },
+            reason: `${playerName} never won ${compName}.`,
+          };
+        }
+      } else {
+        let playedInLeague = compIds.has(criteria.competitionId);
+        if (!playedInLeague) {
+          playedInLeague = await this.playerRepo.hasPlayedInCompetition(
+            playerId,
+            criteria.competitionId
+          );
+        }
+
+        if (!playedInLeague) {
+          return {
+            isValid: false,
+            code: "PLAYER_NOT_IN_COMPETITION",
+            params: { player: playerName, competition: compName },
+            reason: `${playerName} never played in ${compName}.`,
+          };
+        }
       }
     }
 
-    // 3b. Competition / League check (second competition for Competition x Competition cells)
+    // 3b. Competition / Trophy check (second competition for Competition x Competition cells)
     if (criteria.competitionIdB) {
-      let playedInLeagueB = compIds.has(criteria.competitionIdB);
-      if (!playedInLeagueB) {
-        playedInLeagueB = await this.playerRepo.hasPlayedInCompetition(
-          playerId,
-          criteria.competitionIdB
-        );
-      }
+      const compName = criteria.competitionLabelB || criteria.competitionIdB;
 
-      if (!playedInLeagueB) {
-        const compName = criteria.competitionLabelB || criteria.competitionIdB;
-        return {
-          isValid: false,
-          code: "PLAYER_NOT_IN_COMPETITION",
-          params: { player: playerName, competition: compName },
-          reason: `${playerName} never played in ${compName}.`,
-        };
+      if (criteria.competitionRequirementB === "WINNER") {
+        const hasWon = await this.playerRepo.hasPlayerWonCompetition(playerId, criteria.competitionIdB);
+        if (!hasWon) {
+          return {
+            isValid: false,
+            code: "PLAYER_NOT_WON_COMPETITION",
+            params: { player: playerName, competition: compName },
+            reason: `${playerName} never won ${compName}.`,
+          };
+        }
+      } else {
+        let playedInLeagueB = compIds.has(criteria.competitionIdB);
+        if (!playedInLeagueB) {
+          playedInLeagueB = await this.playerRepo.hasPlayedInCompetition(
+            playerId,
+            criteria.competitionIdB
+          );
+        }
+
+        if (!playedInLeagueB) {
+          return {
+            isValid: false,
+            code: "PLAYER_NOT_IN_COMPETITION",
+            params: { player: playerName, competition: compName },
+            reason: `${playerName} never played in ${compName}.`,
+          };
+        }
       }
     }
 

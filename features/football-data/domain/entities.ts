@@ -131,6 +131,21 @@ export interface PlayerNationalTeamHistory {
   updatedAt: Date;
 }
 
+export interface PlayerHonor {
+  id: string;
+  playerId: string;
+  competitionId: string;
+  season: number;
+  clubId?: string | null;
+  nationalTeamId?: string | null;
+  honorType: string;
+  source: string;
+  competition?: Competition;
+  club?: Club | null;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
 export interface Transfer {
   id: string;
   playerId: string;

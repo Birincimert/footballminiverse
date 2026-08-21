@@ -163,6 +163,7 @@
         "playerNotAtClub": "{player} did not play for {club}.",
         "playerNotNationality": "{player} does not represent {nationality}.",
         "playerNotInCompetition": "{player} never played in {competition}.",
+        "playerNotWonCompetition": "{player} never won {competition}.",
         "playerNotTrophy": "{player} has not won the {trophy}.",
         "cellAlreadyOccupied": "Cell is already claimed by {player}.",
         "duplicatePlayer": "{player} is already placed on the board. You cannot use the same player twice.",

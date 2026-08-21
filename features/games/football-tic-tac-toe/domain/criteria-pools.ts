@@ -108,12 +108,12 @@ export const DOMESTIC_LEAGUE_CRITERIA: CellCriterion[] = [
 // 6. CONTINENTAL & INTERNATIONAL COMPETITIONS (Allowed across all difficulty tiers)
 // ==========================================
 export const CONTINENTAL_COMPETITION_CRITERIA: CellCriterion[] = [
-  { id: "comp-champions-league", type: "COMPETITION", label: "Champions League", value: "CL", badgeIcon: "⭐", metadata: { competitionType: "CONTINENTAL_CUP" } },
-  { id: "comp-europa-league", type: "COMPETITION", label: "Europa League", value: "EL", badgeIcon: "🏆", metadata: { competitionType: "CONTINENTAL_CUP" } },
-  { id: "comp-conference-league", type: "COMPETITION", label: "Conference League", value: "UCOL", badgeIcon: "🛡️", metadata: { competitionType: "CONTINENTAL_CUP" } },
-  { id: "comp-world-cup", type: "COMPETITION", label: "World Cup", value: "FIWC", badgeIcon: "🌍", metadata: { competitionType: "INTERNATIONAL_CUP" } },
-  { id: "comp-uefa-euro", type: "COMPETITION", label: "UEFA Euro", value: "EURO", badgeIcon: "🇪🇺", metadata: { competitionType: "INTERNATIONAL_CUP" } },
-  { id: "comp-copa-america", type: "COMPETITION", label: "Copa América", value: "COPA", badgeIcon: "🌎", metadata: { competitionType: "INTERNATIONAL_CUP" } },
+  { id: "comp-champions-league", type: "COMPETITION", label: "Champions League Winner", value: "CL", badgeIcon: "⭐", metadata: { competitionType: "CONTINENTAL_CUP", honorRequirement: "WINNER" } },
+  { id: "comp-europa-league", type: "COMPETITION", label: "Europa League Winner", value: "EL", badgeIcon: "🏆", metadata: { competitionType: "CONTINENTAL_CUP", honorRequirement: "WINNER" } },
+  { id: "comp-conference-league", type: "COMPETITION", label: "Conference League Winner", value: "UCOL", badgeIcon: "🛡️", metadata: { competitionType: "CONTINENTAL_CUP", honorRequirement: "WINNER" } },
+  { id: "comp-world-cup", type: "COMPETITION", label: "World Cup Winner", value: "FIWC", badgeIcon: "🌍", metadata: { competitionType: "INTERNATIONAL_CUP", honorRequirement: "WINNER" } },
+  { id: "comp-uefa-euro", type: "COMPETITION", label: "UEFA Euro Winner", value: "EURO", badgeIcon: "🇪🇺", metadata: { competitionType: "INTERNATIONAL_CUP", honorRequirement: "WINNER" } },
+  { id: "comp-copa-america", type: "COMPETITION", label: "Copa América Winner", value: "COPA", badgeIcon: "🌎", metadata: { competitionType: "INTERNATIONAL_CUP", honorRequirement: "WINNER" } },
 ];
 
 /**

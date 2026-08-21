@@ -40,6 +40,7 @@ function resolveValidationMessage(
     PLAYER_NOT_AT_CLUB: "game.ticTacToe.validation.playerNotAtClub",
     PLAYER_NOT_NATIONALITY: "game.ticTacToe.validation.playerNotNationality",
     PLAYER_NOT_IN_COMPETITION: "game.ticTacToe.validation.playerNotInCompetition",
+    PLAYER_NOT_WON_COMPETITION: "game.ticTacToe.validation.playerNotWonCompetition",
     PLAYER_NOT_TROPHY: "game.ticTacToe.validation.playerNotTrophy",
     CELL_ALREADY_OCCUPIED: "game.ticTacToe.validation.cellAlreadyOccupied",
     DUPLICATE_PLAYER: "game.ticTacToe.validation.duplicatePlayer",

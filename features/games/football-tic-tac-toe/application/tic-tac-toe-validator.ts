@@ -222,9 +222,11 @@ export class TicTacToeValidator
         if (!res.competitionId) {
           res.competitionId = c.value;
           res.competitionLabel = c.label;
+          res.competitionRequirement = (c.metadata?.honorRequirement as "PLAYED" | "WINNER") || "PLAYED";
         } else {
           res.competitionIdB = c.value;
           res.competitionLabelB = c.label;
+          res.competitionRequirementB = (c.metadata?.honorRequirement as "PLAYED" | "WINNER") || "PLAYED";
         }
       }
     };

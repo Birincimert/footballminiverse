@@ -15,6 +15,7 @@ import type {
   NationalTeam,
   Player,
   PlayerClubHistory,
+  PlayerHonor,
   PlayerNationalTeamHistory,
   PlayerValuation,
   Transfer,
@@ -71,6 +72,12 @@ export interface IPlayerRepository {
   getPlayersByNationalityAndCompetition(nationalityId: string, competitionId: string, limit?: number): Promise<Player[]>;
   getPlayersByBothCompetitions(competitionIdA: string, competitionIdB: string, limit?: number): Promise<Player[]>;
   hasPlayedInCompetition(playerId: string, competitionId: string): Promise<boolean>;
+  getPlayerHonors(playerId: string): Promise<PlayerHonor[]>;
+  hasPlayerWonCompetition(playerId: string, competitionId: string): Promise<boolean>;
+  getPlayersWhoWonCompetition(competitionId: string, limit?: number): Promise<Player[]>;
+  getPlayersByClubAndWonCompetition(clubId: string, competitionId: string, limit?: number): Promise<Player[]>;
+  getPlayersByNationalityAndWonCompetition(nationalityId: string, competitionId: string, limit?: number): Promise<Player[]>;
+  getPlayersByBothWonCompetitions(competitionIdA: string, competitionIdB: string, limit?: number): Promise<Player[]>;
   getAll(limit?: number, offset?: number): Promise<Player[]>;
   count(): Promise<number>;
 }

@@ -16,6 +16,7 @@ import {
 import type {
   Player,
   PlayerClubHistory,
+  PlayerHonor,
   PlayerNationalTeamHistory,
   Transfer,
 } from "../../domain/entities";
@@ -880,5 +881,294 @@ export class PlayerRelationshipRepository {
     } catch {
       return false;
     }
+  }
+
+  async getPlayerHonors(playerId: string): Promise<PlayerHonor[]> {
+    try {
+      const records = await this.db.playerHonor.findMany({
+        where: { playerId },
+        include: {
+          competition: true,
+          club: true,
+        },
+        orderBy: { season: "desc" },
+      });
+
+      return records.map((r) => ({
+        id: r.id,
+        playerId: r.playerId,
+        competitionId: r.competitionId,
+        season: r.season,
+        clubId: r.clubId,
+        nationalTeamId: r.nationalTeamId,
+        honorType: r.honorType,
+        source: r.source,
+        competition: r.competition
+          ? {
+              id: r.competition.id,
+              name: r.competition.name,
+              code: r.competition.code,
+              subType: r.competition.subType,
+              type: r.competition.type,
+              countryId: r.competition.countryId,
+              countryName: r.competition.countryName,
+              domesticLeagueCode: r.competition.domesticLeagueCode,
+              confederation: r.competition.confederation,
+              isMajorNationalLeague: r.competition.isMajorNationalLeague,
+              url: r.competition.url,
+              createdAt: r.competition.createdAt,
+              updatedAt: r.competition.updatedAt,
+            }
+          : undefined,
+        club: r.club
+          ? {
+              id: r.club.id,
+              name: r.club.name,
+              shortName: r.club.shortName,
+              countryId: r.club.countryId,
+              domesticCompetitionId: r.club.domesticCompetitionId,
+              logoUrl: r.club.logoUrl,
+              foundedYear: r.club.foundedYear,
+              stadium: r.club.stadium,
+              stadiumSeats: r.club.stadiumSeats,
+              totalMarketValue: r.club.totalMarketValue,
+              squadSize: r.club.squadSize,
+              primaryColor: r.club.primaryColor,
+              isStub: r.club.isStub,
+              createdAt: r.club.createdAt,
+              updatedAt: r.club.updatedAt,
+            }
+          : undefined,
+        createdAt: r.createdAt,
+        updatedAt: r.updatedAt,
+      }));
+    } catch {
+      return [];
+    }
+  }
+
+  async hasPlayerWonCompetition(playerId: string, competitionId: string): Promise<boolean> {
+    try {
+      const normalizedComp =
+        competitionId === "CLQ" ? "CL" :
+        competitionId === "ELQ" ? "EL" :
+        competitionId === "ECLQ" ? "UCOL" :
+        competitionId;
+
+      const record = await this.db.playerHonor.findFirst({
+        where: {
+          playerId,
+          competitionId: normalizedComp,
+          honorType: "WINNER",
+        },
+        select: { id: true },
+      });
+      return record != null;
+    } catch {
+      return false;
+    }
+  }
+
+  async getPlayersWhoWonCompetition(competitionId: string, limit: number = 20): Promise<Player[]> {
+    try {
+      const boundedLimit = Math.min(limit, 50);
+      const normalizedComp =
+        competitionId === "CLQ" ? "CL" :
+        competitionId === "ELQ" ? "EL" :
+        competitionId === "ECLQ" ? "UCOL" :
+        competitionId;
+
+      const sql = Prisma.sql`
+        SELECT sub.* FROM (
+          SELECT DISTINCT ON (p.id)
+                 p.id, p.slug, p."firstName", p."lastName", p."fullName", p."displayName", p."knownAs",
+                 p."dateOfBirth", p."countryOfBirth", p."cityOfBirth", p."nationalityId", p."heightCm",
+                 p."preferredFoot", p."positionCategory", p."specificPosition", p."avatarUrl",
+                 p."currentClubId", p."marketValueEur", p."highestMarketValueEur", p."isRetired", p."trophiesWon",
+                 p."createdAt", p."updatedAt",
+                 c.id as "c_id", c.name as "c_name", c.code as "c_code", c."flagEmoji" as "c_flagEmoji", c.continent as "c_continent"
+          FROM players p
+          JOIN player_honors ph ON ph."playerId" = p.id
+          LEFT JOIN countries c ON p."nationalityId" = c.id
+          WHERE ph."competitionId" = ${normalizedComp}
+            AND ph."honorType" = 'WINNER'
+          ORDER BY p.id, p."marketValueEur" DESC NULLS LAST
+        ) sub
+        ORDER BY sub."marketValueEur" DESC NULLS LAST, sub."displayName" ASC
+        LIMIT ${boundedLimit};
+      `;
+
+      const rows = (await this.db.$queryRaw(sql)) as RawPlayerRow[];
+      return rows.map((r) => this.mapRawRowToPlayer(r));
+    } catch {
+      return [];
+    }
+  }
+
+  async getPlayersByClubAndWonCompetition(
+    clubId: string,
+    competitionId: string,
+    limit: number = 20
+  ): Promise<Player[]> {
+    try {
+      const boundedLimit = Math.min(limit, 50);
+      const normalizedComp =
+        competitionId === "CLQ" ? "CL" :
+        competitionId === "ELQ" ? "EL" :
+        competitionId === "ECLQ" ? "UCOL" :
+        competitionId;
+
+      const sql = Prisma.sql`
+        SELECT sub.* FROM (
+          SELECT DISTINCT ON (p.id)
+                 p.id, p.slug, p."firstName", p."lastName", p."fullName", p."displayName", p."knownAs",
+                 p."dateOfBirth", p."countryOfBirth", p."cityOfBirth", p."nationalityId", p."heightCm",
+                 p."preferredFoot", p."positionCategory", p."specificPosition", p."avatarUrl",
+                 p."currentClubId", p."marketValueEur", p."highestMarketValueEur", p."isRetired", p."trophiesWon",
+                 p."createdAt", p."updatedAt",
+                 c.id as "c_id", c.name as "c_name", c.code as "c_code", c."flagEmoji" as "c_flagEmoji", c.continent as "c_continent"
+          FROM players p
+          JOIN player_clubs pc ON pc."playerId" = p.id
+          JOIN player_honors ph ON ph."playerId" = p.id
+          LEFT JOIN countries c ON p."nationalityId" = c.id
+          WHERE pc."clubId" = ${clubId}
+            AND ph."competitionId" = ${normalizedComp}
+            AND ph."honorType" = 'WINNER'
+          ORDER BY p.id, p."marketValueEur" DESC NULLS LAST
+        ) sub
+        ORDER BY sub."marketValueEur" DESC NULLS LAST, sub."displayName" ASC
+        LIMIT ${boundedLimit};
+      `;
+
+      const rows = (await this.db.$queryRaw(sql)) as RawPlayerRow[];
+      return rows.map((r) => this.mapRawRowToPlayer(r));
+    } catch {
+      return [];
+    }
+  }
+
+  async getPlayersByNationalityAndWonCompetition(
+    nationalityId: string,
+    competitionId: string,
+    limit: number = 20
+  ): Promise<Player[]> {
+    try {
+      const boundedLimit = Math.min(limit, 50);
+      const normalizedNat = nationalityId.toLowerCase();
+      const normalizedComp =
+        competitionId === "CLQ" ? "CL" :
+        competitionId === "ELQ" ? "EL" :
+        competitionId === "ECLQ" ? "UCOL" :
+        competitionId;
+
+      const sql = Prisma.sql`
+        SELECT sub.* FROM (
+          SELECT DISTINCT ON (p.id)
+                 p.id, p.slug, p."firstName", p."lastName", p."fullName", p."displayName", p."knownAs",
+                 p."dateOfBirth", p."countryOfBirth", p."cityOfBirth", p."nationalityId", p."heightCm",
+                 p."preferredFoot", p."positionCategory", p."specificPosition", p."avatarUrl",
+                 p."currentClubId", p."marketValueEur", p."highestMarketValueEur", p."isRetired", p."trophiesWon",
+                 p."createdAt", p."updatedAt",
+                 c.id as "c_id", c.name as "c_name", c.code as "c_code", c."flagEmoji" as "c_flagEmoji", c.continent as "c_continent"
+          FROM players p
+          JOIN player_honors ph ON ph."playerId" = p.id
+          LEFT JOIN countries c ON p."nationalityId" = c.id
+          WHERE (p."nationalityId" = ${normalizedNat} OR LOWER(c.name) = ${normalizedNat} OR LOWER(c.code) = ${normalizedNat})
+            AND ph."competitionId" = ${normalizedComp}
+            AND ph."honorType" = 'WINNER'
+          ORDER BY p.id, p."marketValueEur" DESC NULLS LAST
+        ) sub
+        ORDER BY sub."marketValueEur" DESC NULLS LAST, sub."displayName" ASC
+        LIMIT ${boundedLimit};
+      `;
+
+      const rows = (await this.db.$queryRaw(sql)) as RawPlayerRow[];
+      return rows.map((r) => this.mapRawRowToPlayer(r));
+    } catch {
+      return [];
+    }
+  }
+
+  async getPlayersByBothWonCompetitions(
+    competitionIdA: string,
+    competitionIdB: string,
+    limit: number = 20
+  ): Promise<Player[]> {
+    try {
+      const boundedLimit = Math.min(limit, 50);
+      const normalizedCompA =
+        competitionIdA === "CLQ" ? "CL" :
+        competitionIdA === "ELQ" ? "EL" :
+        competitionIdA === "ECLQ" ? "UCOL" :
+        competitionIdA;
+      const normalizedCompB =
+        competitionIdB === "CLQ" ? "CL" :
+        competitionIdB === "ELQ" ? "EL" :
+        competitionIdB === "ECLQ" ? "UCOL" :
+        competitionIdB;
+
+      const sql = Prisma.sql`
+        SELECT sub.* FROM (
+          SELECT DISTINCT ON (p.id)
+                 p.id, p.slug, p."firstName", p."lastName", p."fullName", p."displayName", p."knownAs",
+                 p."dateOfBirth", p."countryOfBirth", p."cityOfBirth", p."nationalityId", p."heightCm",
+                 p."preferredFoot", p."positionCategory", p."specificPosition", p."avatarUrl",
+                 p."currentClubId", p."marketValueEur", p."highestMarketValueEur", p."isRetired", p."trophiesWon",
+                 p."createdAt", p."updatedAt",
+                 c.id as "c_id", c.name as "c_name", c.code as "c_code", c."flagEmoji" as "c_flagEmoji", c.continent as "c_continent"
+          FROM players p
+          JOIN player_honors phA ON phA."playerId" = p.id AND phA."competitionId" = ${normalizedCompA} AND phA."honorType" = 'WINNER'
+          JOIN player_honors phB ON phB."playerId" = p.id AND phB."competitionId" = ${normalizedCompB} AND phB."honorType" = 'WINNER'
+          LEFT JOIN countries c ON p."nationalityId" = c.id
+          ORDER BY p.id, p."marketValueEur" DESC NULLS LAST
+        ) sub
+        ORDER BY sub."marketValueEur" DESC NULLS LAST, sub."displayName" ASC
+        LIMIT ${boundedLimit};
+      `;
+
+      const rows = (await this.db.$queryRaw(sql)) as RawPlayerRow[];
+      return rows.map((r) => this.mapRawRowToPlayer(r));
+    } catch {
+      return [];
+    }
+  }
+
+  private mapRawRowToPlayer(r: RawPlayerRow): Player {
+    return {
+      id: r.id,
+      slug: r.slug,
+      firstName: r.firstName,
+      lastName: r.lastName,
+      fullName: r.fullName,
+      displayName: r.displayName,
+      knownAs: r.knownAs,
+      dateOfBirth: r.dateOfBirth,
+      countryOfBirth: r.countryOfBirth,
+      cityOfBirth: r.cityOfBirth,
+      nationalityId: r.nationalityId,
+      nationality: r.c_id
+        ? {
+            id: r.c_id,
+            name: r.c_name || "Unknown Country",
+            code: r.c_code || "XX",
+            flagEmoji: r.c_flagEmoji || "🌐",
+            continent: r.c_continent || undefined,
+            createdAt: r.createdAt,
+            updatedAt: r.updatedAt,
+          }
+        : undefined,
+      heightCm: r.heightCm,
+      preferredFoot: (r.preferredFoot || "Unknown") as PreferredFoot,
+      positionCategory: (r.positionCategory || "Midfielder") as PositionCategory,
+      specificPosition: r.specificPosition || r.positionCategory,
+      avatarUrl: r.avatarUrl,
+      currentClubId: r.currentClubId,
+      marketValueEur: r.marketValueEur != null ? Number(r.marketValueEur) : null,
+      highestMarketValueEur: r.highestMarketValueEur != null ? Number(r.highestMarketValueEur) : null,
+      isRetired: Boolean(r.isRetired),
+      trophiesWon: r.trophiesWon ?? [],
+      createdAt: r.createdAt,
+      updatedAt: r.updatedAt,
+    };
   }
 }

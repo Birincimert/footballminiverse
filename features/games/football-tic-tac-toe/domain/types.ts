@@ -34,6 +34,7 @@ export interface CellCriterion {
     primaryColor?: string;
     competitionType?: string;
     domesticCompetitionId?: string;
+    honorRequirement?: "PLAYED" | "WINNER";
   };
 }
 
@@ -98,6 +99,7 @@ export type TicTacToeValidationCode =
   | "PLAYER_NOT_AT_CLUB"
   | "PLAYER_NOT_NATIONALITY"
   | "PLAYER_NOT_IN_COMPETITION"
+  | "PLAYER_NOT_WON_COMPETITION"
   | "PLAYER_NOT_TROPHY"
   | "CELL_ALREADY_OCCUPIED"
   | "DUPLICATE_PLAYER"
