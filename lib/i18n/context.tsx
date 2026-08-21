@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState, useMemo, useCallback } from "react";
+import React, { createContext, useContext, useState, useMemo, useCallback, useEffect } from "react";
 import type { Locale, TranslationParams, I18nContextValue } from "./types";
 import { DEFAULT_LOCALE, LOCALE_CONFIGS, SUPPORTED_LOCALES } from "./types";
 import en from "./dictionaries/en.json";
@@ -67,7 +67,26 @@ function getInitialLocale(): Locale {
 }
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(getInitialLocale);
+  const [locale, setLocaleState] = useState<Locale>(DEFAULT_LOCALE);
+
+  // Sync client-side saved/preferred locale on mount to prevent SSR hydration mismatch (error #418)
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem(STORAGE_KEY) as Locale | null;
+      if (stored && SUPPORTED_LOCALES.includes(stored)) {
+        setLocaleState(stored);
+        document.documentElement.lang = stored;
+        return;
+      }
+      const browserLang = navigator.language?.split("-")[0]?.toLowerCase() as Locale;
+      if (SUPPORTED_LOCALES.includes(browserLang)) {
+        setLocaleState(browserLang);
+        document.documentElement.lang = browserLang;
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+  }, []);
 
   const setLocale = useCallback((newLocale: Locale) => {
     if (!SUPPORTED_LOCALES.includes(newLocale)) return;

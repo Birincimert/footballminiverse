@@ -78,7 +78,6 @@ export function PlayerSearchModal({
     let cancelled = false;
     const controller = new AbortController();
 
-    // Show loading immediately before the debounce fires
     setIsLoading(true);
     setSearchError(null);
 
@@ -92,8 +91,7 @@ export function PlayerSearchModal({
         if (cancelled) return;
 
         if (!res.ok) {
-          const errText = await res.text().catch(() => "");
-          throw new Error(`HTTP ${res.status}: ${errText.slice(0, 120)}`);
+          throw new Error("Oyuncu arama servisi geçici olarak yanıt vermedi.");
         }
 
         const json: { data?: unknown; results?: unknown } = await res.json();
@@ -109,10 +107,6 @@ export function PlayerSearchModal({
         if (cancelled) return;
 
         const mapped: CandidatePlayerDto[] = rawList.map((item) => {
-          // IMPORTANT: The API DTO has all fields at the top level.
-          // item.player is a nested full entity kept for backward compat,
-          // but it does NOT have clubHistory → clubsPlayedFor would be empty.
-          // Always read from top-level item fields first.
           const id = (item.id as string) ?? "";
           const displayName =
             (item.displayName as string) ||
@@ -130,9 +124,7 @@ export function PlayerSearchModal({
           const positionCategory = (item.positionCategory as string) || "Midfielder";
           const specificPosition = (item.specificPosition as string) || positionCategory;
 
-          // clubHistory is on the top-level DTO response
           const clubHistory = item.clubHistory as Array<{ clubId: string }> | undefined;
-          // Also check currentClubId as a fallback so at least the current club is present
           const currentClubId = item.currentClubId as string | null | undefined;
           const clubsFromHistory = clubHistory?.map((ch) => ch.clubId) ?? [];
           const clubsPlayedFor =
@@ -163,15 +155,16 @@ export function PlayerSearchModal({
 
         setCandidates(mapped);
         setHighlightedIndex(0);
+        setSearchError(null);
       } catch (err: unknown) {
         if (cancelled || (err as Error)?.name === "AbortError") return;
         console.error("[PlayerSearchModal] fetch error:", err);
-        setSearchError((err as Error)?.message ?? "Search failed");
+        setSearchError((err as Error)?.message ?? "Arama gerçekleştirilemedi");
         setCandidates([]);
       } finally {
         if (!cancelled) setIsLoading(false);
       }
-    }, 300);
+    }, 150);
 
     return () => {
       cancelled = true;
