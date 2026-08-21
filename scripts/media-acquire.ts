@@ -24,12 +24,12 @@ import {
   MediaIdentityMatcher,
   OpenverseSearchProvider,
   SafeMediaDownloader,
-  SharpMediaProcessor,
   StrictLicenseVerifier,
   WikimediaCommonsSearchProvider,
   type AcquisitionReportStats,
   type EntityTarget,
 } from "../features/media";
+import { SharpMediaProcessor } from "../features/media/infrastructure/processor/sharp-media-processor";
 import { db } from "../server/db/client";
 
 interface CliArgs {

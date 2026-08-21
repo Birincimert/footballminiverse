@@ -4,7 +4,7 @@
  * Following docs/handbook/06_UI_SYSTEM.md and Section 9 & 10 of Hardening Spec
  */
 
-import { MediaResolver, mediaResolver } from "../../../media";
+import { MediaResolver, mediaResolver } from "../../../media/application/media-resolver";
 import type { MediaAsset } from "../../domain/entities";
 import type { MediaAssetType, MediaLicenseType } from "../../domain/value-objects";
 

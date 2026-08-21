@@ -8,13 +8,13 @@ import {
   LocalFileAssetStorage,
   MediaAcquisitionService,
   MediaIdentityMatcher,
-  SharpMediaProcessor,
   StrictLicenseVerifier,
   type EntityTarget,
   type IMediaDownloader,
   type IMediaSearchProvider,
   type MediaCandidateItem,
 } from "../../features/media";
+import { SharpMediaProcessor } from "../../features/media/infrastructure/processor/sharp-media-processor";
 
 describe("Multi-Provider Candidate Ranking", () => {
   it("prefers CC0 candidates over PDM candidates when both pass identity matching", async () => {

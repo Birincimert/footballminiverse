@@ -9,13 +9,13 @@ import {
   MediaAcquisitionService,
   MediaIdentityMatcher,
   MediaResolver,
-  SharpMediaProcessor,
   StrictLicenseVerifier,
   type EntityTarget,
   type IMediaDownloader,
   type IMediaSearchProvider,
   type MediaCandidateItem,
 } from "../../features/media";
+import { SharpMediaProcessor } from "../../features/media/infrastructure/processor/sharp-media-processor";
 
 describe("Media Pipeline & Resumability", () => {
   it("prevents path traversal in LocalFileAssetStorage", async () => {

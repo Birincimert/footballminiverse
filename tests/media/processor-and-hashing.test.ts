@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import sharp from "sharp";
-import { SharpMediaProcessor } from "../../features/media";
+import { SharpMediaProcessor } from "../../features/media/infrastructure/processor/sharp-media-processor";
 
 describe("SharpMediaProcessor", () => {
   const processor = new SharpMediaProcessor();

@@ -41,7 +41,6 @@ export { WikimediaCommonsSearchProvider, type WikimediaProviderConfig } from "./
 export { StrictLicenseVerifier } from "./infrastructure/verification/strict-license-verifier";
 export { MediaIdentityMatcher } from "./infrastructure/verification/identity-matcher";
 export { SafeMediaDownloader } from "./infrastructure/downloader/safe-downloader";
-export { SharpMediaProcessor } from "./infrastructure/processor/sharp-media-processor";
 export { LocalFileAssetStorage } from "./infrastructure/storage/local-file-storage";
 export { R2AssetStorage, createAssetStorageFromEnv, type R2StorageConfig } from "./infrastructure/storage/r2-asset-storage";
 export { DualAssetStorage } from "./infrastructure/storage/dual-asset-storage";
