@@ -51,14 +51,9 @@ export function PlayerSearchModal({
   const [highlightedIndex, setHighlightedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Reset all state when modal opens, focus input
+  // Focus input when modal opens
   useEffect(() => {
     if (isOpen) {
-      setSearchQuery("");
-      setCandidates([]);
-      setSearchError(null);
-      setHighlightedIndex(0);
-      setIsLoading(false);
       const timer = setTimeout(() => inputRef.current?.focus(), 50);
       return () => clearTimeout(timer);
     }
@@ -69,20 +64,16 @@ export function PlayerSearchModal({
     const trimmedQuery = searchQuery.trim();
 
     if (!trimmedQuery) {
-      setCandidates([]);
-      setSearchError(null);
-      setIsLoading(false);
       return;
     }
 
     let cancelled = false;
     const controller = new AbortController();
 
-    setIsLoading(true);
-    setSearchError(null);
-
     const timer = setTimeout(async () => {
       if (cancelled) return;
+      setIsLoading(true);
+      setSearchError(null);
 
       try {
         const url = `/api/players/search?q=${encodeURIComponent(trimmedQuery)}&limit=30`;

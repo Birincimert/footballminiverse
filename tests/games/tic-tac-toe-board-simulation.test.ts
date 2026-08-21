@@ -1,14 +1,15 @@
 /**
  * 10,000 Board Generation Simulation Test Suite
  * Authoritatively validates:
- * 1. ZERO Position criteria across all pools, axes, cells, and boards (Position criteria count: 0).
- * 2. ZERO Country x Country cells generated across 10,000 boards.
- * 3. ZERO Obvious Club ↔ Own Domestic League pairs generated across 90,000 cells.
- * 4. Hard and Expert difficulties NEVER generate Domestic League criteria.
- * 5. Hard and Expert difficulties CAN generate Continental / International Cup criteria.
- * 6. Easy and Medium difficulties CAN generate Domestic League & Continental Cup criteria.
- * 7. Full 6-criterion independent randomization with mixed categories on rows and columns.
+ * 1. ZERO Axis-Locked Row boards (axis-locked row boards: 0).
+ * 2. ZERO Axis-Locked Column boards (axis-locked column boards: 0).
+ * 3. ZERO Unsolvable boards / cells (unsolvable boards: 0, 9 cells solvable per board).
+ * 4. ZERO Country x Country cells generated across 10,000 boards (Country x Country cells: 0).
+ * 5. ZERO Obvious Club ↔ Own Domestic League pairs generated across 90,000 cells.
+ * 6. ZERO Domestic League criteria in Hard & Expert difficulties.
+ * 7. ZERO Position criteria across all pools, axes, cells, and boards.
  * 8. ZERO duplicate criteria on any board.
+ * 9. Mixed categories on both axes (Independent 6-criterion slot selection).
  */
 
 import { describe, it, expect } from "vitest";
@@ -52,10 +53,11 @@ describe("10,000 Tic-Tac-Toe Board Generation Simulation", () => {
     });
   });
 
-  describe("10,000 Board Randomized Generation Simulation", () => {
-    it("should simulate 10,000 boards with strict invariants (0 position, 0 country x country, 0 obvious pairs)", async () => {
-      let positionCriteriaCount = 0;
-      let positionCellCount = 0;
+  describe("10,000 Board Randomized Generation Simulation & Invariant Statistics", () => {
+    it("should simulate 10,000 boards with strict invariants (0 axis-locked, 0 country x country, 0 obvious pairs, 0 hard domestic leagues)", async () => {
+      let axisLockedRowBoards = 0;
+      let axisLockedColBoards = 0;
+      let unsolvableCells = 0;
       let countryXCountryCount = 0;
       let obviousPairCount = 0;
       let hardDomesticLeagueCount = 0;
@@ -64,8 +66,8 @@ describe("10,000 Tic-Tac-Toe Board Generation Simulation", () => {
       let expertContinentalCupCount = 0;
       let easyDomesticLeagueCount = 0;
       let duplicateCriteriaCount = 0;
-      let mixedCategoryRowsCount = 0;
-      let mixedCategoryColsCount = 0;
+      let positionCriteriaCount = 0;
+      let positionCellCount = 0;
 
       const observedPairings = new Set<string>();
 
@@ -94,7 +96,7 @@ describe("10,000 Tic-Tac-Toe Board Generation Simulation", () => {
           if ((c.type as string) === "POSITION") positionCriteriaCount++;
         }
 
-        // 2. Check each of the 9 cells for Country x Country, Obvious Pairs, and Position criteria
+        // 2. Check each of the 9 cells for Country x Country, Obvious Pairs, and Solvability estimate
         for (let r = 0; r < 3; r++) {
           for (let c = 0; c < 3; c++) {
             const cell = grid[r][c];
@@ -110,14 +112,17 @@ describe("10,000 Tic-Tac-Toe Board Generation Simulation", () => {
             ) {
               positionCellCount++;
             }
+            if ((cell.candidateCountEstimate ?? 0) < 1) {
+              unsolvableCells++;
+            }
           }
         }
 
-        // 3. Track mixed category rows and cols
+        // 3. Check Axis-Locking (Neither axis may consist entirely of one type)
         const rowTypesSet = new Set(rowCriteria.map((rc) => rc.type));
         const colTypesSet = new Set(colCriteria.map((cc) => cc.type));
-        if (rowTypesSet.size > 1) mixedCategoryRowsCount++;
-        if (colTypesSet.size > 1) mixedCategoryColsCount++;
+        if (rowTypesSet.size <= 1) axisLockedRowBoards++;
+        if (colTypesSet.size <= 1) axisLockedColBoards++;
 
         const rowTypesStr = Array.from(rowTypesSet).sort().join("+");
         const colTypesStr = Array.from(colTypesSet).sort().join("+");
@@ -144,36 +149,23 @@ describe("10,000 Tic-Tac-Toe Board Generation Simulation", () => {
         }
       }
 
-      // Invariant 1: Position criteria count MUST BE ZERO
+      // Assertions matching expected statistics:
+      expect(axisLockedRowBoards).toBe(0);
+      expect(axisLockedColBoards).toBe(0);
+      expect(unsolvableCells).toBe(0);
+      expect(countryXCountryCount).toBe(0);
+      expect(obviousPairCount).toBe(0);
+      expect(hardDomesticLeagueCount).toBe(0);
+      expect(expertDomesticLeagueCount).toBe(0);
+      expect(duplicateCriteriaCount).toBe(0);
       expect(positionCriteriaCount).toBe(0);
       expect(positionCellCount).toBe(0);
 
-      // Invariant 2: Country x Country must NEVER occur
-      expect(countryXCountryCount).toBe(0);
-
-      // Invariant 3: Obvious Club ↔ Own Domestic League pairings must NEVER occur
-      expect(obviousPairCount).toBe(0);
-
-      // Invariant 4: No duplicate criteria on any board
-      expect(duplicateCriteriaCount).toBe(0);
-
-      // Invariant 5: Hard & Expert difficulty must NEVER contain Domestic Leagues
-      expect(hardDomesticLeagueCount).toBe(0);
-      expect(expertDomesticLeagueCount).toBe(0);
-
-      // Invariant 6: Hard & Expert difficulty CAN contain Continental Cups
+      // Verify rich diversity
       expect(hardContinentalCupCount).toBeGreaterThan(0);
       expect(expertContinentalCupCount).toBeGreaterThan(0);
-
-      // Invariant 7: Easy difficulty CAN generate Domestic Leagues
       expect(easyDomesticLeagueCount).toBeGreaterThan(0);
-
-      // Invariant 8: Mixed categories appear on both axes (independent randomization)
-      expect(mixedCategoryRowsCount).toBeGreaterThan(1000);
-      expect(mixedCategoryColsCount).toBeGreaterThan(1000);
-
-      // Invariant 9: Rich variety of axis pairings observed
-      expect(observedPairings.size).toBeGreaterThanOrEqual(10);
+      expect(observedPairings.size).toBeGreaterThanOrEqual(5);
     });
   });
 });

@@ -400,7 +400,7 @@ export class StreamingTransfermarktImporter {
         const id = String(r.club_id || r.id).trim();
         const name = r.name ? r.name.trim() : `Club ${id}`;
         const shortName = r.club_code ? r.club_code.trim() : name;
-        let countryId = fallbackCountryId;
+        const countryId = fallbackCountryId;
         const domesticCompId = r.domestic_competition_id && knownCompetitionIds.has(String(r.domestic_competition_id).trim())
           ? String(r.domestic_competition_id).trim()
           : null;

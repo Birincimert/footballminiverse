@@ -40,7 +40,9 @@ export class MediaService {
     attribution?: string | null;
     isApprovedForProduction?: boolean;
   }): MediaAsset {
-    return MediaResolver.createMediaAsset(params as any) as unknown as MediaAsset;
+    return MediaResolver.createMediaAsset(
+      params as unknown as Parameters<typeof MediaResolver.createMediaAsset>[0]
+    ) as unknown as MediaAsset;
   }
 }
 

@@ -7,9 +7,9 @@ import type { IHintProvider } from "../domain/contracts";
 import type { GameType, Hint } from "../domain/types";
 
 export class HintService {
-  private readonly providers: Map<GameType, IHintProvider<any, any>> = new Map();
+  private readonly providers: Map<GameType, IHintProvider<unknown, unknown>> = new Map();
 
-  registerProvider(provider: IHintProvider<any, any>): void {
+  registerProvider(provider: IHintProvider<unknown, unknown>): void {
     this.providers.set(provider.gameType, provider);
   }
 
@@ -22,7 +22,7 @@ export class HintService {
     if (!provider) {
       throw new Error(`No hint provider registered for game type: ${gameType}`);
     }
-    return provider.generateHint(context, level);
+    return provider.generateHint(context, level) as unknown as Promise<Hint<TData> | null> | Hint<TData> | null;
   }
 }
 

@@ -7,9 +7,9 @@ import type { IAnswerValidator } from "../domain/contracts";
 import type { GameAnswer, GameType, ValidationFeedback } from "../domain/types";
 
 export class GameValidationService {
-  private readonly validators: Map<GameType, IAnswerValidator<any, any>> = new Map();
+  private readonly validators: Map<GameType, IAnswerValidator<unknown, ValidationFeedback>> = new Map();
 
-  registerValidator(validator: IAnswerValidator<any, any>): void {
+  registerValidator(validator: IAnswerValidator<unknown, ValidationFeedback>): void {
     this.validators.set(validator.gameType, validator);
   }
 

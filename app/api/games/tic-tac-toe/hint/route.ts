@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { z } from "zod";
 import { ticTacToeHintProvider } from "../../../../../server/services/games";
+import type { GridCell } from "../../../../../features/games/football-tic-tac-toe";
 import { apiError, apiSuccess, apiValidationError } from "../../../../../server/lib/api-response";
 import { checkRateLimit } from "../../../../../server/lib/rate-limiter";
 
@@ -48,7 +49,7 @@ export async function POST(request: NextRequest) {
     }
 
     const { cell, level } = parsed.data;
-    const hint = await ticTacToeHintProvider.generateHint(cell as any, level);
+    const hint = await ticTacToeHintProvider.generateHint(cell as unknown as GridCell, level);
 
     return apiSuccess(hint);
   } catch (error: unknown) {

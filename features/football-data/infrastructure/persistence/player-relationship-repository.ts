@@ -392,6 +392,14 @@ export class PlayerRelationshipRepository {
   ): Promise<Player[]> {
     try {
       const boundedLimit = Math.min(limit, 50);
+      const compCodes =
+        competitionId === "CL"
+          ? ["CL", "CLQ"]
+          : competitionId === "EL"
+          ? ["EL", "ELQ"]
+          : competitionId === "UCOL"
+          ? ["UCOL", "ECLQ"]
+          : [competitionId];
 
       // Check if club is already in this domestic competition
       const club = await this.db.club.findUnique({
@@ -431,11 +439,19 @@ export class PlayerRelationshipRepository {
                    p."createdAt", p."updatedAt",
                    c.id as "c_id", c.name as "c_name", c.code as "c_code", c."flagEmoji" as "c_flagEmoji", c.continent as "c_continent"
             FROM player_clubs pc1
-            JOIN player_clubs pc2 ON pc1."playerId" = pc2."playerId"
-            JOIN clubs c2 ON pc2."clubId" = c2.id AND c2."domesticCompetitionId" = ${competitionId}
             JOIN players p ON pc1."playerId" = p.id
             LEFT JOIN countries c ON p."nationalityId" = c.id
             WHERE pc1."clubId" = ${clubId}
+              AND (
+                EXISTS (
+                  SELECT 1 FROM player_clubs pc2
+                  JOIN clubs c2 ON pc2."clubId" = c2.id
+                  WHERE pc2."playerId" = p.id AND c2."domesticCompetitionId" = ${competitionId}
+                )
+                OR EXISTS (
+                  SELECT 1 FROM appearances a WHERE a."playerId" = p.id AND a."competitionId" = ANY(${compCodes}::text[])
+                )
+              )
             ORDER BY p.id, p."marketValueEur" DESC NULLS LAST
           ) sub
           ORDER BY sub."marketValueEur" DESC NULLS LAST, sub."displayName" ASC
@@ -764,17 +780,26 @@ export class PlayerRelationshipRepository {
                  p."createdAt", p."updatedAt",
                  c.id as "c_id", c.name as "c_name", c.code as "c_code", c."flagEmoji" as "c_flagEmoji", c.continent as "c_continent"
           FROM players p
-          JOIN player_clubs pc1 ON pc1."playerId" = p.id
-          JOIN clubs cl1 ON pc1."clubId" = cl1.id
-          JOIN player_clubs pc2 ON pc2."playerId" = p.id
-          JOIN clubs cl2 ON pc2."clubId" = cl2.id
           LEFT JOIN countries c ON p."nationalityId" = c.id
-          WHERE (cl1."domesticCompetitionId" = ${competitionIdA} OR EXISTS (
-                  SELECT 1 FROM appearances a1 WHERE a1."playerId" = p.id AND a1."competitionId" = ANY(${compCodesA}::text[])
-                ))
-            AND (cl2."domesticCompetitionId" = ${competitionIdB} OR EXISTS (
-                  SELECT 1 FROM appearances a2 WHERE a2."playerId" = p.id AND a2."competitionId" = ANY(${compCodesB}::text[])
-                ))
+          WHERE (
+            EXISTS (
+              SELECT 1 FROM player_clubs pc1
+              JOIN clubs cl1 ON pc1."clubId" = cl1.id
+              WHERE pc1."playerId" = p.id AND cl1."domesticCompetitionId" = ${competitionIdA}
+            ) OR EXISTS (
+              SELECT 1 FROM appearances a1
+              WHERE a1."playerId" = p.id AND a1."competitionId" = ANY(${compCodesA}::text[])
+            )
+          ) AND (
+            EXISTS (
+              SELECT 1 FROM player_clubs pc2
+              JOIN clubs cl2 ON pc2."clubId" = cl2.id
+              WHERE pc2."playerId" = p.id AND cl2."domesticCompetitionId" = ${competitionIdB}
+            ) OR EXISTS (
+              SELECT 1 FROM appearances a2
+              WHERE a2."playerId" = p.id AND a2."competitionId" = ANY(${compCodesB}::text[])
+            )
+          )
           ORDER BY p.id, p."marketValueEur" DESC NULLS LAST
         ) sub
         ORDER BY sub."marketValueEur" DESC NULLS LAST, sub."displayName" ASC

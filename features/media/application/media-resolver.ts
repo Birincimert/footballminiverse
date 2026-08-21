@@ -5,7 +5,7 @@
  */
 
 import type { IMediaAssetRegistry } from "../domain/contracts";
-import type { MediaAssetKind, MediaEntityType, PermittedLicenseType } from "../domain/value-objects";
+import type { MediaAssetKind, MediaEntityType } from "../domain/value-objects";
 import { getSlugForPlayerId } from "../../football-data/domain/player-id-slug-mapper";
 
 export interface MediaVariantOptions {

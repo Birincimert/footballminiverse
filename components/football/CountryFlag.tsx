@@ -147,7 +147,6 @@ function normalizeCountryCode(identifier?: string | null): string {
 export function CountryFlag({
   countryCode,
   countryId,
-  flagEmoji: _flagEmoji,
   name,
   size = "md",
   className = "",
@@ -160,19 +159,20 @@ export function CountryFlag({
   const upperCode = (normalizedCode.includes("-") ? normalizedCode.split("-")[1] : normalizedCode).toUpperCase();
 
   const candidateUrls = React.useMemo(() => {
-    if (!normalizedCode) return [];
+    const code = normalizeCountryCode(countryCode || countryId || name);
+    if (!code) return [];
     const urls: string[] = [];
 
     // 1. Primary Vector SVG from FlagCDN (instant, sharp, includes UK home nations gb-eng, gb-sct, etc.)
-    urls.push(`https://flagcdn.com/${normalizedCode}.svg`);
+    urls.push(`https://flagcdn.com/${code}.svg`);
 
     // 2. Secondary Vector CDN for 2-letter ISO codes
-    if (/^[a-z]{2}$/.test(normalizedCode)) {
-      urls.push(`https://purecatamphetamine.github.io/country-flag-icons/3x2/${normalizedCode.toUpperCase()}.svg`);
+    if (/^[a-z]{2}$/.test(code)) {
+      urls.push(`https://purecatamphetamine.github.io/country-flag-icons/3x2/${code.toUpperCase()}.svg`);
     }
 
     return urls;
-  }, [normalizedCode]);
+  }, [countryCode, countryId, name]);
 
   const currentSrc = attemptIndex < candidateUrls.length ? candidateUrls[attemptIndex] : null;
 

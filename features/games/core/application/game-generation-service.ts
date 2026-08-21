@@ -7,9 +7,9 @@ import type { IGameGenerator } from "../domain/contracts";
 import type { GameDifficulty, GameQuestion, GameSeed, GameType, SeededGenerationContext } from "../domain/types";
 
 export class GameGenerationService {
-  private readonly generators: Map<GameType, IGameGenerator<any, any>> = new Map();
+  private readonly generators: Map<GameType, IGameGenerator<unknown, unknown>> = new Map();
 
-  registerGenerator(generator: IGameGenerator<any, any>): void {
+  registerGenerator(generator: IGameGenerator<unknown, unknown>): void {
     this.generators.set(generator.gameType, generator);
   }
 
@@ -35,7 +35,7 @@ export class GameGenerationService {
       dateKey: params.dateKey,
     };
 
-    return generator.generate(context, params.config);
+    return generator.generate(context, params.config) as unknown as Promise<GameQuestion<TContent>>;
   }
 }
 

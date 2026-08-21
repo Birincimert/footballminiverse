@@ -64,4 +64,20 @@ describe("TicTacToeGenerator (Deterministic Board Generation)", () => {
     expect(hash1).not.toBe(hash3);
     expect(typeof hash1).toBe("number");
   });
+
+  it("ensures neither row axis nor column axis consists entirely of the same criterion type", async () => {
+    const seeds = ["seed-mix-1", "seed-mix-2", "seed-mix-3", "seed-mix-4", "seed-mix-5", "seed-mix-6"];
+    const difficulties = ["easy", "medium", "hard", "expert"] as const;
+
+    for (const seed of seeds) {
+      for (const diff of difficulties) {
+        const q = await generator.generate({ seed, difficulty: diff }, { skipCandidateValidation: true });
+        const rowTypes = new Set(q.content.rowCriteria.map((c) => c.type));
+        const colTypes = new Set(q.content.colCriteria.map((c) => c.type));
+
+        expect(rowTypes.size).toBeGreaterThanOrEqual(2);
+        expect(colTypes.size).toBeGreaterThanOrEqual(2);
+      }
+    }
+  });
 });

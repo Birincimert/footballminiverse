@@ -67,26 +67,14 @@ function getInitialLocale(): Locale {
 }
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(DEFAULT_LOCALE);
+  const [locale, setLocaleState] = useState<Locale>(() => getInitialLocale());
 
-  // Sync client-side saved/preferred locale on mount to prevent SSR hydration mismatch (error #418)
+  // Synchronize html lang attribute with current locale
   useEffect(() => {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY) as Locale | null;
-      if (stored && SUPPORTED_LOCALES.includes(stored)) {
-        setLocaleState(stored);
-        document.documentElement.lang = stored;
-        return;
-      }
-      const browserLang = navigator.language?.split("-")[0]?.toLowerCase() as Locale;
-      if (SUPPORTED_LOCALES.includes(browserLang)) {
-        setLocaleState(browserLang);
-        document.documentElement.lang = browserLang;
-      }
-    } catch {
-      // Ignore storage access errors
+    if (typeof document !== "undefined") {
+      document.documentElement.lang = locale;
     }
-  }, []);
+  }, [locale]);
 
   const setLocale = useCallback((newLocale: Locale) => {
     if (!SUPPORTED_LOCALES.includes(newLocale)) return;

@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { z } from "zod";
 import { ticTacToeValidator } from "../../../../../server/services/games";
+import type { CandidatePlayerDto, GridCell, TicTacToeSession } from "../../../../../features/games/football-tic-tac-toe";
 import { apiError, apiSuccess, apiValidationError } from "../../../../../server/lib/api-response";
 import { checkRateLimit } from "../../../../../server/lib/rate-limiter";
 
@@ -14,8 +15,8 @@ const validateMoveSchema = z.object({
       displayName: z.string().min(1).max(100),
     })
     .passthrough(),
-  currentGrid: z.array(z.array(z.any())).length(3),
-  currentStats: z.any().optional(),
+  currentGrid: z.array(z.array(z.unknown())).length(3),
+  currentStats: z.unknown().optional(),
 });
 
 export async function POST(request: NextRequest) {
@@ -49,9 +50,9 @@ export async function POST(request: NextRequest) {
       payload: {
         row,
         col,
-        player: player as any,
-        currentGrid,
-        currentStats,
+        player: player as unknown as CandidatePlayerDto,
+        currentGrid: currentGrid as unknown as GridCell[][],
+        currentStats: currentStats as unknown as TicTacToeSession["stats"],
       },
     });
 
