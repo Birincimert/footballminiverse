@@ -187,6 +187,7 @@
       "shareResult": "Share Result",
       "makeGuess": "Submit Guess",
       "openSearch": "Select Footballer to Guess...",
+      "mysteryPlayer": "Mystery Player",
       "statusGenerating": "Selecting mystery footballer from world database...",
       "clues": {
         "title": "Deduction Clues",
@@ -194,9 +195,12 @@
         "nationality": "Nationality",
         "position": "Position & Style",
         "birthEra": "Era & Age",
+        "currentClub": "Current Club / Status",
         "honors": "Trophies & Honors Won",
         "careerPath": "Career Overview",
         "peakValue": "Peak Valuation & Caps",
+        "retired": "Retired",
+        "activePlayer": "Active Player",
         "locked": "Locked Clue",
         "lockedDesc": "Unlocks on next attempt",
         "unlocked": "Unlocked"

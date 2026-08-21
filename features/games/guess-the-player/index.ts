@@ -24,6 +24,15 @@ export {
   type GuessThePlayerDifficultyConfig,
 } from "./domain/difficulty";
 
+// Popularity Scoring & Flag Utilities
+export {
+  calculatePlayerPopularityScore,
+  getUnicodeFlagEmoji,
+  TIER_1_SUPERCLUBS,
+  TIER_2_BIGCLUBS,
+  type PopularitySignals,
+} from "./domain/popularity";
+
 // Rules & Scoring
 export {
   calculateGuessThePlayerScore,
@@ -53,3 +62,4 @@ export {
 
 // Presentation Components
 export { GuessThePlayerGame } from "./components/GuessThePlayerGame";
+export { PlayerRevealCard } from "./components/PlayerRevealCard";

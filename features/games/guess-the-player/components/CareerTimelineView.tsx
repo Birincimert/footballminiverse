@@ -14,25 +14,20 @@ export function CareerTimelineView({ careerPath, isGameOver }: CareerTimelineVie
   const { t } = useTranslation();
 
   return (
-    <section aria-labelledby="career-heading" className="mb-6 rounded-2xl border border-border bg-surface/70 p-4 sm:p-6 shadow-sm">
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <div>
-          <h2 id="career-heading" className="text-base font-bold text-foreground flex items-center gap-2">
-            <span>🗺️</span>
-            <span>{t("game.guessThePlayer.career.title")}</span>
-          </h2>
-          <p className="text-xs text-muted-foreground">
-            {t("game.guessThePlayer.career.subtitle")}
-          </p>
-        </div>
-        <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-surface-elevated border border-border text-muted-foreground">
+    <section aria-labelledby="career-heading" className="mb-4 rounded-xl border border-border bg-surface/80 p-3 sm:p-4 shadow-sm">
+      <div className="flex items-center justify-between gap-2 mb-2 sm:mb-3">
+        <h2 id="career-heading" className="text-xs sm:text-sm font-bold text-foreground flex items-center gap-1.5 uppercase tracking-wider">
+          <span>🗺️</span>
+          <span>{t("game.guessThePlayer.career.title")}</span>
+        </h2>
+        <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-surface-elevated border border-border text-muted-foreground">
           {careerPath.filter((c) => !c.isHidden).length} / {careerPath.length} {t("game.guessThePlayer.clues.unlocked")}
         </span>
       </div>
 
       {/* Horizontal / Wrapped Scroll Timeline */}
-      <div className="relative">
-        <ol className="flex flex-wrap items-center gap-3 sm:gap-4 py-2">
+      <div className="relative overflow-x-auto pb-1">
+        <ol className="flex items-center gap-2 sm:gap-2.5 py-1 min-w-max">
           {careerPath.map((step, index) => {
             const isHidden = step.isHidden && !isGameOver;
             const isLast = index === careerPath.length - 1;
@@ -44,61 +39,61 @@ export function CareerTimelineView({ careerPath, isGameOver }: CareerTimelineVie
                 : "";
 
             return (
-              <li key={step.stepIndex || index} className="flex items-center gap-2 sm:gap-3">
+              <li key={step.stepIndex || index} className="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 {/* Career Node Card */}
                 <div
-                  className={`group relative flex items-center gap-3 rounded-xl border p-3 transition-all duration-300 ${
+                  className={`group relative flex items-center gap-2 sm:gap-2.5 rounded-lg border p-2 transition-all duration-300 ${
                     !isHidden
                       ? "bg-surface-elevated border-border/80 hover:border-primary/40 hover:bg-surface-overlay shadow-xs animate-career-reveal"
                       : "bg-surface/50 border-dashed border-border-muted/60 text-muted-foreground/50 select-none"
                   }`}
                   style={{
-                    animationDelay: !isHidden ? `${index * 80}ms` : undefined,
+                    animationDelay: !isHidden ? `${index * 60}ms` : undefined,
                   }}
                 >
                   {/* Step Number Badge */}
-                  <span className="absolute -top-2 -left-2 flex h-5 w-5 items-center justify-center rounded-full bg-surface-overlay border border-border text-[10px] font-bold text-muted-foreground">
+                  <span className="absolute -top-1.5 -left-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-surface-overlay border border-border text-[9px] font-bold text-muted-foreground">
                     {step.stepIndex}
                   </span>
 
                   {/* Club Badge */}
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface border border-border/60 p-1">
+                  <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-surface border border-border/60 p-0.5">
                     {!isHidden ? (
                       <ClubCrest
                         clubId={step.clubId}
                         name={step.clubName}
-                        size="sm"
-                        className="h-8 w-8 object-contain"
+                        size="xs"
+                        className="h-6 w-6 object-contain"
                       />
                     ) : (
-                      <span className="text-xs font-bold text-muted-foreground/40">???</span>
+                      <span className="text-[10px] font-bold text-muted-foreground/40">?</span>
                     )}
                   </div>
 
                   {/* Club Info */}
-                  <div className="min-w-[100px] max-w-[150px]">
+                  <div className="min-w-[80px] max-w-[120px]">
                     {!isHidden ? (
                       <>
-                        <h4 className="text-xs sm:text-sm font-bold text-foreground truncate" title={step.clubName}>
+                        <h4 className="text-[11px] sm:text-xs font-bold text-foreground truncate" title={step.clubName}>
                           {step.clubShortName || step.clubName}
                         </h4>
-                        <div className="flex items-center gap-1.5 mt-0.5">
-                          <span className="text-[11px] font-medium text-muted-foreground truncate">
+                        <div className="flex items-center gap-1">
+                          <span className="text-[10px] font-medium text-muted-foreground truncate">
                             {years}
                           </span>
                           {step.isCurrent && (
-                            <span className="text-[9px] font-bold text-emerald-400 uppercase tracking-wider">
-                              ● {t("game.guessThePlayer.career.present")}
+                            <span className="text-[8px] font-bold text-emerald-400 uppercase tracking-wider">
+                              ●
                             </span>
                           )}
                         </div>
                       </>
                     ) : (
                       <>
-                        <p className="text-xs font-bold text-muted-foreground/60 italic">
+                        <p className="text-[11px] font-bold text-muted-foreground/50 italic">
                           {t("game.guessThePlayer.career.hiddenClub")}
                         </p>
-                        <span className="text-[10px] text-muted-foreground/40">
+                        <span className="text-[9px] text-muted-foreground/40">
                           {years || "••••–••••"}
                         </span>
                       </>
@@ -110,7 +105,7 @@ export function CareerTimelineView({ careerPath, isGameOver }: CareerTimelineVie
                 {!isLast && (
                   <div className="text-muted-foreground/40 shrink-0" aria-hidden="true">
                     <svg
-                      className="h-4 w-4"
+                      className="h-3 w-3"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"

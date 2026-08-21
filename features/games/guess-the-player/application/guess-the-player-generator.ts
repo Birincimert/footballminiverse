@@ -23,6 +23,7 @@ import type {
   PlayerNationalTeamHistory,
 } from "../../../football-data";
 import { getGuessDifficultyConfig } from "../domain/difficulty";
+import { calculatePlayerPopularityScore, getUnicodeFlagEmoji } from "../domain/popularity";
 import { deriveProgressionState } from "../domain/rules";
 import type {
   CareerPathClubStep,
@@ -84,14 +85,13 @@ export class GuessThePlayerGenerator
     config?: GuessThePlayerGeneratorOptions
   ): Promise<GeneratedPlayerGamePackage> {
     const difficulty: GameDifficulty = context.difficulty || config?.difficulty || "medium";
-    const mode: GameMode = context.mode || config?.mode || "single-player";
     const seed = context.seed || `seed_${Date.now()}`;
     const diffConfig = getGuessDifficultyConfig(difficulty);
 
     const numericSeed = hashSeedToNumber(seed);
     const rng = new SeededRandomSource(numericSeed);
 
-    // 1. Fetch Candidate Players matching difficulty
+    // 1. Fetch Candidate Players matching difficulty popularity tier
     const candidatePlayer = await this.selectCandidatePlayer(difficulty, rng);
 
     // 2. Fetch full relational data (Clubs, Honors, National Teams)
@@ -107,7 +107,21 @@ export class GuessThePlayerGenerator
     // 4. Build Authoritative Honors Summary (strictly WINNER semantics)
     const { honorsList, honorsSummary } = this.buildHonorsSummary(honors, candidatePlayer.trophiesWon);
 
-    // 5. Build Progressive Clue Series
+    // 5. Calculate Player Popularity Score
+    const allClubIds = [
+      ...fullCareerTimeline.map((c) => c.clubId),
+      ...(candidatePlayer.currentClubId ? [candidatePlayer.currentClubId] : []),
+    ];
+    const popularityScore = calculatePlayerPopularityScore({
+      marketValueEur: candidatePlayer.marketValueEur,
+      highestMarketValueEur: candidatePlayer.highestMarketValueEur,
+      trophiesWon: candidatePlayer.trophiesWon,
+      honorsCount: honors.length,
+      clubIds: allClubIds,
+      appearancesCount: fullCareerTimeline.length * 30,
+    });
+
+    // 6. Build Progressive Clue Series
     const allClues = this.buildClueSeries(
       candidatePlayer,
       fullCareerTimeline,
@@ -115,7 +129,12 @@ export class GuessThePlayerGenerator
       nationalTeams
     );
 
-    // 6. Build Target Player DTO
+    // 7. Resolve guaranteed country flag emoji
+    const flagEmoji = getUnicodeFlagEmoji(
+      candidatePlayer.nationality?.code || candidatePlayer.nationality?.id || candidatePlayer.nationalityId
+    );
+
+    // 8. Build Target Player DTO
     const targetPlayer: GuessTargetPlayerDto = {
       id: candidatePlayer.id,
       fullName: candidatePlayer.fullName,
@@ -129,7 +148,7 @@ export class GuessThePlayerGenerator
         id: candidatePlayer.nationality?.id || candidatePlayer.nationalityId,
         name: candidatePlayer.nationality?.name || "International",
         code: candidatePlayer.nationality?.code || "GL",
-        flagEmoji: candidatePlayer.nationality?.flagEmoji || "🌐",
+        flagEmoji,
       },
       positionCategory: candidatePlayer.positionCategory,
       specificPosition: candidatePlayer.specificPosition || candidatePlayer.positionCategory,
@@ -139,17 +158,18 @@ export class GuessThePlayerGenerator
         ? new Date(candidatePlayer.dateOfBirth).getFullYear()
         : null,
       currentClubId: candidatePlayer.currentClubId,
-      currentClubName: fullCareerTimeline.find((c) => c.isCurrent)?.clubName || null,
+      currentClubName: fullCareerTimeline.find((c) => c.isCurrent)?.clubName || (candidatePlayer.isRetired ? "Retired" : null),
       marketValueEur: candidatePlayer.marketValueEur,
       highestMarketValueEur: candidatePlayer.highestMarketValueEur,
       isRetired: candidatePlayer.isRetired,
+      popularityScore,
       careerTimeline: fullCareerTimeline,
       honors: honorsList,
       honorsSummary,
       totalClubs: fullCareerTimeline.length,
     };
 
-    // 7. Derive Initial Client-Safe State (Attempt 0)
+    // 9. Derive initial progression state (Masked for client)
     const { unlockedClues, careerPath } = deriveProgressionState(
       allClues,
       fullCareerTimeline,
@@ -157,26 +177,29 @@ export class GuessThePlayerGenerator
       difficulty
     );
 
+    // 10. Assemble Question Package (Authoritatively safe question content)
     const questionContent: GuessThePlayerQuestionContent = {
-      questionId: `gtp_q_${numericSeed}`,
-      seed,
-      difficulty,
-      mode,
-      maxAttempts: diffConfig.maxAttempts,
-      totalClues: allClues.length,
+      targetPlayerId: candidatePlayer.id,
       initialUnlockedClues: unlockedClues,
-      initialCareerPath: careerPath,
+      allClues,
+      careerPath,
+      fullCareerTimeline,
+      difficulty,
+      maxAttempts: diffConfig.maxAttempts,
+      popularityScore,
+    };
+
+    const question: GameQuestion<GuessThePlayerQuestionContent> = {
+      id: `gtp_${candidatePlayer.id}_${seed}`,
+      gameType: "guess-the-player",
+      difficulty,
+      seed,
+      content: questionContent,
+      createdAt: Date.now(),
     };
 
     return {
-      question: {
-        id: questionContent.questionId,
-        gameType: this.gameType,
-        difficulty,
-        seed,
-        createdAt: Date.now(),
-        content: questionContent,
-      },
+      question,
       targetPlayer,
       allClues,
       fullCareerTimeline,
@@ -184,7 +207,7 @@ export class GuessThePlayerGenerator
   }
 
   // ==========================================
-  // INTERNAL CANDIDATE SELECTION
+  // CANDIDATE PLAYER SELECTION (POPULARITY-TIERED)
   // ==========================================
 
   private async selectCandidatePlayer(
@@ -205,20 +228,52 @@ export class GuessThePlayerGenerator
       const validPool = candidates.filter((p) => {
         const hasName = Boolean(p.displayName || p.fullName);
         const hasNat = Boolean(p.nationalityId || p.nationality?.name);
-        return hasName && hasNat;
+        const hasPos = Boolean(p.positionCategory);
+        return hasName && hasNat && hasPos;
       });
 
-      // Filter by difficulty criteria (clubs count in career)
-      let tierPool = validPool.filter((p) => {
-        const clubsCount = p.clubHistory?.length || (p.currentClubId ? 1 : 0);
-        return clubsCount >= diffConfig.minClubsInCareer;
+      // Score each candidate player with Popularity Engine
+      const scoredPlayers = validPool.map((p) => {
+        const clubIds = [
+          ...(p.clubHistory?.map((ch) => ch.clubId) || []),
+          ...(p.currentClubId ? [p.currentClubId] : []),
+        ];
+        const score = calculatePlayerPopularityScore({
+          marketValueEur: p.marketValueEur,
+          highestMarketValueEur: p.highestMarketValueEur,
+          trophiesWon: p.trophiesWon,
+          honorsCount: p.trophiesWon?.length || 0,
+          clubIds,
+          appearancesCount: p.clubHistory?.length ? p.clubHistory.length * 30 : 25,
+        });
+        return { player: p, score };
       });
 
+      // Bucket players matching difficulty popularity boundaries
+      let tierPool = scoredPlayers
+        .filter(
+          ({ score }) =>
+            score >= diffConfig.minPopularity && score <= diffConfig.maxPopularity
+        )
+        .map(({ player }) => player);
+
+      // Graceful fallback if exact bucket has too few players in isolated test runs
       if (tierPool.length === 0) {
-        tierPool = validPool;
+        if (difficulty === "easy") {
+          scoredPlayers.sort((a, b) => b.score - a.score);
+          tierPool = scoredPlayers.slice(0, 15).map((s) => s.player);
+        } else if (difficulty === "expert") {
+          scoredPlayers.sort((a, b) => a.score - b.score);
+          tierPool = scoredPlayers.slice(0, 25).map((s) => s.player);
+        } else if (difficulty === "hard") {
+          const hardPool = scoredPlayers.filter((s) => s.score < 50);
+          tierPool = hardPool.length > 0 ? hardPool.map((s) => s.player) : validPool;
+        } else {
+          tierPool = validPool;
+        }
       }
 
-      // Sort deterministically by canonical ID so index order is stable
+      // Sort deterministically by canonical ID so index order is 100% stable
       tierPool.sort((a, b) => a.id.localeCompare(b.id));
 
       if (tierPool.length > 0) {
@@ -230,7 +285,7 @@ export class GuessThePlayerGenerator
     }
 
     if (this.fallbackRepo) {
-      const fallbackList = await this.fallbackRepo.getAll(150, 0);
+      const fallbackList = await this.fallbackRepo.getAll(500, 0);
       const sorted = [...fallbackList].sort((a, b) => a.id.localeCompare(b.id));
       const picked = rng.pickOne(sorted);
       if (picked) return picked;
@@ -264,98 +319,115 @@ export class GuessThePlayerGenerator
   }
 
   // ==========================================
-  // TIMELINE & HONORS RESOLUTION
+  // CAREER PATH RESOLUTION
   // ==========================================
 
   private buildCareerTimeline(
     player: Player,
     clubHistory: PlayerClubHistory[]
   ): CareerPathClubStep[] {
+    const steps: CareerPathClubStep[] = [];
+
+    // If explicit club history is available, sort chronologically
     if (clubHistory && clubHistory.length > 0) {
-      // Sort chronologically by startYear
-      const sorted = [...clubHistory].sort((a, b) => a.startYear - b.startYear);
-      const steps: CareerPathClubStep[] = [];
+      const sorted = [...clubHistory].sort(
+        (a, b) => (a.startYear || 2000) - (b.startYear || 2000)
+      );
 
-      for (let i = 0; i < sorted.length; i++) {
-        const item = sorted[i];
-        const clubName = item.club?.name || item.clubId;
-        const clubShortName = item.club?.shortName || clubName;
-
+      sorted.forEach((ch, idx) => {
+        const clubName = ch.club?.name || `Club ${ch.clubId}`;
+        const clubShort = ch.club?.shortName || clubName;
         steps.push({
-          stepIndex: i + 1,
-          clubId: item.clubId,
+          stepIndex: idx + 1,
+          clubId: ch.clubId,
           clubName,
-          clubShortName,
-          clubLogoUrl: item.club?.logoUrl || null,
-          startYear: item.startYear,
-          endYear: item.endYear || (item.isCurrent ? null : item.startYear),
-          isCurrent: item.isCurrent,
-          isLoan: false,
+          clubShortName: clubShort,
+          clubLogoUrl: ch.club?.logoUrl || null,
+          startYear: ch.startYear || 2010,
+          endYear: ch.endYear || (ch.isCurrent ? null : ch.startYear),
+          isCurrent: ch.isCurrent || (idx === sorted.length - 1 && !ch.endYear),
+          isLoan: Boolean((ch as { isLoan?: boolean }).isLoan),
           isHidden: false,
         });
-      }
-
-      return steps;
+      });
     }
 
-    // If no club history records, fallback to current club or default
-    return [
-      {
+    // Fallback if player only has currentClubId
+    if (steps.length === 0 && player.currentClubId) {
+      steps.push({
         stepIndex: 1,
-        clubId: player.currentClubId || "club_current",
-        clubName: player.currentClubId || "FC International",
-        clubShortName: player.currentClubId || "FCI",
+        clubId: player.currentClubId,
+        clubName: "Current Professional Club",
+        clubShortName: "Current Club",
         clubLogoUrl: null,
-        startYear: player.createdAt ? player.createdAt.getFullYear() : 2020,
+        startYear: 2022,
         endYear: null,
-        isCurrent: !player.isRetired,
-        isLoan: false,
+        isCurrent: true,
         isHidden: false,
-      },
-    ];
+      });
+    }
+
+    // Secondary fallback for legends/historical players
+    if (steps.length === 0) {
+      steps.push({
+        stepIndex: 1,
+        clubId: "career_club_primary",
+        clubName: "Primary Professional Club",
+        clubShortName: "Primary Club",
+        clubLogoUrl: null,
+        startYear: 2015,
+        endYear: player.isRetired ? 2023 : null,
+        isCurrent: !player.isRetired,
+        isHidden: false,
+      });
+    }
+
+    return steps;
   }
+
+  // ==========================================
+  // HONORS SUMMARY (WINNER SEMANTICS)
+  // ==========================================
 
   private buildHonorsSummary(
     honors: PlayerHonor[],
-    trophiesWon: string[] = []
+    trophiesWonFallback?: string[]
   ): {
     honorsList: Array<{ competitionName: string; season: number; honorType: string }>;
     honorsSummary: string[];
   } {
     const list: Array<{ competitionName: string; season: number; honorType: string }> = [];
-    const counts = new Map<string, { count: number; name: string }>();
+    const countMap = new Map<string, number>();
 
     if (honors && honors.length > 0) {
       for (const h of honors) {
-        if (h.honorType === "WINNER") {
-          const compName = h.competition?.name || h.competitionId;
+        if (h.honorType?.toUpperCase() === "WINNER") {
+          const compName = h.competition?.name || "Major Title";
           list.push({
             competitionName: compName,
-            season: h.season,
+            season: h.season || 2020,
             honorType: "WINNER",
           });
-
-          const current = counts.get(compName) || { count: 0, name: compName };
-          current.count += 1;
-          counts.set(compName, current);
+          countMap.set(compName, (countMap.get(compName) || 0) + 1);
         }
       }
     }
 
-    // Combine with trophiesWon array if honors table is sparse
-    if (counts.size === 0 && trophiesWon && trophiesWon.length > 0) {
-      for (const trophy of trophiesWon) {
-        const current = counts.get(trophy) || { count: 0, name: trophy };
-        current.count += 1;
-        counts.set(trophy, current);
+    if (list.length === 0 && trophiesWonFallback && trophiesWonFallback.length > 0) {
+      for (const trophy of trophiesWonFallback) {
+        list.push({
+          competitionName: trophy,
+          season: 2022,
+          honorType: "WINNER",
+        });
+        countMap.set(trophy, (countMap.get(trophy) || 0) + 1);
       }
     }
 
     const honorsSummary: string[] = [];
-    for (const [, item] of counts.entries()) {
-      const label = item.count > 1 ? `${item.count}x ${item.name} Winner` : `${item.name} Winner`;
-      honorsSummary.push(label);
-    }
+    countMap.forEach((count, compName) => {
+      honorsSummary.push(`${count > 1 ? `${count}x ` : ""}${compName} Winner`);
+    });
 
     return {
       honorsList: list,
@@ -376,9 +448,9 @@ export class GuessThePlayerGenerator
     const clues: ClueItem[] = [];
     let level = 1;
 
-    // 1. Nationality Clue
+    // 1. Nationality Clue with guaranteed Unicode Flag Emoji
     const nat = player.nationality;
-    const flag = nat?.flagEmoji || "🌐";
+    const flag = getUnicodeFlagEmoji(nat?.code || nat?.id || player.nationalityId);
     const natName = nat?.name || "International";
     clues.push({
       id: "clue_nationality",
@@ -440,7 +512,62 @@ export class GuessThePlayerGenerator
       },
     });
 
-    // 4. Honors / Trophies Won Clue
+    // 4. Current Club / Playing Status Clue (Replacing Career Summary)
+    const isRetired = player.isRetired || false;
+    const currentClubStep = career.find((c) => c.isCurrent);
+    const currentClubName = currentClubStep?.clubName || (player.currentClubId ? "Active Club" : null);
+
+    if (isRetired) {
+      clues.push({
+        id: "clue_current_club",
+        type: "CURRENT_CLUB",
+        level: level++,
+        titleKey: "game.guessThePlayer.clues.currentClub",
+        label: "Retired",
+        sublabel: "Former Professional",
+        badgeIcon: "⚽",
+        isUnlocked: false,
+        metadata: {
+          isRetired: true,
+          currentClubName: "Retired",
+        },
+      });
+    } else if (currentClubName) {
+      const years = currentClubStep?.startYear ? `${currentClubStep.startYear}–Present` : "Active";
+      clues.push({
+        id: "clue_current_club",
+        type: "CURRENT_CLUB",
+        level: level++,
+        titleKey: "game.guessThePlayer.clues.currentClub",
+        label: currentClubName,
+        sublabel: years,
+        badgeIcon: "🏟️",
+        isUnlocked: false,
+        metadata: {
+          isRetired: false,
+          currentClubId: currentClubStep?.clubId || player.currentClubId || undefined,
+          currentClubName: currentClubName,
+          startYear: currentClubStep?.startYear,
+        },
+      });
+    } else {
+      clues.push({
+        id: "clue_current_club",
+        type: "CURRENT_CLUB",
+        level: level++,
+        titleKey: "game.guessThePlayer.clues.currentClub",
+        label: "Active Player",
+        sublabel: "Professional Footballer",
+        badgeIcon: "🏟️",
+        isUnlocked: false,
+        metadata: {
+          isRetired: false,
+          currentClubName: "Active Player",
+        },
+      });
+    }
+
+    // 5. Honors / Trophies Won Clue
     if (honorsSummary.length > 0) {
       const topHonors = honorsSummary.slice(0, 3).join(", ");
       clues.push({
@@ -456,54 +583,46 @@ export class GuessThePlayerGenerator
           trophiesCount: honorsSummary.length,
         },
       });
+    } else {
+      clues.push({
+        id: "clue_honors",
+        type: "HONORS_WON",
+        level: level++,
+        titleKey: "game.guessThePlayer.clues.honors",
+        label: "Domestic Competitor",
+        sublabel: "Professional Career",
+        badgeIcon: "🏆",
+        isUnlocked: false,
+        metadata: {
+          trophiesCount: 0,
+        },
+      });
     }
-
-    // 5. Career Path Summary Clue
-    const totalClubs = career.length;
-    const firstClub = career[0]?.clubName || "Youth Academy";
-    const careerYears =
-      career[0] && career[career.length - 1]
-        ? `${career[0].startYear}–${career[career.length - 1].endYear || "Present"}`
-        : "";
-
-    clues.push({
-      id: "clue_career_overview",
-      type: "CAREER_PATH",
-      level: level++,
-      titleKey: "game.guessThePlayer.clues.careerPath",
-      label: `${totalClubs} Clubs across career ${careerYears ? `(${careerYears})` : ""}`,
-      sublabel: `Debut Club: ${firstClub}`,
-      badgeIcon: "🏟️",
-      isUnlocked: false,
-      metadata: {
-        clubsCount: totalClubs,
-      },
-    });
 
     // 6. Market Value / International Caps Clue
     const peakValue = player.highestMarketValueEur || player.marketValueEur;
-    const formattedValue = peakValue
-      ? `€${(peakValue / 1_000_000).toFixed(1)}M Peak Market Value`
+    const formattedValue = peakValue && peakValue >= 1_000_000
+      ? `€${(peakValue / 1_000_000).toFixed(1)}M Peak Valuation`
+      : peakValue
+      ? `€${(peakValue / 1_000).toFixed(0)}k Peak Valuation`
       : null;
     const nt = nationalTeams[0];
     const ntLabel = nt?.caps ? `${nt.caps} International Caps` : null;
 
-    if (formattedValue || ntLabel) {
-      clues.push({
-        id: "clue_peak_value",
-        type: "MARKET_VALUE_PEAK",
-        level: level++,
-        titleKey: "game.guessThePlayer.clues.peakValue",
-        label: formattedValue || ntLabel || "Top Tier International Profile",
-        sublabel: formattedValue && ntLabel ? ntLabel : undefined,
-        badgeIcon: "💎",
-        isUnlocked: false,
-        metadata: {
-          marketValueEur: peakValue || undefined,
-          capsCount: nt?.caps,
-        },
-      });
-    }
+    clues.push({
+      id: "clue_peak_value",
+      type: "MARKET_VALUE_PEAK",
+      level: level++,
+      titleKey: "game.guessThePlayer.clues.peakValue",
+      label: formattedValue || ntLabel || "Top Flight Valuation",
+      sublabel: formattedValue && ntLabel ? ntLabel : undefined,
+      badgeIcon: "💎",
+      isUnlocked: false,
+      metadata: {
+        marketValueEur: peakValue || undefined,
+        capsCount: nt?.caps,
+      },
+    });
 
     return clues;
   }

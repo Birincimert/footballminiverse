@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import type { GameDifficulty, GameMode, GameSeed } from "../../core";
 import type { GuessThePlayerClientDto } from "../domain/types";
 import { GameHeader } from "./GameHeader";
+import { PlayerRevealCard } from "./PlayerRevealCard";
 import { ClueBoard } from "./ClueBoard";
 import { CareerTimelineView } from "./CareerTimelineView";
 import { AttemptHistory } from "./AttemptHistory";
@@ -136,7 +137,7 @@ export function GuessThePlayerGame() {
               attempts: updatedGame.currentAttempt,
             }),
           });
-          setTimeout(() => setIsCompletionOpen(true), 800);
+          setTimeout(() => setIsCompletionOpen(true), 900);
         } else if (json.data.isGameOver) {
           setBannerFeedback({
             type: "error",
@@ -145,7 +146,7 @@ export function GuessThePlayerGame() {
               player: updatedGame.targetPlayer?.displayName || "The Secret Player",
             }),
           });
-          setTimeout(() => setIsCompletionOpen(true), 1000);
+          setTimeout(() => setIsCompletionOpen(true), 1100);
         } else {
           setBannerFeedback({
             type: "error",
@@ -200,7 +201,7 @@ export function GuessThePlayerGame() {
   };
 
   return (
-    <div className="w-full flex flex-col">
+    <div className="w-full flex flex-col max-w-5xl mx-auto">
       {/* Game Header Controls */}
       <GameHeader
         difficulty={difficulty}
@@ -217,7 +218,7 @@ export function GuessThePlayerGame() {
 
       {/* Loading Skeleton */}
       {isGenerating && (
-        <div className="flex flex-col items-center justify-center p-12 rounded-2xl border border-border bg-surface/50 text-center space-y-4">
+        <div className="flex flex-col items-center justify-center p-12 rounded-xl border border-border bg-surface/50 text-center space-y-4">
           <div className="h-10 w-10 border-4 border-primary border-t-transparent rounded-full animate-spin" />
           <p className="text-sm font-medium text-muted-foreground animate-pulse">
             {t("game.guessThePlayer.statusGenerating")}
@@ -231,7 +232,7 @@ export function GuessThePlayerGame() {
           {/* Feedback Banner */}
           {bannerFeedback && (
             <div
-              className={`mb-6 p-4 rounded-xl border flex items-center justify-between gap-3 animate-modal-in ${
+              className={`mb-3 sm:mb-4 p-3 rounded-xl border flex items-center justify-between gap-3 animate-modal-in ${
                 bannerFeedback.type === "success"
                   ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-300"
                   : bannerFeedback.type === "error"
@@ -240,9 +241,9 @@ export function GuessThePlayerGame() {
               }`}
             >
               <div>
-                <h4 className="text-sm font-bold">{bannerFeedback.title}</h4>
+                <h4 className="text-xs sm:text-sm font-bold">{bannerFeedback.title}</h4>
                 {bannerFeedback.subtitle && (
-                  <p className="text-xs opacity-90 mt-0.5">{bannerFeedback.subtitle}</p>
+                  <p className="text-[11px] opacity-90 mt-0.5">{bannerFeedback.subtitle}</p>
                 )}
               </div>
               <button
@@ -255,42 +256,53 @@ export function GuessThePlayerGame() {
             </div>
           )}
 
-          {/* 1. Clue Board */}
+          {/* 1. Center Mystery Player / Revealed Player Card */}
+          <div className="mb-3 sm:mb-4">
+            <PlayerRevealCard
+              isRevealed={Boolean(game.isCompleted)}
+              isVictory={Boolean(game.isVictory)}
+              targetPlayer={game.targetPlayer}
+              currentAttempt={game.currentAttempt}
+              maxAttempts={game.maxAttempts}
+            />
+          </div>
+
+          {/* 2. Compact Clue Board */}
           <ClueBoard clues={game.unlockedClues} />
 
-          {/* 2. Interactive Guess Search Button */}
+          {/* 3. Interactive Guess Search Button / Completion Bar */}
           {!game.isCompleted ? (
-            <div className="mb-6">
+            <div className="mb-3 sm:mb-4">
               <button
                 type="button"
                 onClick={() => setIsSearchOpen(true)}
                 disabled={isSubmitting}
-                className="w-full h-14 rounded-2xl border-2 border-primary/40 bg-surface-elevated hover:bg-surface-overlay hover:border-primary px-6 flex items-center justify-between text-foreground shadow-lg hover:shadow-primary/10 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary group"
+                className="w-full h-12 sm:h-13 rounded-xl border-2 border-primary/40 bg-surface-elevated hover:bg-surface-overlay hover:border-primary px-4 sm:px-6 flex items-center justify-between text-foreground shadow-md hover:shadow-primary/10 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary group"
               >
-                <div className="flex items-center gap-3">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/15 text-primary group-hover:scale-110 transition-transform">
+                <div className="flex items-center gap-2.5">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary/15 text-primary group-hover:scale-110 transition-transform text-sm">
                     🔍
                   </span>
-                  <span className="text-sm sm:text-base font-bold text-muted-foreground group-hover:text-foreground transition-colors">
+                  <span className="text-xs sm:text-sm font-bold text-muted-foreground group-hover:text-foreground transition-colors">
                     {t("game.guessThePlayer.openSearch")}
                   </span>
                 </div>
 
-                <span className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-bold text-primary-foreground shadow-sm group-hover:brightness-110">
+                <span className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-1.5 text-xs font-bold text-primary-foreground shadow-xs group-hover:brightness-110">
                   <span>{t("game.guessThePlayer.makeGuess")}</span>
                   <span>→</span>
                 </span>
               </button>
             </div>
           ) : (
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl border border-primary/30 bg-primary/10">
+            <div className="mb-3 sm:mb-4 flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl border border-primary/30 bg-primary/10">
               <div>
-                <h4 className="text-sm font-bold text-foreground">
+                <h4 className="text-xs sm:text-sm font-bold text-foreground">
                   {game.isVictory
                     ? t("game.guessThePlayer.completion.victoryTitle")
                     : t("game.guessThePlayer.completion.defeatTitle")}
                 </h4>
-                <p className="text-xs text-muted-foreground mt-0.5">
+                <p className="text-[11px] text-muted-foreground mt-0.5">
                   {t("game.guessThePlayer.attemptsUsed", {
                     current: game.currentAttempt,
                     max: game.maxAttempts,
@@ -302,14 +314,14 @@ export function GuessThePlayerGame() {
                 <button
                   type="button"
                   onClick={() => setIsCompletionOpen(true)}
-                  className="inline-flex h-9 items-center justify-center rounded-lg border border-border bg-surface px-3 text-xs font-bold text-foreground hover:bg-surface-overlay transition-colors"
+                  className="inline-flex h-8 items-center justify-center rounded-lg border border-border bg-surface px-3 text-xs font-bold text-foreground hover:bg-surface-overlay transition-colors"
                 >
                   {t("game.guessThePlayer.clues.title")}
                 </button>
                 <button
                   type="button"
                   onClick={() => loadGame(difficulty, mode)}
-                  className="inline-flex h-9 items-center justify-center gap-1 rounded-lg bg-primary px-3.5 text-xs font-bold text-primary-foreground shadow-sm hover:brightness-110"
+                  className="inline-flex h-8 items-center justify-center gap-1 rounded-lg bg-primary px-3 text-xs font-bold text-primary-foreground shadow-xs hover:brightness-110"
                 >
                   <span>🔄</span>
                   <span>{t("game.guessThePlayer.playAgain")}</span>
@@ -318,13 +330,13 @@ export function GuessThePlayerGame() {
             </div>
           )}
 
-          {/* 3. Progressive Career Path Timeline */}
+          {/* 4. Progressive Career Path Timeline */}
           <CareerTimelineView
             careerPath={game.careerPath}
             isGameOver={game.isCompleted}
           />
 
-          {/* 4. Guess Attempt History with Proximity Badges */}
+          {/* 5. Guess Attempt History with Proximity Badges */}
           <AttemptHistory attempts={game.attempts} />
 
           {/* Search Modal */}

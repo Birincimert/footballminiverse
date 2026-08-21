@@ -7,6 +7,7 @@ import type {
   GameDifficulty,
   GameMode,
   GameSeed,
+  GameType,
   ScoreBreakdown,
   SessionStatus,
 } from "../../core";
@@ -19,9 +20,9 @@ export type ClueType =
   | "NATIONALITY"
   | "POSITION_FOOT"
   | "BIRTH_ERA"
+  | "CURRENT_CLUB"
   | "HONORS_WON"
   | "CAREER_PATH"
-  | "COMPETITIONS_PLAYED"
   | "MARKET_VALUE_PEAK"
   | "CAREER_FACT";
 
@@ -43,7 +44,12 @@ export interface ClueItem {
     preferredFoot?: string;
     birthYear?: number;
     age?: number;
+    currentClubName?: string;
+    currentClubId?: string;
+    isCurrentClub?: boolean;
+    isRetired?: boolean;
     marketValueEur?: number;
+    highestMarketValueEur?: number;
     trophiesCount?: number;
     clubsCount?: number;
     capsCount?: number;
@@ -95,6 +101,7 @@ export interface GuessTargetPlayerDto {
   marketValueEur?: number | null;
   highestMarketValueEur?: number | null;
   isRetired?: boolean;
+  popularityScore?: number;
   careerTimeline: CareerPathClubStep[];
   honors: Array<{
     competitionName: string;
@@ -110,6 +117,13 @@ export interface GuessTargetPlayerDto {
 // ==========================================
 
 export interface GuessProximityFeedback {
+  isCorrect: boolean;
+  isSameNationality: boolean;
+  isSamePosition: boolean;
+  isSameEra: boolean; // Birth year within ±3 years
+  hasSharedClub: boolean; // Guessed player played for at least 1 club target played for
+  hasSharedCompetition?: boolean; // Guessed player played in same domestic/international comp
+  similarityScore: number; // 0 to 100 proximity score
   guessedPlayer: {
     id: string;
     displayName: string;
@@ -126,100 +140,106 @@ export interface GuessProximityFeedback {
     specificPosition?: string;
     currentClubName?: string;
   };
-  isCorrect: boolean;
-  isSameNationality: boolean;
-  isSamePosition: boolean;
-  isSameEra: boolean; // Birth year within ±3 years
-  hasSharedClub: boolean; // Played for at least 1 of target player's clubs
-  hasSharedCompetition: boolean; // Played in same league or continental comp
 }
 
 export interface GuessAttempt {
   attemptNumber: number;
-  timestamp: number;
   player: {
     id: string;
     displayName: string;
     fullName: string;
     avatarUrl?: string | null;
     nationality: {
+      id: string;
       name: string;
       code: string;
       flagEmoji: string;
     };
     positionCategory: string;
+    specificPosition?: string;
   };
-  feedback: GuessProximityFeedback;
   isCorrect: boolean;
+  feedback: GuessProximityFeedback;
+  timestamp: number;
 }
 
 // ==========================================
-// 5. STATS & SCORE BREAKDOWN
+// 5. SESSION STATS & COMPLETION DTO
 // ==========================================
 
 export interface GuessThePlayerStats {
+  isSolved: boolean;
   attemptsUsed: number;
   maxAttempts: number;
-  isSolved: boolean;
-  isGameOver: boolean;
+  score?: ScoreBreakdown;
   startedAt: number;
   completedAt?: number;
-  durationMs: number;
-  score: ScoreBreakdown;
-  cluesRevealedCount: number;
+  durationMs?: number;
+  isGameOver?: boolean;
+  cluesRevealedCount?: number;
 }
 
 // ==========================================
-// 6. SESSION & QUESTION MODEL
+// 6. QUESTION CONTENT (ENGINE CONTRACT)
 // ==========================================
 
 export interface GuessThePlayerQuestionContent {
-  questionId: string;
-  seed: GameSeed;
-  difficulty: GameDifficulty;
-  mode: GameMode;
-  maxAttempts: number;
-  totalClues: number;
+  targetPlayerId: string;
   initialUnlockedClues: ClueItem[];
-  initialCareerPath: CareerPathClubStep[];
-  // Target player is kept private inside server domain/state and omitted in client DTO
-}
-
-export interface GuessThePlayerSession {
-  sessionId: string;
-  gameType: "guess-the-player";
-  mode: GameMode;
-  difficulty: GameDifficulty;
-  seed: GameSeed;
-  status: SessionStatus;
-  startedAt: number;
-  completedAt?: number;
-  maxAttempts: number;
-  targetPlayer: GuessTargetPlayerDto;
   allClues: ClueItem[];
-  unlockedClues: ClueItem[];
   careerPath: CareerPathClubStep[];
-  attempts: GuessAttempt[];
-  stats: GuessThePlayerStats;
-  hintsUsed: number;
+  fullCareerTimeline: CareerPathClubStep[];
+  difficulty: GameDifficulty;
+  maxAttempts: number;
+  popularityScore?: number;
 }
 
-// Client-Safe Puzzle DTO
+// ==========================================
+// 7. CLIENT-SAFE DTO (STRICT ANTI-LEAK)
+// ==========================================
+
 export interface GuessThePlayerClientDto {
-  questionId: string;
+  questionId?: string;
   sessionId: string;
-  sessionToken: string;
+  sessionToken?: string;
   seed: GameSeed;
   difficulty: GameDifficulty;
   mode: GameMode;
   maxAttempts: number;
   currentAttempt: number;
-  totalClues: number;
+  totalClues?: number;
   unlockedClues: ClueItem[];
   careerPath: CareerPathClubStep[];
   attempts: GuessAttempt[];
   isCompleted: boolean;
   isVictory?: boolean;
-  targetPlayer?: GuessTargetPlayerDto; // ONLY populated when game ends!
-  stats?: GuessThePlayerStats; // ONLY populated when game ends!
+  stats?: GuessThePlayerStats;
+  // targetPlayer MUST NEVER be exposed until game is completed!
+  targetPlayer?: GuessTargetPlayerDto;
+}
+
+// ==========================================
+// 8. SERVER SESSION STATE
+// ==========================================
+
+export interface GuessThePlayerSession {
+  sessionId: string;
+  gameType?: GameType;
+  seed: GameSeed;
+  difficulty: GameDifficulty;
+  mode: GameMode;
+  status: SessionStatus;
+  maxAttempts: number;
+  currentAttempt: number;
+  targetPlayer: GuessTargetPlayerDto;
+  allClues: ClueItem[];
+  unlockedClues: ClueItem[];
+  careerPath: CareerPathClubStep[];
+  fullCareerTimeline: CareerPathClubStep[];
+  attempts: GuessAttempt[];
+  startedAt: number;
+  completedAt?: number;
+  scoreBreakdown?: ScoreBreakdown;
+  hintsUsed?: number;
+  stats: GuessThePlayerStats;
 }

@@ -75,6 +75,17 @@ export function evaluateGuessProximity(
   const normalizedTargetComps = targetCompetitionIds.map((c) => c.toLowerCase());
   const hasSharedCompetition = normalizedTargetComps.some((tc) => guessedComps.has(tc));
 
+  // 6. Similarity Score Computation (0 to 100)
+  let similarityScore = 0;
+  if (isCorrect) {
+    similarityScore = 100;
+  } else {
+    if (isSameNationality) similarityScore += 35;
+    if (isSamePosition) similarityScore += 25;
+    if (isSameEra) similarityScore += 20;
+    if (hasSharedClub) similarityScore += 20;
+  }
+
   return {
     guessedPlayer: {
       id: guessed.id,
@@ -98,6 +109,7 @@ export function evaluateGuessProximity(
     isSameEra,
     hasSharedClub,
     hasSharedCompetition,
+    similarityScore,
   };
 }
 

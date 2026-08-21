@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { getUnicodeFlagEmoji } from "@/features/games/guess-the-player/domain/popularity";
 
 export interface CountryFlagProps {
   countryCode?: string | null;
@@ -147,6 +148,7 @@ function normalizeCountryCode(identifier?: string | null): string {
 export function CountryFlag({
   countryCode,
   countryId,
+  flagEmoji,
   name,
   size = "md",
   className = "",
@@ -155,8 +157,7 @@ export function CountryFlag({
   const [isLoaded, setIsLoaded] = useState(false);
 
   const sizeClass = sizeClasses[size];
-  const normalizedCode = normalizeCountryCode(countryCode || countryId || name);
-  const upperCode = (normalizedCode.includes("-") ? normalizedCode.split("-")[1] : normalizedCode).toUpperCase();
+  const fallbackEmoji = flagEmoji || getUnicodeFlagEmoji(countryCode || countryId || name);
 
   const candidateUrls = React.useMemo(() => {
     const code = normalizeCountryCode(countryCode || countryId || name);
@@ -198,8 +199,8 @@ export function CountryFlag({
           }`}
         />
       ) : (
-        <div className="w-full h-full flex items-center justify-center bg-surface-elevated text-foreground font-mono font-black text-[9px] uppercase tracking-tighter">
-          {upperCode.slice(0, 3) || "NAT"}
+        <div className="w-full h-full flex items-center justify-center bg-surface-elevated text-base">
+          {fallbackEmoji}
         </div>
       )}
     </div>

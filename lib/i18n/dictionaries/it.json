@@ -187,6 +187,7 @@
       "shareResult": "Condividi Risultato",
       "makeGuess": "Indovina",
       "openSearch": "Seleziona il Calciatore da Indovinare...",
+      "mysteryPlayer": "Giocatore Misterioso",
       "statusGenerating": "Selezione del calciatore misterioso dal database mondiale...",
       "clues": {
         "title": "Indizi di Deduzione",
@@ -194,9 +195,12 @@
         "nationality": "Nazionalità",
         "position": "Ruolo e Stile",
         "birthEra": "Epoca ed Età",
+        "currentClub": "Club Attuale / Stato",
         "honors": "Titoli e Trofei Vinti",
         "careerPath": "Panoramica della Carriera",
         "peakValue": "Valore Massimo e Presenze Nazionali",
+        "retired": "Ritirato",
+        "activePlayer": "Giocatore Attivo",
         "locked": "Indizio Bloccato",
         "lockedDesc": "Si sblocca al prossimo tentativo",
         "unlocked": "Sbloccato"

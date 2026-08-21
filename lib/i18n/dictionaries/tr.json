@@ -187,6 +187,7 @@
       "shareResult": "Sonucu Paylaş",
       "makeGuess": "Tahmin Et",
       "openSearch": "Tahmin Edilecek Futbolcuyu Seç...",
+      "mysteryPlayer": "Gizemli Futbolcu",
       "statusGenerating": "Dünya futbol veri tabanından gizemli futbolcu seçiliyor...",
       "clues": {
         "title": "Tahmin İpuçları",
@@ -194,9 +195,12 @@
         "nationality": "Milliyet",
         "position": "Mevki & Stil",
         "birthEra": "Dönem & Yaş",
+        "currentClub": "Mevcut Kulüp / Durum",
         "honors": "Kazanılan Kupalar & Başarılar",
         "careerPath": "Kariyer Özeti",
         "peakValue": "Piyasa Değeri & Milli Maç",
+        "retired": "Emekli",
+        "activePlayer": "Aktif Futbolcu",
         "locked": "Kilitli İpucu",
         "lockedDesc": "Sonraki tahminde açılır",
         "unlocked": "Açık"

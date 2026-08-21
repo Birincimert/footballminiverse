@@ -187,6 +187,7 @@
       "shareResult": "Compartir Resultado",
       "makeGuess": "Adivinar",
       "openSearch": "Seleccionar Futbolista para Adivinar...",
+      "mysteryPlayer": "Jugador Misterioso",
       "statusGenerating": "Seleccionando futbolista misterioso de la base de datos mundial...",
       "clues": {
         "title": "Pistas de Deducción",
@@ -194,9 +195,12 @@
         "nationality": "Nacionalidad",
         "position": "Posición y Estilo",
         "birthEra": "Época y Edad",
+        "currentClub": "Club Actual / Estado",
         "honors": "Títulos y Trofeos Ganados",
         "careerPath": "Resumen de Trayectoria",
         "peakValue": "Valor Máximo e Internacionalidades",
+        "retired": "Retirado",
+        "activePlayer": "Jugador Activo",
         "locked": "Pista Bloqueada",
         "lockedDesc": "Se desbloquea en el siguiente intento",
         "unlocked": "Desbloqueada"

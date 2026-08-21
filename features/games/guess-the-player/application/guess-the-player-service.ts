@@ -70,10 +70,12 @@ export class GuessThePlayerService {
       status: "RUNNING",
       startedAt: Date.now(),
       maxAttempts: pkg.question.content.maxAttempts,
+      currentAttempt: 0,
       targetPlayer: pkg.targetPlayer,
       allClues: pkg.allClues,
       unlockedClues: pkg.question.content.initialUnlockedClues,
-      careerPath: pkg.question.content.initialCareerPath,
+      careerPath: pkg.question.content.careerPath,
+      fullCareerTimeline: pkg.fullCareerTimeline,
       attempts: [],
       stats: {
         attemptsUsed: 0,

@@ -187,6 +187,7 @@
       "shareResult": "Partager le Résultat",
       "makeGuess": "Deviner",
       "openSearch": "Sélectionner un Joueur à Deviner...",
+      "mysteryPlayer": "Joueur Mystère",
       "statusGenerating": "Sélection d'un footballeur mystère dans la base mondiale...",
       "clues": {
         "title": "Indices de Déduction",
@@ -194,9 +195,12 @@
         "nationality": "Nationalité",
         "position": "Poste et Style",
         "birthEra": "Époque et Âge",
+        "currentClub": "Club Actuel / Statut",
         "honors": "Titres et Trophées Remportés",
         "careerPath": "Aperçu de Carrière",
         "peakValue": "Valeur Marchande et Sélections",
+        "retired": "Retraité",
+        "activePlayer": "Joueur Actif",
         "locked": "Indice Verrouillé",
         "lockedDesc": "Se débloque à la prochaine tentative",
         "unlocked": "Débloqué"
