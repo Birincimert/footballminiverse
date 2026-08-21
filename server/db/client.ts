@@ -6,10 +6,12 @@
 
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "@prisma/client";
+import pg from "pg";
 import "dotenv/config";
 
 const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined;
+  pgPool: pg.Pool | undefined;
 };
 
 export function createPrismaClient(): PrismaClient {
@@ -17,7 +19,26 @@ export function createPrismaClient(): PrismaClient {
     process.env.DATABASE_URL ||
     "postgresql://postgres:postgres@localhost:5432/footballminiverse?schema=public";
 
-  const adapter = new PrismaPg({ connectionString });
+  const isCloudPostgres =
+    connectionString.includes("neon.tech") ||
+    connectionString.includes("supabase.co") ||
+    connectionString.includes("vercel-storage.com") ||
+    connectionString.includes("sslmode=require") ||
+    connectionString.includes("pooler");
+
+  const pool =
+    globalForPrisma.pgPool ??
+    new pg.Pool({
+      connectionString,
+      max: process.env.NODE_ENV === "production" ? 10 : 5,
+      idleTimeoutMillis: 30000,
+      connectionTimeoutMillis: 10000,
+      ssl: isCloudPostgres ? { rejectUnauthorized: false } : undefined,
+    });
+
+  globalForPrisma.pgPool = pool;
+
+  const adapter = new PrismaPg(pool);
 
   return new PrismaClient({
     adapter,
@@ -27,6 +48,5 @@ export function createPrismaClient(): PrismaClient {
 
 export const db: PrismaClient = globalForPrisma.prisma ?? createPrismaClient();
 
-if (process.env.NODE_ENV !== "production") {
-  globalForPrisma.prisma = db;
-}
+// Maintain client singleton across all serverless invocations and dev reloads
+globalForPrisma.prisma = db;

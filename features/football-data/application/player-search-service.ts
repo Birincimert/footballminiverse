@@ -63,20 +63,21 @@ export class FootballPlayerSearchService {
 
     return results.map((r) => {
       const p = r.player;
-      const hasVerifiedMedia = Boolean(p.avatarUrl);
+      const playerId = String(p?.id ?? "");
+      const hasVerifiedMedia = Boolean(p?.avatarUrl);
 
       return {
-        id: p.id,
-        slug: p.slug,
-        name: p.displayName,
-        displayName: p.displayName,
-        fullName: p.fullName,
-        position: p.positionCategory,
-        positionCategory: p.positionCategory,
-        specificPosition: p.specificPosition || p.positionCategory,
-        nationalityId: p.nationalityId,
-        avatarUrl: p.avatarUrl,
-        nationality: p.nationality
+        id: playerId,
+        slug: p?.slug || "",
+        name: p?.displayName || p?.fullName || "",
+        displayName: p?.displayName || p?.fullName || "",
+        fullName: p?.fullName || p?.displayName || "",
+        position: p?.positionCategory || "Midfielder",
+        positionCategory: p?.positionCategory || "Midfielder",
+        specificPosition: p?.specificPosition || p?.positionCategory || "Midfielder",
+        nationalityId: p?.nationalityId || "",
+        avatarUrl: p?.avatarUrl,
+        nationality: p?.nationality
           ? {
               id: p.nationality.id,
               name: p.nationality.name,
@@ -84,20 +85,20 @@ export class FootballPlayerSearchService {
               flagEmoji: p.nationality.flagEmoji,
             }
           : undefined,
-        currentClubId: p.currentClubId,
-        clubHistory: p.clubHistory?.map((ch) => ({
+        currentClubId: p?.currentClubId,
+        clubHistory: p?.clubHistory?.map((ch) => ({
           clubId: ch.clubId,
           club: ch.club ? { id: ch.club.id, name: ch.club.name } : undefined,
         })),
-        marketValueEur: p.marketValueEur,
-        isRetired: p.isRetired,
+        marketValueEur: p?.marketValueEur,
+        isRetired: Boolean(p?.isRetired),
         matchRank: r.matchRank,
         relevanceScore: r.relevanceScore,
         media: {
           type: hasVerifiedMedia ? "verified" : "fallback",
           url:
-            p.avatarUrl ||
-            `/media/football/players/${p.id.replace(/[^a-zA-Z0-9_\-]/g, "_")}/portrait-256.webp`,
+            p?.avatarUrl ||
+            `/media/football/players/${playerId.replace(/[^a-zA-Z0-9_\-]/g, "_")}/portrait-256.webp`,
         },
         player: p,
       };

@@ -58,7 +58,7 @@ export class TicTacToeGenerator implements IGameGenerator<TicTacToeGeneratorOpti
     options: TicTacToeGeneratorOptions = {}
   ): Promise<GameQuestion<TicTacToeBoard>> {
     const { seed, difficulty, mode } = context;
-    const maxRetries = options.maxGenerationRetries ?? 24;
+    const maxRetries = options.maxGenerationRetries ?? 5;
     const targetMinCandidates = difficultyService.getMinCandidatesForDifficulty(difficulty);
 
     const poolBundle = getCriteriaPoolForDifficulty(difficulty);
@@ -211,7 +211,7 @@ export class TicTacToeGenerator implements IGameGenerator<TicTacToeGeneratorOpti
         const players = await this.queryService.findPlayersWhoPlayedForBothClubs(
           rowCrit.value,
           colCrit.value,
-          10
+          2
         );
         count = players.length;
       }
@@ -225,7 +225,7 @@ export class TicTacToeGenerator implements IGameGenerator<TicTacToeGeneratorOpti
         const players = await this.queryService.findPlayersByClubAndNationality(
           club.value,
           nation.value,
-          10
+          2
         );
         count = players.length;
       }
@@ -239,7 +239,7 @@ export class TicTacToeGenerator implements IGameGenerator<TicTacToeGeneratorOpti
         const players = await this.queryService.findPlayersByClubAndCompetition(
           club.value,
           comp.value,
-          10
+          2
         );
         count = players.length;
       }
@@ -253,7 +253,7 @@ export class TicTacToeGenerator implements IGameGenerator<TicTacToeGeneratorOpti
         const players = await this.queryService.findPlayersByNationalityAndCompetition(
           nation.value,
           comp.value,
-          10
+          2
         );
         count = players.length;
       }
@@ -262,7 +262,7 @@ export class TicTacToeGenerator implements IGameGenerator<TicTacToeGeneratorOpti
         const players = await this.queryService.findPlayersByBothCompetitions(
           rowCrit.value,
           colCrit.value,
-          10
+          2
         );
         count = players.length;
       }
