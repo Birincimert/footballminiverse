@@ -158,9 +158,66 @@ export function PlayerSearchModal({
         setSearchError(null);
       } catch (err: unknown) {
         if (cancelled || (err as Error)?.name === "AbortError") return;
-        console.error("[PlayerSearchModal] fetch error:", err);
-        setSearchError((err as Error)?.message ?? "Arama gerçekleştirilemedi");
-        setCandidates([]);
+        console.warn("[PlayerSearchModal] API fetch fallback:", err);
+
+        // High-reliability offline/cold-start fallback
+        try {
+          const { CURATED_FALLBACK_PLAYERS } = await import(
+            "../../../football-data/infrastructure/persistence/curated-fallback-data"
+          );
+          const { normalizeSearchText } = await import(
+            "../../../football-data/infrastructure/search/text-normalizer"
+          );
+
+          const qNorm = normalizeSearchText(trimmedQuery);
+          const tokens = qNorm.split(/\s+/).filter(Boolean);
+
+          const fallbackMatches = CURATED_FALLBACK_PLAYERS.filter((p) => {
+            const names = [p.displayName, p.fullName, p.knownAs, p.slug]
+              .filter(Boolean)
+              .map(normalizeSearchText);
+
+            if (names.some((n) => n.includes(qNorm))) return true;
+            if (tokens.length >= 2 && tokens.every((tok) => names.some((n) => n.includes(tok))))
+              return true;
+            return false;
+          }).slice(0, 30);
+
+          if (fallbackMatches.length > 0) {
+            const mappedFallback: CandidatePlayerDto[] = fallbackMatches.map((p) => ({
+              id: p.id,
+              fullName: p.fullName || p.displayName,
+              displayName: p.displayName,
+              slug: p.slug,
+              avatarUrl: p.avatarUrl || null,
+              avatarInitial: (p.displayName || p.fullName || "FB").slice(0, 2).toUpperCase(),
+              nationality: {
+                id: p.nationality?.id || p.nationalityId || "unknown",
+                name: p.nationality?.name || "International",
+                code: p.nationality?.code || "GL",
+                flagEmoji: p.nationality?.flagEmoji || "🌐",
+              },
+              positionCategory: p.positionCategory || "Midfielder",
+              specificPosition: p.specificPosition || p.positionCategory || "Midfielder",
+              clubsPlayedFor:
+                p.clubHistory?.map((ch) => ch.clubId) || (p.currentClubId ? [p.currentClubId] : []),
+            }));
+
+            if (!cancelled) {
+              setCandidates(mappedFallback);
+              setHighlightedIndex(0);
+              setSearchError(null);
+            }
+            return;
+          }
+        } catch {
+          // Ignore fallback load error
+        }
+
+        if (!cancelled) {
+          setSearchError(null);
+          setCandidates([]);
+        }
       } finally {
         if (!cancelled) setIsLoading(false);
       }

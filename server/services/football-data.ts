@@ -6,6 +6,8 @@
 
 import { db } from "../db/client";
 import {
+  CURATED_FALLBACK_PLAYERS,
+  InMemoryPlayerRepository,
   CareerQueryService,
   ClubQueryService,
   CompetitionQueryService,
@@ -25,8 +27,11 @@ import {
   TicTacToeQueryService,
 } from "../../features/football-data";
 
+// Fallback high-reliability in-memory repository (used if DB connection drops or is cold)
+export const fallbackPlayerRepo = new InMemoryPlayerRepository(CURATED_FALLBACK_PLAYERS);
+
 // Repositories
-export const playerRepository = new PrismaPlayerRepository(db);
+export const playerRepository = new PrismaPlayerRepository(db, undefined, fallbackPlayerRepo);
 export const clubRepository = new PrismaClubRepository(db);
 export const competitionRepository = new PrismaCompetitionRepository(db);
 export const countryRepository = new PrismaCountryRepository(db);
