@@ -5,6 +5,9 @@ import type { PositionCategory } from "../../../../features/football-data";
 import { apiError, apiSuccess, apiValidationError } from "../../../../server/lib/api-response";
 import { checkRateLimit } from "../../../../server/lib/rate-limiter";
 
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
+
 const searchSchema = z.object({
   q: z.string().max(100).default(""),
   limit: z.coerce.number().int().min(1).max(50).default(20),

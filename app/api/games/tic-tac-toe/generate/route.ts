@@ -5,6 +5,9 @@ import type { GameDifficulty, GameSeed } from "../../../../../features/games/cor
 import { apiError, apiSuccess, apiValidationError } from "../../../../../server/lib/api-response";
 import { checkRateLimit } from "../../../../../server/lib/rate-limiter";
 
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
+
 const generateSchema = z.object({
   difficulty: z.enum(["easy", "medium", "hard", "expert"]).default("medium"),
   seed: z.string().max(100).optional(),
