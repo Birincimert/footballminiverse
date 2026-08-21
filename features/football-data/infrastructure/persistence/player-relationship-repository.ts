@@ -392,6 +392,7 @@ export class PlayerRelationshipRepository {
   ): Promise<Player[]> {
     try {
       const boundedLimit = Math.min(limit, 50);
+      const isContinental = ["CL", "EL", "UCOL", "CLQ", "ELQ", "ECLQ"].includes(competitionId);
       const compCodes =
         competitionId === "CL"
           ? ["CL", "CLQ"]
@@ -429,6 +430,14 @@ export class PlayerRelationshipRepository {
           LIMIT ${boundedLimit};
         `;
       } else {
+        const compCondition = isContinental
+          ? Prisma.sql`EXISTS (SELECT 1 FROM appearances a WHERE a."playerId" = p.id AND a."competitionId" = ANY(${compCodes}::text[]))`
+          : Prisma.sql`EXISTS (
+              SELECT 1 FROM player_clubs pc2
+              JOIN clubs c2 ON pc2."clubId" = c2.id
+              WHERE pc2."playerId" = p.id AND c2."domesticCompetitionId" = ${competitionId}
+            )`;
+
         querySql = Prisma.sql`
           SELECT sub.* FROM (
             SELECT DISTINCT ON (p.id)
@@ -442,16 +451,7 @@ export class PlayerRelationshipRepository {
             JOIN players p ON pc1."playerId" = p.id
             LEFT JOIN countries c ON p."nationalityId" = c.id
             WHERE pc1."clubId" = ${clubId}
-              AND (
-                EXISTS (
-                  SELECT 1 FROM player_clubs pc2
-                  JOIN clubs c2 ON pc2."clubId" = c2.id
-                  WHERE pc2."playerId" = p.id AND c2."domesticCompetitionId" = ${competitionId}
-                )
-                OR EXISTS (
-                  SELECT 1 FROM appearances a WHERE a."playerId" = p.id AND a."competitionId" = ANY(${compCodes}::text[])
-                )
-              )
+              AND ${compCondition}
             ORDER BY p.id, p."marketValueEur" DESC NULLS LAST
           ) sub
           ORDER BY sub."marketValueEur" DESC NULLS LAST, sub."displayName" ASC
@@ -579,6 +579,7 @@ export class PlayerRelationshipRepository {
   ): Promise<Player[]> {
     try {
       const boundedLimit = Math.min(limit, 50);
+      const isContinental = ["CL", "EL", "UCOL", "CLQ", "ELQ", "ECLQ"].includes(competitionId);
       const compCodes =
         competitionId === "CL"
           ? ["CL", "CLQ"]
@@ -587,6 +588,10 @@ export class PlayerRelationshipRepository {
           : competitionId === "UCOL"
           ? ["UCOL", "ECLQ"]
           : [competitionId];
+
+      const compCondition = isContinental
+        ? Prisma.sql`EXISTS (SELECT 1 FROM appearances a WHERE a."playerId" = p.id AND a."competitionId" = ANY(${compCodes}::text[]))`
+        : Prisma.sql`cl."domesticCompetitionId" = ${competitionId}`;
 
       const sql = Prisma.sql`
         SELECT sub.* FROM (
@@ -601,10 +606,7 @@ export class PlayerRelationshipRepository {
           JOIN player_clubs pc ON pc."playerId" = p.id
           JOIN clubs cl ON pc."clubId" = cl.id
           LEFT JOIN countries c ON p."nationalityId" = c.id
-          WHERE cl."domesticCompetitionId" = ${competitionId}
-             OR EXISTS (
-                SELECT 1 FROM appearances a WHERE a."playerId" = p.id AND a."competitionId" = ANY(${compCodes}::text[])
-             )
+          WHERE ${compCondition}
           ORDER BY p.id, p."marketValueEur" DESC NULLS LAST
         ) sub
         ORDER BY sub."marketValueEur" DESC NULLS LAST, sub."displayName" ASC
@@ -666,6 +668,7 @@ export class PlayerRelationshipRepository {
     try {
       const boundedLimit = Math.min(limit, 50);
       const normalizedNat = nationalityId.toLowerCase();
+      const isContinental = ["CL", "EL", "UCOL", "CLQ", "ELQ", "ECLQ"].includes(competitionId);
       const compCodes =
         competitionId === "CL"
           ? ["CL", "CLQ"]
@@ -674,6 +677,10 @@ export class PlayerRelationshipRepository {
           : competitionId === "UCOL"
           ? ["UCOL", "ECLQ"]
           : [competitionId];
+
+      const compCondition = isContinental
+        ? Prisma.sql`EXISTS (SELECT 1 FROM appearances a WHERE a."playerId" = p.id AND a."competitionId" = ANY(${compCodes}::text[]))`
+        : Prisma.sql`cl."domesticCompetitionId" = ${competitionId}`;
 
       const sql = Prisma.sql`
         SELECT sub.* FROM (
@@ -689,9 +696,7 @@ export class PlayerRelationshipRepository {
           JOIN clubs cl ON pc."clubId" = cl.id
           LEFT JOIN countries c ON p."nationalityId" = c.id
           WHERE (p."nationalityId" = ${normalizedNat} OR LOWER(c.name) = ${normalizedNat} OR LOWER(c.code) = ${normalizedNat})
-            AND (cl."domesticCompetitionId" = ${competitionId} OR EXISTS (
-              SELECT 1 FROM appearances a WHERE a."playerId" = p.id AND a."competitionId" = ANY(${compCodes}::text[])
-            ))
+            AND ${compCondition}
           ORDER BY p.id, p."marketValueEur" DESC NULLS LAST
         ) sub
         ORDER BY sub."marketValueEur" DESC NULLS LAST, sub."displayName" ASC
@@ -752,6 +757,9 @@ export class PlayerRelationshipRepository {
   ): Promise<Player[]> {
     try {
       const boundedLimit = Math.min(limit, 50);
+      const isContinentalA = ["CL", "EL", "UCOL", "CLQ", "ELQ", "ECLQ"].includes(competitionIdA);
+      const isContinentalB = ["CL", "EL", "UCOL", "CLQ", "ELQ", "ECLQ"].includes(competitionIdB);
+
       const compCodesA =
         competitionIdA === "CL"
           ? ["CL", "CLQ"]
@@ -770,6 +778,14 @@ export class PlayerRelationshipRepository {
           ? ["UCOL", "ECLQ"]
           : [competitionIdB];
 
+      const filterA = isContinentalA
+        ? Prisma.sql`EXISTS (SELECT 1 FROM appearances a1 WHERE a1."playerId" = p.id AND a1."competitionId" = ANY(${compCodesA}::text[]))`
+        : Prisma.sql`EXISTS (SELECT 1 FROM player_clubs pc1 JOIN clubs cl1 ON pc1."clubId" = cl1.id WHERE pc1."playerId" = p.id AND cl1."domesticCompetitionId" = ${competitionIdA})`;
+
+      const filterB = isContinentalB
+        ? Prisma.sql`EXISTS (SELECT 1 FROM appearances a2 WHERE a2."playerId" = p.id AND a2."competitionId" = ANY(${compCodesB}::text[]))`
+        : Prisma.sql`EXISTS (SELECT 1 FROM player_clubs pc2 JOIN clubs cl2 ON pc2."clubId" = cl2.id WHERE pc2."playerId" = p.id AND cl2."domesticCompetitionId" = ${competitionIdB})`;
+
       const sql = Prisma.sql`
         SELECT sub.* FROM (
           SELECT DISTINCT ON (p.id)
@@ -781,25 +797,7 @@ export class PlayerRelationshipRepository {
                  c.id as "c_id", c.name as "c_name", c.code as "c_code", c."flagEmoji" as "c_flagEmoji", c.continent as "c_continent"
           FROM players p
           LEFT JOIN countries c ON p."nationalityId" = c.id
-          WHERE (
-            EXISTS (
-              SELECT 1 FROM player_clubs pc1
-              JOIN clubs cl1 ON pc1."clubId" = cl1.id
-              WHERE pc1."playerId" = p.id AND cl1."domesticCompetitionId" = ${competitionIdA}
-            ) OR EXISTS (
-              SELECT 1 FROM appearances a1
-              WHERE a1."playerId" = p.id AND a1."competitionId" = ANY(${compCodesA}::text[])
-            )
-          ) AND (
-            EXISTS (
-              SELECT 1 FROM player_clubs pc2
-              JOIN clubs cl2 ON pc2."clubId" = cl2.id
-              WHERE pc2."playerId" = p.id AND cl2."domesticCompetitionId" = ${competitionIdB}
-            ) OR EXISTS (
-              SELECT 1 FROM appearances a2
-              WHERE a2."playerId" = p.id AND a2."competitionId" = ANY(${compCodesB}::text[])
-            )
-          )
+          WHERE ${filterA} AND ${filterB}
           ORDER BY p.id, p."marketValueEur" DESC NULLS LAST
         ) sub
         ORDER BY sub."marketValueEur" DESC NULLS LAST, sub."displayName" ASC
@@ -855,6 +853,7 @@ export class PlayerRelationshipRepository {
 
   async hasPlayedInCompetition(playerId: string, competitionId: string): Promise<boolean> {
     try {
+      const isContinental = ["CL", "EL", "UCOL", "CLQ", "ELQ", "ECLQ"].includes(competitionId);
       const compCodes =
         competitionId === "CL"
           ? ["CL", "CLQ"]
@@ -864,21 +863,15 @@ export class PlayerRelationshipRepository {
           ? ["UCOL", "ECLQ"]
           : [competitionId];
 
+      const compFilter = isContinental
+        ? Prisma.sql`EXISTS (SELECT 1 FROM appearances a WHERE a."playerId" = p.id AND a."competitionId" = ANY(${compCodes}::text[]))`
+        : Prisma.sql`EXISTS (SELECT 1 FROM player_clubs pc JOIN clubs cl ON pc."clubId" = cl.id WHERE pc."playerId" = p.id AND cl."domesticCompetitionId" = ${competitionId})`;
+
       const sql = Prisma.sql`
         SELECT 1 as matched
         FROM players p
         WHERE p.id = ${playerId}
-          AND (
-            EXISTS (
-              SELECT 1 FROM player_clubs pc
-              JOIN clubs cl ON pc."clubId" = cl.id
-              WHERE pc."playerId" = p.id AND cl."domesticCompetitionId" = ${competitionId}
-            )
-            OR EXISTS (
-              SELECT 1 FROM appearances a
-              WHERE a."playerId" = p.id AND a."competitionId" = ANY(${compCodes}::text[])
-            )
-          )
+          AND ${compFilter}
         LIMIT 1;
       `;
 

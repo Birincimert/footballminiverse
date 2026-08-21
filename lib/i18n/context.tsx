@@ -49,27 +49,60 @@ function interpolate(template: string, params?: TranslationParams): string {
   });
 }
 
-function getInitialLocale(): Locale {
+let currentClientLocale: Locale = DEFAULT_LOCALE;
+const listeners = new Set<() => void>();
+
+function notifyLocaleChange() {
+  listeners.forEach((listener) => listener());
+}
+
+function subscribeLocale(callback: () => void): () => void {
+  listeners.add(callback);
+  if (typeof window !== "undefined") {
+    window.addEventListener("storage", callback);
+  }
+  return () => {
+    listeners.delete(callback);
+    if (typeof window !== "undefined") {
+      window.removeEventListener("storage", callback);
+    }
+  };
+}
+
+function getClientLocaleSnapshot(): Locale {
   if (typeof window === "undefined") return DEFAULT_LOCALE;
   try {
     const stored = localStorage.getItem(STORAGE_KEY) as Locale | null;
     if (stored && SUPPORTED_LOCALES.includes(stored)) {
+      currentClientLocale = stored;
       return stored;
     }
     const browserLang = navigator.language?.split("-")[0]?.toLowerCase() as Locale;
     if (SUPPORTED_LOCALES.includes(browserLang)) {
+      currentClientLocale = browserLang;
       return browserLang;
     }
   } catch {
-    // Ignore storage access errors
+    // Ignore storage errors
   }
+  return currentClientLocale;
+}
+
+function getServerLocaleSnapshot(): Locale {
   return DEFAULT_LOCALE;
 }
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(() => getInitialLocale());
+  const storeLocale = React.useSyncExternalStore(
+    subscribeLocale,
+    getClientLocaleSnapshot,
+    getServerLocaleSnapshot
+  );
+  const [overrideLocale, setOverrideLocale] = useState<Locale | null>(null);
 
-  // Synchronize html lang attribute with current locale
+  const locale = overrideLocale ?? storeLocale;
+
+  // Synchronize html lang attribute when locale changes
   useEffect(() => {
     if (typeof document !== "undefined") {
       document.documentElement.lang = locale;
@@ -78,7 +111,8 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
 
   const setLocale = useCallback((newLocale: Locale) => {
     if (!SUPPORTED_LOCALES.includes(newLocale)) return;
-    setLocaleState(newLocale);
+    setOverrideLocale(newLocale);
+    currentClientLocale = newLocale;
     try {
       localStorage.setItem(STORAGE_KEY, newLocale);
       if (typeof document !== "undefined") {
@@ -87,6 +121,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
     } catch {
       // Ignore storage errors
     }
+    notifyLocaleChange();
   }, []);
 
   const t = useCallback(

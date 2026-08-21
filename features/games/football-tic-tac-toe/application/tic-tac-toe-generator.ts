@@ -114,60 +114,63 @@ export class TicTacToeGenerator implements IGameGenerator<TicTacToeGeneratorOpti
       // Find compatible columns for these 3 row criteria
       const compatibleCols: { crit: CellCriterion; counts: number[] }[] = [];
 
-      for (const colCrit of shuffledColPool) {
-        // (a) Obvious club ↔ own domestic league pair prohibition
-        if (rowCriteria.some((r) => isObviousClubLeaguePair(r, colCrit))) {
-          continue;
+      // Pre-filter valid column candidates based on static invariants
+      const validColCandidates = shuffledColPool.filter((colCrit) => {
+        if (rowCriteria!.some((r) => isObviousClubLeaguePair(r, colCrit))) {
+          return false;
         }
-
-        // (b) Country x Country prohibition
-        if (
-          rowCriteria.some((r) => r.type === "NATIONALITY" && colCrit.type === "NATIONALITY")
-        ) {
-          continue;
+        if (rowCriteria!.some((r) => r.type === "NATIONALITY" && colCrit.type === "NATIONALITY")) {
+          return false;
         }
-
-        // (c) Hard & Expert tier domestic league prohibition
-        if (difficulty === "hard" || difficulty === "expert") {
-          if (colCrit.metadata?.competitionType === "DOMESTIC_LEAGUE") {
-            continue;
-          }
+        if ((difficulty === "hard" || difficulty === "expert") && colCrit.metadata?.competitionType === "DOMESTIC_LEAGUE") {
+          return false;
         }
+        return true;
+      });
 
-        // Evaluate candidate solvability against all 3 rows
-        let fits = true;
-        const counts: number[] = [];
+      const BATCH_SIZE = 12;
+      for (let bIdx = 0; bIdx < validColCandidates.length; bIdx += BATCH_SIZE) {
+        const batch = validColCandidates.slice(bIdx, bIdx + BATCH_SIZE);
 
-        for (const rowCrit of rowCriteria) {
-          let count = 10;
-          if (this.queryService && !options.skipCandidateValidation) {
-            count = await this.evaluateCellCandidates(rowCrit, colCrit);
-          }
-          if (count < effectiveMinCandidates) {
-            fits = false;
-            break;
-          }
-          counts.push(count);
-        }
+        const batchResults = await Promise.all(
+          batch.map(async (colCrit) => {
+            if (!this.queryService || options.skipCandidateValidation) {
+              return { colCrit, counts: [10, 10, 10], fits: true };
+            }
 
-        if (fits) {
-          compatibleCols.push({ crit: colCrit, counts });
-
-          // Early termination: Check if we have at least 3 compatible columns with >= 2 distinct types
-          if (compatibleCols.length >= 3) {
-            const availableTypes = new Set(compatibleCols.map((c) => c.crit.type));
-            if (availableTypes.size >= 2) {
-              // Select 3 columns ensuring >= 2 distinct types
-              let selectedCols: [CellCriterion, CellCriterion, CellCriterion] | null = null;
-              for (let i = 0; i <= compatibleCols.length - 3; i++) {
-                const sub = compatibleCols.slice(i, i + 3).map((c) => c.crit);
-                if (new Set(sub.map((c) => c.type)).size >= 2) {
-                  selectedCols = sub as [CellCriterion, CellCriterion, CellCriterion];
-                  break;
-                }
+            const counts: number[] = [];
+            for (const rCrit of rowCriteria!) {
+              const count = await this.evaluateCellCandidates(rCrit, colCrit);
+              if (count < effectiveMinCandidates) {
+                return { colCrit, counts: [], fits: false };
               }
+              counts.push(count);
+            }
+            return { colCrit, counts, fits: true };
+          })
+        );
 
-              if (selectedCols) {
+        for (const res of batchResults) {
+          if (res.fits) {
+            compatibleCols.push({ crit: res.colCrit, counts: res.counts });
+          }
+        }
+
+        // Early termination: Check if we have at least 3 compatible columns with >= 2 distinct types
+        if (compatibleCols.length >= 3) {
+          const availableTypes = new Set(compatibleCols.map((c) => c.crit.type));
+          if (availableTypes.size >= 2) {
+            // Select 3 columns ensuring >= 2 distinct types
+            let selectedCols: [CellCriterion, CellCriterion, CellCriterion] | null = null;
+            for (let i = 0; i <= compatibleCols.length - 3; i++) {
+              const sub = compatibleCols.slice(i, i + 3).map((c) => c.crit);
+              if (new Set(sub.map((c) => c.type)).size >= 2) {
+                selectedCols = sub as [CellCriterion, CellCriterion, CellCriterion];
+                break;
+              }
+            }
+
+            if (selectedCols) {
                 // Construct the 3x3 grid
                 const grid: GridCell[][] = [];
                 let totalPossibleSolutions = 0;
@@ -222,7 +225,6 @@ export class TicTacToeGenerator implements IGameGenerator<TicTacToeGeneratorOpti
           }
         }
       }
-    }
 
     // Deterministic fallback meeting all invariants
     return this.createDeterministicFallback(seed, difficulty);
