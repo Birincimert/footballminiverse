@@ -202,7 +202,7 @@ export class PlayerQueryRepository {
   }
 
   async getAll(limit: number = 50, offset: number = 0): Promise<Player[]> {
-    const boundedLimit = Math.min(limit, 50);
+    const boundedLimit = Math.min(limit, 500);
     const records = await this.db.player.findMany({
       take: boundedLimit,
       skip: offset,

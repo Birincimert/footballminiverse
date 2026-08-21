@@ -365,7 +365,7 @@ export class InMemoryPlayerRepository implements IPlayerRepository {
   }
 
   async getAll(limit: number = 50, offset: number = 0): Promise<Player[]> {
-    const boundedLimit = Math.min(limit, 50);
+    const boundedLimit = Math.min(limit, 500);
     return this.players.slice(offset, offset + boundedLimit);
   }
 

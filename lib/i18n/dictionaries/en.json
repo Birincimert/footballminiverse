@@ -171,6 +171,91 @@
         "cellNotFound": "Cell not found on board.",
         "boardReset": "Board reset. Pick a cell to start playing!"
       }
+    },
+    "guessThePlayer": {
+      "title": "Guess the Player",
+      "subtitle": "Football Deduction Challenge",
+      "description": "Identify the mystery footballer through progressive clues: clubs, nationality, age, honors, and career timeline.",
+      "dailyTitle": "Daily Deduction — {date}",
+      "instructions": "Use progressively revealed clues to deduce the hidden footballer. Search and select your guess!",
+      "attemptsRemaining": "{remaining} attempts remaining",
+      "attemptsUsed": "{current} of {max} attempts",
+      "newGame": "New Game",
+      "restart": "Restart",
+      "giveUp": "Give Up",
+      "playAgain": "Play Again",
+      "shareResult": "Share Result",
+      "makeGuess": "Submit Guess",
+      "openSearch": "Select Footballer to Guess...",
+      "statusGenerating": "Selecting mystery footballer from world database...",
+      "clues": {
+        "title": "Deduction Clues",
+        "subtitle": "Clues unlock progressively with each attempt",
+        "nationality": "Nationality",
+        "position": "Position & Style",
+        "birthEra": "Era & Age",
+        "honors": "Trophies & Honors Won",
+        "careerPath": "Career Overview",
+        "peakValue": "Peak Valuation & Caps",
+        "locked": "Locked Clue",
+        "lockedDesc": "Unlocks on next attempt",
+        "unlocked": "Unlocked"
+      },
+      "career": {
+        "title": "Career Path Timeline",
+        "subtitle": "Chronological transfer journey",
+        "hiddenClub": "Hidden Club",
+        "present": "Present",
+        "loan": "Loan",
+        "step": "Step {number}"
+      },
+      "search": {
+        "title": "Guess the Footballer",
+        "placeholder": "Type player name (e.g. Messi, Haaland, Zidane, Modric)...",
+        "emptyTitle": "Search 50,000+ Footballers",
+        "emptySubtitle": "Type any footballer's name to submit your guess.",
+        "noResultsTitle": "No footballers found for \"{query}\"",
+        "noResultsSubtitle": "Check spelling or search by common last name.",
+        "keyboardNavigate": "Use ↑ ↓",
+        "keyboardSelect": "Enter to pick",
+        "keyboardExit": "Esc to exit"
+      },
+      "feedback": {
+        "correctTitle": "Brilliant! You Found Him!",
+        "correctSubtitle": "You correctly identified {player} in {attempts} attempts!",
+        "incorrectTitle": "Incorrect Guess",
+        "incorrectSubtitle": "That was not the mystery footballer. A new clue has been unlocked!",
+        "gameOverTitle": "Game Over",
+        "gameOverSubtitle": "You ran out of attempts! The mystery footballer was {player}.",
+        "surrenderTitle": "Mystery Footballer Revealed",
+        "surrenderSubtitle": "The secret footballer was {player}.",
+        "match": "Match",
+        "noMatch": "No Match",
+        "sameNationality": "Same Nationality",
+        "diffNationality": "Different Nationality",
+        "samePosition": "Same Position",
+        "diffPosition": "Different Position",
+        "sameEra": "Same Era (±3 yrs)",
+        "diffEra": "Different Era",
+        "sharedClub": "Shared Club History",
+        "noSharedClub": "No Shared Clubs"
+      },
+      "history": {
+        "title": "Guess History",
+        "empty": "No guesses submitted yet. Make your first guess above!"
+      },
+      "completion": {
+        "victoryTitle": "Victory!",
+        "defeatTitle": "Better Luck Next Time!",
+        "solvedSubtitle": "Sensational football trivia deduction!",
+        "unsolvedSubtitle": "Keep practicing your career knowledge!",
+        "finalScore": "Final Score",
+        "attempts": "Attempts",
+        "time": "Time",
+        "multiplier": "Multiplier",
+        "copiedToClipboard": "Result copied to clipboard!",
+        "shareText": "⚽ FootballMiniverse — Guess the Player\n🎯 Solved in {attempts}/{max} attempts\n🏆 Score: {score} pts\nPlay now: {url}"
+      }
     }
   }
 }

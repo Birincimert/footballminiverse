@@ -171,6 +171,91 @@
         "cellNotFound": "Casella non trovata sulla griglia.",
         "boardReset": "Griglia azzerata. Seleziona una casella per iniziare a giocare!"
       }
+    },
+    "guessThePlayer": {
+      "title": "Guess the Player",
+      "subtitle": "Sfida di Deduzione Calciatori",
+      "description": "Indovina il calciatore misterioso attraverso indizi progressivi: squadre, nazionalità, età, trofei e carriera.",
+      "dailyTitle": "Deduzione del Giorno — {date}",
+      "instructions": "Usa gli indizi svelati progressivamente per dedurre il calciatore nascosto. Cerca e seleziona il tuo tentativo!",
+      "attemptsRemaining": "{remaining} tentativi rimasti",
+      "attemptsUsed": "{current} di {max} tentativi",
+      "newGame": "Nuova Partita",
+      "restart": "Ricomincia",
+      "giveUp": "Arrenditi",
+      "playAgain": "Gioca Ancora",
+      "shareResult": "Condividi Risultato",
+      "makeGuess": "Indovina",
+      "openSearch": "Seleziona il Calciatore da Indovinare...",
+      "statusGenerating": "Selezione del calciatore misterioso dal database mondiale...",
+      "clues": {
+        "title": "Indizi di Deduzione",
+        "subtitle": "Gli indizi si sbloccano ad ogni tentativo fallito",
+        "nationality": "Nazionalità",
+        "position": "Ruolo e Stile",
+        "birthEra": "Epoca ed Età",
+        "honors": "Titoli e Trofei Vinti",
+        "careerPath": "Panoramica della Carriera",
+        "peakValue": "Valore Massimo e Presenze Nazionali",
+        "locked": "Indizio Bloccato",
+        "lockedDesc": "Si sblocca al prossimo tentativo",
+        "unlocked": "Sbloccato"
+      },
+      "career": {
+        "title": "Cronologia della Carriera",
+        "subtitle": "Storico cronologico dei trasferimenti",
+        "hiddenClub": "Squadra Nascosta",
+        "present": "Attuale",
+        "loan": "Prestito",
+        "step": "Tappa {number}"
+      },
+      "search": {
+        "title": "Indovina il Calciatore",
+        "placeholder": "Digita il nome del giocatore (es. Messi, Haaland, Zidane, Modric)...",
+        "emptyTitle": "Cerca tra oltre 50.000 calciatori",
+        "emptySubtitle": "Digita il nome di qualsiasi calciatore per inviare il tuo tentativo.",
+        "noResultsTitle": "Nessun calciatore trovato per \"{query}\"",
+        "noResultsSubtitle": "Verifica l'ortografia o cerca per cognome comune.",
+        "keyboardNavigate": "Usa ↑ ↓ per navigare",
+        "keyboardSelect": "Invio per selezionare",
+        "keyboardExit": "Esc per uscire"
+      },
+      "feedback": {
+        "correctTitle": "Grandioso! Lo hai trovato!",
+        "correctSubtitle": "Hai identificato correttamente {player} in {attempts} tentativi!",
+        "incorrectTitle": "Tentativo Errato",
+        "incorrectSubtitle": "Non era questo il calciatore misterioso. Un nuovo indizio è stato sbloccato!",
+        "gameOverTitle": "Partita Terminata",
+        "gameOverSubtitle": "Hai esaurito i tentativi! Il calciatore misterioso era {player}.",
+        "surrenderTitle": "Calciatore Misterioso Rivelato",
+        "surrenderSubtitle": "Il calciatore misterioso era {player}.",
+        "match": "Corrisponde",
+        "noMatch": "Non corrisponde",
+        "sameNationality": "Stessa Nazionalità",
+        "diffNationality": "Nazionalità Diversa",
+        "samePosition": "Stesso Ruolo",
+        "diffPosition": "Ruolo Diverso",
+        "sameEra": "Stessa Epoca (±3 anni)",
+        "diffEra": "Epoca Diversa",
+        "sharedClub": "Squadre in Comune",
+        "noSharedClub": "Nessuna Squadra in Comune"
+      },
+      "history": {
+        "title": "Cronologia Tentativi",
+        "empty": "Nessun tentativo inviato finora. Fai il tuo primo tentativo qui sopra!"
+      },
+      "completion": {
+        "victoryTitle": "Vittoria!",
+        "defeatTitle": "Più fortuna la prossima volta!",
+        "solvedSubtitle": "Sensazionale deduzione e conoscenza calcistica!",
+        "unsolvedSubtitle": "Continua ad allenare la tua memoria sulla storia del calcio!",
+        "finalScore": "Punteggio Finale",
+        "attempts": "Tentativi",
+        "time": "Tempo",
+        "multiplier": "Moltiplicatore",
+        "copiedToClipboard": "Risultato copiato negli appunti!",
+        "shareText": "⚽ FootballMiniverse — Guess the Player\n🎯 Risolto in {attempts}/{max} tentativi\n🏆 Punteggio: {score} pt\nGioca ora: {url}"
+      }
     }
   }
 }

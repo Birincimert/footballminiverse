@@ -23,7 +23,7 @@ export function GameDiscovery() {
       title: t("discovery.games.guessThePlayer.title"),
       category: t("discovery.games.guessThePlayer.category"),
       description: t("discovery.games.guessThePlayer.description"),
-      status: "Coming Soon",
+      status: "Available",
       iconType: "user",
     },
     {

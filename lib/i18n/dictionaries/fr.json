@@ -171,6 +171,91 @@
         "cellNotFound": "Case introuvable sur la grille.",
         "boardReset": "Grille réinitialisée. Choisissez une case pour jouer !"
       }
+    },
+    "guessThePlayer": {
+      "title": "Guess the Player",
+      "subtitle": "Défi de Déduction Football",
+      "description": "Découvrez le footballeur mystère grâce à des indices progressifs : clubs, nationalité, âge, palmarès et parcours.",
+      "dailyTitle": "Déduction Quotidienne — {date}",
+      "instructions": "Utilisez les indices révélés progressivement pour identifier le footballeur mystère. Recherchez et validez votre choix !",
+      "attemptsRemaining": "{remaining} tentatives restantes",
+      "attemptsUsed": "{current} sur {max} tentatives",
+      "newGame": "Nouvelle Partie",
+      "restart": "Recommencer",
+      "giveUp": "Abandonner",
+      "playAgain": "Rejouer",
+      "shareResult": "Partager le Résultat",
+      "makeGuess": "Deviner",
+      "openSearch": "Sélectionner un Joueur à Deviner...",
+      "statusGenerating": "Sélection d'un footballeur mystère dans la base mondiale...",
+      "clues": {
+        "title": "Indices de Déduction",
+        "subtitle": "Les indices se débloquent à chaque tentative",
+        "nationality": "Nationalité",
+        "position": "Poste et Style",
+        "birthEra": "Époque et Âge",
+        "honors": "Titres et Trophées Remportés",
+        "careerPath": "Aperçu de Carrière",
+        "peakValue": "Valeur Marchande et Sélections",
+        "locked": "Indice Verrouillé",
+        "lockedDesc": "Se débloque à la prochaine tentative",
+        "unlocked": "Débloqué"
+      },
+      "career": {
+        "title": "Chronologie de Carrière",
+        "subtitle": "Historique chronologique des transferts",
+        "hiddenClub": "Club Masqué",
+        "present": "Actuel",
+        "loan": "Prêt",
+        "step": "Étape {number}"
+      },
+      "search": {
+        "title": "Devinez le Footballeur",
+        "placeholder": "Tapez le nom d'un joueur (ex. Messi, Haaland, Zidane, Modric)...",
+        "emptyTitle": "Recherchez parmi plus de 50 000 footballeurs",
+        "emptySubtitle": "Tapez le nom d'un joueur pour soumettre votre réponse.",
+        "noResultsTitle": "Aucun joueur trouvé pour \"{query}\"",
+        "noResultsSubtitle": "Vérifiez l'orthographe ou cherchez par nom de famille.",
+        "keyboardNavigate": "Utilisez ↑ ↓ pour naviguer",
+        "keyboardSelect": "Entrée pour choisir",
+        "keyboardExit": "Échap pour quitter"
+      },
+      "feedback": {
+        "correctTitle": "Bravo ! Vous l'avez trouvé !",
+        "correctSubtitle": "Vous avez correctement identifié {player} en {attempts} tentatives !",
+        "incorrectTitle": "Mauvaise Réponse",
+        "incorrectSubtitle": "Ce n'est pas le joueur mystère. Un nouvel indice vient d'être débloqué !",
+        "gameOverTitle": "Partie Terminée",
+        "gameOverSubtitle": "Vous n'avez plus de tentatives ! Le joueur mystère était {player}.",
+        "surrenderTitle": "Joueur Mystère Révélé",
+        "surrenderSubtitle": "Le joueur mystère était {player}.",
+        "match": "Correspond",
+        "noMatch": "Ne correspond pas",
+        "sameNationality": "Même Nationalité",
+        "diffNationality": "Nationalité Différente",
+        "samePosition": "Même Poste",
+        "diffPosition": "Poste Différent",
+        "sameEra": "Même Époque (±3 ans)",
+        "diffEra": "Époque Différente",
+        "sharedClub": "Clubs en Commun",
+        "noSharedClub": "Aucun Club en Commun"
+      },
+      "history": {
+        "title": "Historique des Tentatives",
+        "empty": "Aucune tentative pour l'instant. Faites votre première proposition ci-dessus !"
+      },
+      "completion": {
+        "victoryTitle": "Victoire !",
+        "defeatTitle": "Plus de chance la prochaine fois !",
+        "solvedSubtitle": "Une déduction footballistique remarquable !",
+        "unsolvedSubtitle": "Continuez à enrichir votre culture football !",
+        "finalScore": "Score Final",
+        "attempts": "Tentatives",
+        "time": "Temps",
+        "multiplier": "Multiplicateur",
+        "copiedToClipboard": "Résultat copié dans le presse-papiers !",
+        "shareText": "⚽ FootballMiniverse — Guess the Player\n🎯 Résolu en {attempts}/{max} tentatives\n🏆 Score : {score} pts\nJouez maintenant : {url}"
+      }
     }
   }
 }

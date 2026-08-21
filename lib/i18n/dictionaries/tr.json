@@ -171,6 +171,91 @@
         "cellNotFound": "Hücre tabloda bulunamadı.",
         "boardReset": "Tablo sıfırlandı. Oynamak için bir hücre seçin!"
       }
+    },
+    "guessThePlayer": {
+      "title": "Guess the Player",
+      "subtitle": "Futbolcu Tahmin Bulmacası",
+      "description": "Kademeli ipuçlarıyla gizli futbolcuyu keşfet: kulüpler, milliyet, yaş, kupalar ve kariyer geçmişi.",
+      "dailyTitle": "Günün Tahmini — {date}",
+      "instructions": "Açılan ipuçlarını kullanarak gizemli futbolcuyu tahmin et. Arama çubuğundan seçimini yap!",
+      "attemptsRemaining": "{remaining} tahmin hakkı kaldı",
+      "attemptsUsed": "{current} / {max} tahmin",
+      "newGame": "Yeni Oyun",
+      "restart": "Yeniden Başlat",
+      "giveUp": "Pes Et",
+      "playAgain": "Tekrar Oyna",
+      "shareResult": "Sonucu Paylaş",
+      "makeGuess": "Tahmin Et",
+      "openSearch": "Tahmin Edilecek Futbolcuyu Seç...",
+      "statusGenerating": "Dünya futbol veri tabanından gizemli futbolcu seçiliyor...",
+      "clues": {
+        "title": "Tahmin İpuçları",
+        "subtitle": "Her yanlış tahminde yeni bir ipucu açılır",
+        "nationality": "Milliyet",
+        "position": "Mevki & Stil",
+        "birthEra": "Dönem & Yaş",
+        "honors": "Kazanılan Kupalar & Başarılar",
+        "careerPath": "Kariyer Özeti",
+        "peakValue": "Piyasa Değeri & Milli Maç",
+        "locked": "Kilitli İpucu",
+        "lockedDesc": "Sonraki tahminde açılır",
+        "unlocked": "Açık"
+      },
+      "career": {
+        "title": "Kariyer Yolculuğu Zaman Çizelgesi",
+        "subtitle": "Kronolojik kulüp geçmişi",
+        "hiddenClub": "Gizli Kulüp",
+        "present": "Günümüz",
+        "loan": "Kiralık",
+        "step": "{number}. Adım"
+      },
+      "search": {
+        "title": "Futbolcuyu Tahmin Et",
+        "placeholder": "Oyuncu adı yazın (örn. Messi, Haaland, Zidane, Arda Güler)...",
+        "emptyTitle": "50.000+ Futbolcu Arasında Ara",
+        "emptySubtitle": "Tahmin etmek istediğin futbolcunun adını yaz.",
+        "noResultsTitle": "\"{query}\" için futbolcu bulunamadı",
+        "noResultsSubtitle": "Yazımı kontrol et veya yaygın soyadı ile aramayı dene.",
+        "keyboardNavigate": "↑ ↓ ile gezin",
+        "keyboardSelect": "Enter ile seç",
+        "keyboardExit": "Esc ile kapat"
+      },
+      "feedback": {
+        "correctTitle": "Tebrikler! Doğru Futbolcu!",
+        "correctSubtitle": "{player} futbolcusunu {attempts} denemede doğru bildiniz!",
+        "incorrectTitle": "Yanlış Tahmin",
+        "incorrectSubtitle": "Aradığımız futbolcu bu değildi. Yeni bir ipucu açıldı!",
+        "gameOverTitle": "Oyun Bitti",
+        "gameOverSubtitle": "Tahmin haklarınız tükendi! Gizli futbolcu: {player}.",
+        "surrenderTitle": "Gizli Futbolcu Açıklandı",
+        "surrenderSubtitle": "Aradığımız futbolcu {player} idi.",
+        "match": "Eşleşti",
+        "noMatch": "Eşleşmedi",
+        "sameNationality": "Aynı Milliyet",
+        "diffNationality": "Farklı Milliyet",
+        "samePosition": "Aynı Mevki",
+        "diffPosition": "Farklı Mevki",
+        "sameEra": "Aynı Dönem (±3 yıl)",
+        "diffEra": "Farklı Dönem",
+        "sharedClub": "Ortak Kulüp Geçmişi",
+        "noSharedClub": "Ortak Kulüp Yok"
+      },
+      "history": {
+        "title": "Tahmin Geçmişi",
+        "empty": "Henüz tahmin yapılmadı. Yukarıdan ilk tahminini yap!"
+      },
+      "completion": {
+        "victoryTitle": "Zafer!",
+        "defeatTitle": "Bir Dahaki Sefere!",
+        "solvedSubtitle": "Mükemmel bir futbol bilgisi ve çıkarım!",
+        "unsolvedSubtitle": "Futbolcu kariyerlerini keşfetmeye devam et!",
+        "finalScore": "Toplam Skor",
+        "attempts": "Tahmin Sayısı",
+        "time": "Süre",
+        "multiplier": "Çarpan",
+        "copiedToClipboard": "Sonuç panoya kopyalandı!",
+        "shareText": "⚽ FootballMiniverse — Guess the Player\n🎯 {attempts}/{max} denemede çözüldü\n🏆 Skor: {score} puan\nHemen oyna: {url}"
+      }
     }
   }
 }

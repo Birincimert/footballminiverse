@@ -19,6 +19,7 @@ export type {
   NationalTeam,
   Player,
   PlayerClubHistory,
+  PlayerHonor,
   PlayerNationalTeamHistory,
   PlayerValuation,
   Transfer,
