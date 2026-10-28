@@ -66,6 +66,14 @@ export interface TicTacToeGeneratorOptions {
   customCriteriaIds?: string[]; // Custom Mode enabled criterion IDs
 }
 
+const globalCircuit = globalThis as unknown as {
+  dbUnreachableUntilMs?: number;
+};
+
+function isDbCircuitOpen(): boolean {
+  return Date.now() < (globalCircuit.dbUnreachableUntilMs ?? 0);
+}
+
 export class TicTacToeGenerator implements IGameGenerator<TicTacToeGeneratorOptions, TicTacToeBoard> {
   readonly gameType = "football-tic-tac-toe" as const;
   private readonly queryService?: TicTacToeQueryService;
@@ -128,9 +136,13 @@ export class TicTacToeGenerator implements IGameGenerator<TicTacToeGeneratorOpti
         continue;
       }
 
-      // Determine candidate threshold for this attempt (gracefully relax if needed on higher attempts)
+      // Determine candidate threshold for this attempt (gracefully relax if needed on higher attempts or when DB circuit breaker is open)
       const effectiveMinCandidates =
-        attempt >= 10 ? 1 : attempt >= 5 ? Math.min(targetMinCandidates, 2) : targetMinCandidates;
+        isDbCircuitOpen() || attempt >= 10
+          ? 1
+          : attempt >= 5
+            ? Math.min(targetMinCandidates, 2)
+            : targetMinCandidates;
 
       const minRowTypes = isCustomMode
         ? attempt >= 15
@@ -193,17 +205,31 @@ export class TicTacToeGenerator implements IGameGenerator<TicTacToeGeneratorOpti
         return true;
       });
 
-      const BATCH_SIZE = !this.queryService || options.skipCandidateValidation ? validColCandidates.length || 1 : 12;
+      const skipDb = !this.queryService || Boolean(options.skipCandidateValidation);
+      const BATCH_SIZE = skipDb || isDbCircuitOpen() ? validColCandidates.length || 1 : 3;
+
+      // Single-connection probe on cold start before launching parallel batch queries
+      if (!skipDb && !isDbCircuitOpen() && attempt === 0 && validColCandidates.length > 0) {
+        await this.evaluateCellCandidates(rowCriteria[0], validColCandidates[0]);
+      }
+
+      if (!skipDb && isDbCircuitOpen() && !isCustomMode) {
+        return this.createDeterministicFallback(seed, difficulty);
+      }
+
       for (let bIdx = 0; bIdx < validColCandidates.length; bIdx += BATCH_SIZE) {
         const batch = validColCandidates.slice(bIdx, bIdx + BATCH_SIZE);
 
         const batchResults =
-          !this.queryService || options.skipCandidateValidation
+          skipDb || (isDbCircuitOpen() && isCustomMode)
             ? batch.map((colCrit) => ({ colCrit, counts: [10, 10, 10], fits: true }))
             : await Promise.all(
                 batch.map(async (colCrit) => {
                   const counts: number[] = [];
                   for (const rCrit of rowCriteria!) {
+                    if (isDbCircuitOpen() && !isCustomMode) {
+                      return { colCrit, counts: [], fits: false };
+                    }
                     const count = await this.evaluateCellCandidates(rCrit, colCrit);
                     if (count < effectiveMinCandidates) {
                       return { colCrit, counts: [], fits: false };
@@ -213,6 +239,10 @@ export class TicTacToeGenerator implements IGameGenerator<TicTacToeGeneratorOpti
                   return { colCrit, counts, fits: true };
                 })
               );
+
+        if (!skipDb && isDbCircuitOpen() && !isCustomMode) {
+          return this.createDeterministicFallback(seed, difficulty);
+        }
 
         for (const res of batchResults) {
           if (res.fits) {
@@ -415,7 +445,9 @@ export class TicTacToeGenerator implements IGameGenerator<TicTacToeGeneratorOpti
       count = 0;
     }
 
-    TicTacToeGenerator.globalCandidateCache.set(cacheKey, count);
+    if (!isDbCircuitOpen()) {
+      TicTacToeGenerator.globalCandidateCache.set(cacheKey, count);
+    }
     return count;
   }
 

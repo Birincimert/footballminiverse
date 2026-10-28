@@ -14,6 +14,30 @@ import type {
 import type { PositionCategory, PreferredFoot } from "../../domain/value-objects";
 import { calculatePlayerMatchRank, normalizeSearchText } from "../search/text-normalizer";
 
+const globalCircuit = globalThis as unknown as {
+  dbUnreachableUntilMs?: number;
+};
+
+function isDbCircuitOpen(): boolean {
+  return Date.now() < (globalCircuit.dbUnreachableUntilMs ?? 0);
+}
+
+function recordDbFailure(err: unknown): void {
+  const msg = (err instanceof Error ? err.message : String(err)).toLowerCase();
+  if (
+    msg.includes("timeout exceeded when trying to connect") ||
+    msg.includes("connection terminated due to connection timeout") ||
+    msg.includes("timeout expired") ||
+    msg.includes("econnrefused") ||
+    msg.includes("etimedout") ||
+    msg.includes("ehostunreach") ||
+    msg.includes("enotfound") ||
+    msg.includes("can't reach database server")
+  ) {
+    globalCircuit.dbUnreachableUntilMs = Date.now() + 15_000;
+  }
+}
+
 export class PlayerSearchRepository {
   private readonly searchCache = new Map<string, { timestamp: number; results: PlayerSearchResult[] }>();
 
@@ -31,6 +55,10 @@ export class PlayerSearchRepository {
     const cached = this.searchCache.get(cacheKey);
     if (cached && Date.now() - cached.timestamp < 60000) {
       return cached.results;
+    }
+
+    if (isDbCircuitOpen()) {
+      return this.fallbackRepo ? this.fallbackRepo.search(query, options) : [];
     }
 
     try {
@@ -287,6 +315,7 @@ export class PlayerSearchRepository {
       this.searchCache.set(cacheKey, { timestamp: Date.now(), results: sliced });
       return sliced;
     } catch (e) {
+      recordDbFailure(e);
       console.error("SQL Search error:", e);
       return this.fallbackRepo ? this.fallbackRepo.search(query, options) : [];
     }

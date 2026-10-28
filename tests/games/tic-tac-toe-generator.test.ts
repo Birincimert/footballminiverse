@@ -145,4 +145,80 @@ describe("TicTacToeGenerator (Deterministic Board Generation)", () => {
       )
     ).rejects.toThrow(CustomCriteriaGenerationError);
   });
+
+  it("circuit-breaks immediately and returns a valid fallback board when the database connection times out", async () => {
+    const globalCircuit = globalThis as unknown as { dbUnreachableUntilMs?: number };
+    let dbCallCount = 0;
+
+    const failingQueryService = {
+      findPlayersWhoPlayedForBothClubs: async () => {
+        dbCallCount++;
+        globalCircuit.dbUnreachableUntilMs = Date.now() + 15_000;
+        return [];
+      },
+      findPlayersByClubAndNationality: async () => {
+        dbCallCount++;
+        globalCircuit.dbUnreachableUntilMs = Date.now() + 15_000;
+        return [];
+      },
+      findPlayersByClubAndCompetition: async () => {
+        dbCallCount++;
+        globalCircuit.dbUnreachableUntilMs = Date.now() + 15_000;
+        return [];
+      },
+      findPlayersByClubAndWonCompetition: async () => {
+        dbCallCount++;
+        globalCircuit.dbUnreachableUntilMs = Date.now() + 15_000;
+        return [];
+      },
+      findPlayersByNationalityAndCompetition: async () => {
+        dbCallCount++;
+        globalCircuit.dbUnreachableUntilMs = Date.now() + 15_000;
+        return [];
+      },
+      findPlayersByNationalityAndWonCompetition: async () => {
+        dbCallCount++;
+        globalCircuit.dbUnreachableUntilMs = Date.now() + 15_000;
+        return [];
+      },
+      findPlayersByBothCompetitions: async () => {
+        dbCallCount++;
+        globalCircuit.dbUnreachableUntilMs = Date.now() + 15_000;
+        return [];
+      },
+      findPlayersByBothWonCompetitions: async () => {
+        dbCallCount++;
+        globalCircuit.dbUnreachableUntilMs = Date.now() + 15_000;
+        return [];
+      },
+    };
+
+    try {
+      globalCircuit.dbUnreachableUntilMs = 0;
+      const genWithFailingDb = new TicTacToeGenerator(failingQueryService as never);
+
+      const board1 = await genWithFailingDb.generate({
+        seed: "timeout-circuit-seed-1",
+        difficulty: "medium",
+        mode: "single-player",
+      });
+
+      // Only 1 probe query should be attempted before the circuit breaker trips
+      expect(dbCallCount).toBe(1);
+      expect(board1.content.grid).toHaveLength(3);
+      expect(board1.content.rowCriteria).toHaveLength(3);
+      expect(board1.content.colCriteria).toHaveLength(3);
+
+      // Subsequent call while circuit is open should make 0 DB calls
+      const board2 = await genWithFailingDb.generate({
+        seed: "timeout-circuit-seed-2",
+        difficulty: "hard",
+        mode: "local-multiplayer",
+      });
+      expect(dbCallCount).toBe(1);
+      expect(board2.content.grid).toHaveLength(3);
+    } finally {
+      globalCircuit.dbUnreachableUntilMs = 0;
+    }
+  });
 });

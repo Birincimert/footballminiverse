@@ -94,6 +94,30 @@ export function mapPrismaPlayerRecord(record: PrismaPlayerWithRelations): Player
   };
 }
 
+const globalCircuit = globalThis as unknown as {
+  dbUnreachableUntilMs?: number;
+};
+
+function isDbCircuitOpen(): boolean {
+  return Date.now() < (globalCircuit.dbUnreachableUntilMs ?? 0);
+}
+
+function recordDbFailure(err: unknown): void {
+  const msg = (err instanceof Error ? err.message : String(err)).toLowerCase();
+  if (
+    msg.includes("timeout exceeded when trying to connect") ||
+    msg.includes("connection terminated due to connection timeout") ||
+    msg.includes("timeout expired") ||
+    msg.includes("econnrefused") ||
+    msg.includes("etimedout") ||
+    msg.includes("ehostunreach") ||
+    msg.includes("enotfound") ||
+    msg.includes("can't reach database server")
+  ) {
+    globalCircuit.dbUnreachableUntilMs = Date.now() + 15_000;
+  }
+}
+
 export class PlayerQueryRepository {
   constructor(
     private readonly db: PrismaClient,
@@ -102,6 +126,9 @@ export class PlayerQueryRepository {
   ) {}
 
   async getById(id: string): Promise<Player | null> {
+    if (isDbCircuitOpen()) {
+      return this.fallbackRepo ? this.fallbackRepo.getById(id) : null;
+    }
     try {
       const record = await this.db.player.findUnique({
         where: { id },
@@ -116,12 +143,16 @@ export class PlayerQueryRepository {
 
       if (!record) return this.fallbackRepo ? this.fallbackRepo.getById(id) : null;
       return mapPrismaPlayerRecord(record);
-    } catch {
+    } catch (err) {
+      recordDbFailure(err);
       return this.fallbackRepo ? this.fallbackRepo.getById(id) : null;
     }
   }
 
   async getBySlug(slug: string): Promise<Player | null> {
+    if (isDbCircuitOpen()) {
+      return this.fallbackRepo ? this.fallbackRepo.getBySlug(slug) : null;
+    }
     try {
       const record = await this.db.player.findUnique({
         where: { slug },
@@ -136,12 +167,16 @@ export class PlayerQueryRepository {
 
       if (!record) return this.fallbackRepo ? this.fallbackRepo.getBySlug(slug) : null;
       return mapPrismaPlayerRecord(record);
-    } catch {
+    } catch (err) {
+      recordDbFailure(err);
       return this.fallbackRepo ? this.fallbackRepo.getBySlug(slug) : null;
     }
   }
 
   async getRandomPlayers(criteria: RandomPlayerCriteria = {}): Promise<Player[]> {
+    if (isDbCircuitOpen()) {
+      return this.fallbackRepo ? this.fallbackRepo.getRandomPlayers(criteria) : [];
+    }
     try {
       const count = Math.min(criteria.count ?? 1, 50);
       const where: Prisma.PlayerWhereInput = {};
@@ -196,7 +231,8 @@ export class PlayerQueryRepository {
       const mapped = candidateRecords.map((r) => mapPrismaPlayerRecord(r));
       const shuffled = this.randomSource.shuffle(mapped);
       return shuffled.slice(0, count);
-    } catch {
+    } catch (err) {
+      recordDbFailure(err);
       return this.fallbackRepo ? this.fallbackRepo.getRandomPlayers(criteria) : [];
     }
   }

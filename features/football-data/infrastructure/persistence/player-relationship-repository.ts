@@ -58,6 +58,30 @@ interface RawPlayerRow {
   c_continent: string | null;
 }
 
+const globalCircuit = globalThis as unknown as {
+  dbUnreachableUntilMs?: number;
+};
+
+function isDbCircuitOpen(): boolean {
+  return Date.now() < (globalCircuit.dbUnreachableUntilMs ?? 0);
+}
+
+function recordDbFailure(err: unknown): void {
+  const msg = (err instanceof Error ? err.message : String(err)).toLowerCase();
+  if (
+    msg.includes("timeout exceeded when trying to connect") ||
+    msg.includes("connection terminated due to connection timeout") ||
+    msg.includes("timeout expired") ||
+    msg.includes("econnrefused") ||
+    msg.includes("etimedout") ||
+    msg.includes("ehostunreach") ||
+    msg.includes("enotfound") ||
+    msg.includes("can't reach database server")
+  ) {
+    globalCircuit.dbUnreachableUntilMs = Date.now() + 15_000;
+  }
+}
+
 export class PlayerRelationshipRepository {
   constructor(
     private readonly db: PrismaClient,
@@ -65,6 +89,9 @@ export class PlayerRelationshipRepository {
   ) {}
 
   async getEligiblePlayers(filter: PlayerEligibilityFilter, limit: number = 20): Promise<Player[]> {
+    if (isDbCircuitOpen()) {
+      return this.fallbackRepo ? this.fallbackRepo.getEligiblePlayers(filter, limit) : [];
+    }
     try {
       const boundedLimit = Math.min(limit, 50);
       const where: Prisma.PlayerWhereInput = {};
@@ -186,46 +213,59 @@ export class PlayerRelationshipRepository {
       }
 
       return this.fallbackRepo ? this.fallbackRepo.getEligiblePlayers(filter, limit) : [];
-    } catch {
+    } catch (err) {
+      recordDbFailure(err);
       return this.fallbackRepo ? this.fallbackRepo.getEligiblePlayers(filter, limit) : [];
     }
   }
 
   async getClubHistory(playerId: string): Promise<PlayerClubHistory[]> {
-    const records = await this.db.playerClub.findMany({
-      where: { playerId },
-      include: { club: true },
-      orderBy: { startYear: "asc" },
-    });
+    if (isDbCircuitOpen()) {
+      return this.fallbackRepo ? this.fallbackRepo.getClubHistory(playerId) : [];
+    }
+    try {
+      const records = await this.db.playerClub.findMany({
+        where: { playerId },
+        include: { club: true },
+        orderBy: { startYear: "asc" },
+      });
 
-    return records.map((pc) => ({
-      id: pc.id,
-      playerId: pc.playerId,
-      clubId: pc.clubId,
-      club: pc.club
-        ? {
-            id: pc.club.id,
-            name: pc.club.name,
-            shortName: pc.club.shortName,
-            countryId: pc.club.countryId,
-            domesticCompetitionId: pc.club.domesticCompetitionId,
-            logoUrl: pc.club.logoUrl,
-            foundedYear: pc.club.foundedYear,
-            stadium: pc.club.stadium,
-            primaryColor: pc.club.primaryColor,
-            createdAt: pc.club.createdAt,
-            updatedAt: pc.club.updatedAt,
-          }
-        : undefined,
-      startDate: pc.startDate,
-      endDate: pc.endDate,
-      startYear: pc.startYear,
-      endYear: pc.endYear,
-      shirtNumber: pc.shirtNumber,
-      isCurrent: pc.isCurrent,
-      createdAt: pc.createdAt,
-      updatedAt: pc.updatedAt,
-    }));
+      if (records.length === 0 && this.fallbackRepo) {
+        return this.fallbackRepo.getClubHistory(playerId);
+      }
+
+      return records.map((pc) => ({
+        id: pc.id,
+        playerId: pc.playerId,
+        clubId: pc.clubId,
+        club: pc.club
+          ? {
+              id: pc.club.id,
+              name: pc.club.name,
+              shortName: pc.club.shortName,
+              countryId: pc.club.countryId,
+              domesticCompetitionId: pc.club.domesticCompetitionId,
+              logoUrl: pc.club.logoUrl,
+              foundedYear: pc.club.foundedYear,
+              stadium: pc.club.stadium,
+              primaryColor: pc.club.primaryColor,
+              createdAt: pc.club.createdAt,
+              updatedAt: pc.club.updatedAt,
+            }
+          : undefined,
+        startDate: pc.startDate,
+        endDate: pc.endDate,
+        startYear: pc.startYear,
+        endYear: pc.endYear,
+        shirtNumber: pc.shirtNumber,
+        isCurrent: pc.isCurrent,
+        createdAt: pc.createdAt,
+        updatedAt: pc.updatedAt,
+      }));
+    } catch (err) {
+      recordDbFailure(err);
+      return this.fallbackRepo ? this.fallbackRepo.getClubHistory(playerId) : [];
+    }
   }
 
   async getTransfers(playerId: string): Promise<Transfer[]> {
@@ -317,6 +357,9 @@ export class PlayerRelationshipRepository {
     clubIdB: string,
     limit: number = 20
   ): Promise<Player[]> {
+    if (isDbCircuitOpen()) {
+      return this.fallbackRepo ? this.fallbackRepo.getPlayersPlayedForBothClubs(clubIdA, clubIdB, limit) : [];
+    }
     try {
       const boundedLimit = Math.min(limit, 50);
       const sql = Prisma.sql`
@@ -381,7 +424,8 @@ export class PlayerRelationshipRepository {
         createdAt: r.createdAt,
         updatedAt: r.updatedAt,
       }));
-    } catch {
+    } catch (err) {
+      recordDbFailure(err);
       return this.fallbackRepo ? this.fallbackRepo.getPlayersPlayedForBothClubs(clubIdA, clubIdB, limit) : [];
     }
   }
@@ -391,6 +435,9 @@ export class PlayerRelationshipRepository {
     competitionId: string,
     limit: number = 20
   ): Promise<Player[]> {
+    if (isDbCircuitOpen()) {
+      return this.fallbackRepo ? this.fallbackRepo.getPlayersByClubAndCompetition(clubId, competitionId, limit) : [];
+    }
     try {
       const boundedLimit = Math.min(limit, 50);
       const isContinental = ["CL", "EL", "UCOL", "CLQ", "ELQ", "ECLQ"].includes(competitionId);
@@ -502,12 +549,16 @@ export class PlayerRelationshipRepository {
         createdAt: r.createdAt,
         updatedAt: r.updatedAt,
       }));
-    } catch {
+    } catch (err) {
+      recordDbFailure(err);
       return this.fallbackRepo ? this.fallbackRepo.getPlayersByClubAndCompetition(clubId, competitionId, limit) : [];
     }
   }
 
   async getPlayersByClub(clubId: string, limit: number = 20, offset: number = 0): Promise<Player[]> {
+    if (isDbCircuitOpen()) {
+      return this.fallbackRepo ? this.fallbackRepo.getPlayersByClub(clubId, limit, offset) : [];
+    }
     try {
       const boundedLimit = Math.min(limit, 50);
       const records = await this.db.player.findMany({
@@ -530,7 +581,8 @@ export class PlayerRelationshipRepository {
       }
 
       return records.map((r) => mapPrismaPlayerRecord(r));
-    } catch {
+    } catch (err) {
+      recordDbFailure(err);
       return this.fallbackRepo ? this.fallbackRepo.getPlayersByClub(clubId, limit, offset) : [];
     }
   }
@@ -540,6 +592,9 @@ export class PlayerRelationshipRepository {
     limit: number = 20,
     offset: number = 0
   ): Promise<Player[]> {
+    if (isDbCircuitOpen()) {
+      return this.fallbackRepo ? this.fallbackRepo.getPlayersByNationality(nationalityId, limit, offset) : [];
+    }
     try {
       const boundedLimit = Math.min(limit, 50);
       const records = await this.db.player.findMany({
@@ -560,7 +615,8 @@ export class PlayerRelationshipRepository {
       }
 
       return records.map((r) => mapPrismaPlayerRecord(r));
-    } catch {
+    } catch (err) {
+      recordDbFailure(err);
       return this.fallbackRepo ? this.fallbackRepo.getPlayersByNationality(nationalityId, limit, offset) : [];
     }
   }
@@ -578,6 +634,9 @@ export class PlayerRelationshipRepository {
     limit: number = 20,
     offset: number = 0
   ): Promise<Player[]> {
+    if (isDbCircuitOpen()) {
+      return this.fallbackRepo ? this.fallbackRepo.getPlayersByCompetition(competitionId, limit, offset) : [];
+    }
     try {
       const boundedLimit = Math.min(limit, 50);
       const isContinental = ["CL", "EL", "UCOL", "CLQ", "ELQ", "ECLQ"].includes(competitionId);
@@ -656,7 +715,8 @@ export class PlayerRelationshipRepository {
         createdAt: r.createdAt,
         updatedAt: r.updatedAt,
       }));
-    } catch {
+    } catch (err) {
+      recordDbFailure(err);
       return this.fallbackRepo ? this.fallbackRepo.getPlayersByCompetition(competitionId, limit, offset) : [];
     }
   }
@@ -666,6 +726,9 @@ export class PlayerRelationshipRepository {
     competitionId: string,
     limit: number = 20
   ): Promise<Player[]> {
+    if (isDbCircuitOpen()) {
+      return this.fallbackRepo ? this.fallbackRepo.getPlayersByNationalityAndCompetition(nationalityId, competitionId, limit) : [];
+    }
     try {
       const boundedLimit = Math.min(limit, 50);
       const normalizedNat = nationalityId.toLowerCase();
@@ -746,7 +809,8 @@ export class PlayerRelationshipRepository {
         createdAt: r.createdAt,
         updatedAt: r.updatedAt,
       }));
-    } catch {
+    } catch (err) {
+      recordDbFailure(err);
       return this.fallbackRepo ? this.fallbackRepo.getPlayersByNationalityAndCompetition(nationalityId, competitionId, limit) : [];
     }
   }
@@ -756,6 +820,9 @@ export class PlayerRelationshipRepository {
     competitionIdB: string,
     limit: number = 20
   ): Promise<Player[]> {
+    if (isDbCircuitOpen()) {
+      return this.fallbackRepo ? this.fallbackRepo.getPlayersByBothCompetitions(competitionIdA, competitionIdB, limit) : [];
+    }
     try {
       const boundedLimit = Math.min(limit, 50);
       const isContinentalA = ["CL", "EL", "UCOL", "CLQ", "ELQ", "ECLQ"].includes(competitionIdA);
@@ -847,12 +914,16 @@ export class PlayerRelationshipRepository {
         createdAt: r.createdAt,
         updatedAt: r.updatedAt,
       }));
-    } catch {
+    } catch (err) {
+      recordDbFailure(err);
       return this.fallbackRepo ? this.fallbackRepo.getPlayersByBothCompetitions(competitionIdA, competitionIdB, limit) : [];
     }
   }
 
   async hasPlayedInCompetition(playerId: string, competitionId: string): Promise<boolean> {
+    if (isDbCircuitOpen()) {
+      return this.fallbackRepo ? this.fallbackRepo.hasPlayedInCompetition(playerId, competitionId) : false;
+    }
     try {
       const isContinental = ["CL", "EL", "UCOL", "CLQ", "ELQ", "ECLQ"].includes(competitionId);
       const compCodes =
@@ -878,12 +949,16 @@ export class PlayerRelationshipRepository {
 
       const rows = (await this.db.$queryRaw(sql)) as Array<{ matched: number }>;
       return rows.length > 0;
-    } catch {
-      return false;
+    } catch (err) {
+      recordDbFailure(err);
+      return this.fallbackRepo ? this.fallbackRepo.hasPlayedInCompetition(playerId, competitionId) : false;
     }
   }
 
   async getPlayerHonors(playerId: string): Promise<PlayerHonor[]> {
+    if (isDbCircuitOpen()) {
+      return this.fallbackRepo ? this.fallbackRepo.getPlayerHonors(playerId) : [];
+    }
     try {
       const records = await this.db.playerHonor.findMany({
         where: { playerId },
@@ -942,12 +1017,16 @@ export class PlayerRelationshipRepository {
         createdAt: r.createdAt,
         updatedAt: r.updatedAt,
       }));
-    } catch {
-      return [];
+    } catch (err) {
+      recordDbFailure(err);
+      return this.fallbackRepo ? this.fallbackRepo.getPlayerHonors(playerId) : [];
     }
   }
 
   async hasPlayerWonCompetition(playerId: string, competitionId: string): Promise<boolean> {
+    if (isDbCircuitOpen()) {
+      return this.fallbackRepo ? this.fallbackRepo.hasPlayerWonCompetition(playerId, competitionId) : false;
+    }
     try {
       const normalizedComp =
         competitionId === "CLQ" ? "CL" :
@@ -964,12 +1043,16 @@ export class PlayerRelationshipRepository {
         select: { id: true },
       });
       return record != null;
-    } catch {
-      return false;
+    } catch (err) {
+      recordDbFailure(err);
+      return this.fallbackRepo ? this.fallbackRepo.hasPlayerWonCompetition(playerId, competitionId) : false;
     }
   }
 
   async getPlayersWhoWonCompetition(competitionId: string, limit: number = 20): Promise<Player[]> {
+    if (isDbCircuitOpen()) {
+      return this.fallbackRepo ? this.fallbackRepo.getPlayersWhoWonCompetition(competitionId, limit) : [];
+    }
     try {
       const boundedLimit = Math.min(limit, 50);
       const normalizedComp =
@@ -999,9 +1082,13 @@ export class PlayerRelationshipRepository {
       `;
 
       const rows = (await this.db.$queryRaw(sql)) as RawPlayerRow[];
+      if (rows.length === 0 && this.fallbackRepo) {
+        return this.fallbackRepo.getPlayersWhoWonCompetition(competitionId, limit);
+      }
       return rows.map((r) => this.mapRawRowToPlayer(r));
-    } catch {
-      return [];
+    } catch (err) {
+      recordDbFailure(err);
+      return this.fallbackRepo ? this.fallbackRepo.getPlayersWhoWonCompetition(competitionId, limit) : [];
     }
   }
 
@@ -1010,6 +1097,9 @@ export class PlayerRelationshipRepository {
     competitionId: string,
     limit: number = 20
   ): Promise<Player[]> {
+    if (isDbCircuitOpen()) {
+      return this.fallbackRepo ? this.fallbackRepo.getPlayersByClubAndWonCompetition(clubId, competitionId, limit) : [];
+    }
     try {
       const boundedLimit = Math.min(limit, 50);
       const normalizedComp =
@@ -1041,9 +1131,13 @@ export class PlayerRelationshipRepository {
       `;
 
       const rows = (await this.db.$queryRaw(sql)) as RawPlayerRow[];
+      if (rows.length === 0 && this.fallbackRepo) {
+        return this.fallbackRepo.getPlayersByClubAndWonCompetition(clubId, competitionId, limit);
+      }
       return rows.map((r) => this.mapRawRowToPlayer(r));
-    } catch {
-      return [];
+    } catch (err) {
+      recordDbFailure(err);
+      return this.fallbackRepo ? this.fallbackRepo.getPlayersByClubAndWonCompetition(clubId, competitionId, limit) : [];
     }
   }
 
@@ -1052,6 +1146,9 @@ export class PlayerRelationshipRepository {
     competitionId: string,
     limit: number = 20
   ): Promise<Player[]> {
+    if (isDbCircuitOpen()) {
+      return this.fallbackRepo ? this.fallbackRepo.getPlayersByNationalityAndWonCompetition(nationalityId, competitionId, limit) : [];
+    }
     try {
       const boundedLimit = Math.min(limit, 50);
       const normalizedNat = nationalityId.toLowerCase();
@@ -1083,9 +1180,13 @@ export class PlayerRelationshipRepository {
       `;
 
       const rows = (await this.db.$queryRaw(sql)) as RawPlayerRow[];
+      if (rows.length === 0 && this.fallbackRepo) {
+        return this.fallbackRepo.getPlayersByNationalityAndWonCompetition(nationalityId, competitionId, limit);
+      }
       return rows.map((r) => this.mapRawRowToPlayer(r));
-    } catch {
-      return [];
+    } catch (err) {
+      recordDbFailure(err);
+      return this.fallbackRepo ? this.fallbackRepo.getPlayersByNationalityAndWonCompetition(nationalityId, competitionId, limit) : [];
     }
   }
 
@@ -1094,6 +1195,9 @@ export class PlayerRelationshipRepository {
     competitionIdB: string,
     limit: number = 20
   ): Promise<Player[]> {
+    if (isDbCircuitOpen()) {
+      return this.fallbackRepo ? this.fallbackRepo.getPlayersByBothWonCompetitions(competitionIdA, competitionIdB, limit) : [];
+    }
     try {
       const boundedLimit = Math.min(limit, 50);
       const normalizedCompA =
@@ -1127,9 +1231,13 @@ export class PlayerRelationshipRepository {
       `;
 
       const rows = (await this.db.$queryRaw(sql)) as RawPlayerRow[];
+      if (rows.length === 0 && this.fallbackRepo) {
+        return this.fallbackRepo.getPlayersByBothWonCompetitions(competitionIdA, competitionIdB, limit);
+      }
       return rows.map((r) => this.mapRawRowToPlayer(r));
-    } catch {
-      return [];
+    } catch (err) {
+      recordDbFailure(err);
+      return this.fallbackRepo ? this.fallbackRepo.getPlayersByBothWonCompetitions(competitionIdA, competitionIdB, limit) : [];
     }
   }
 
