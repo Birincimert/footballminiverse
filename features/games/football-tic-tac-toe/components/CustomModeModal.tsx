@@ -240,18 +240,16 @@ export function CustomModeModal({
                           type="button"
                           onClick={() => toggleCriterion(criterion.id)}
                           aria-pressed={isChecked}
-                          className={`flex items-center gap-2 p-2 rounded-xl border text-left text-xs font-bold transition-all cursor-pointer ${
-                            isChecked
-                              ? "bg-primary/15 border-primary/50 text-foreground shadow-2xs"
-                              : "bg-surface/40 border-border/60 text-muted-foreground hover:text-foreground"
-                          }`}
+                          className={`flex items-center gap-2 p-2 rounded-xl border text-left text-xs font-bold transition-all cursor-pointer ${isChecked
+                            ? "bg-primary/15 border-primary/50 text-foreground shadow-2xs"
+                            : "bg-surface/40 border-border/60 text-muted-foreground hover:text-foreground"
+                            }`}
                         >
                           <span
-                            className={`flex h-4 w-4 items-center justify-center rounded border text-[10px] shrink-0 ${
-                              isChecked
-                                ? "bg-primary border-primary text-primary-foreground font-black"
-                                : "border-border bg-background"
-                            }`}
+                            className={`flex h-4 w-4 items-center justify-center rounded border text-[10px] shrink-0 ${isChecked
+                              ? "bg-primary border-primary text-primary-foreground font-black"
+                              : "border-border bg-background"
+                              }`}
                           >
                             {isChecked ? "✓" : ""}
                           </span>

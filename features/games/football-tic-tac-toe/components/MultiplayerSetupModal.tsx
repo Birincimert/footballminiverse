@@ -143,20 +143,19 @@ export function MultiplayerSetupModal({
                   opt === 15
                     ? t("game.ticTacToe.multiplayer.preset15s")
                     : opt === 30
-                    ? t("game.ticTacToe.multiplayer.preset30s")
-                    : opt === 60
-                    ? t("game.ticTacToe.multiplayer.preset60s")
-                    : t("game.ticTacToe.multiplayer.presetCustom");
+                      ? t("game.ticTacToe.multiplayer.preset30s")
+                      : opt === 60
+                        ? t("game.ticTacToe.multiplayer.preset60s")
+                        : t("game.ticTacToe.multiplayer.presetCustom");
                 return (
                   <button
                     key={String(opt)}
                     type="button"
                     onClick={() => setPreset(opt)}
-                    className={`py-2 px-2 rounded-xl text-xs font-black border transition-all cursor-pointer ${
-                      isSelected
-                        ? "bg-primary text-primary-foreground border-primary shadow-xs"
-                        : "bg-surface text-muted-foreground border-border hover:text-foreground"
-                    }`}
+                    className={`py-2 px-2 rounded-xl text-xs font-black border transition-all cursor-pointer ${isSelected
+                      ? "bg-primary text-primary-foreground border-primary shadow-xs"
+                      : "bg-surface text-muted-foreground border-border hover:text-foreground"
+                      }`}
                   >
                     {label}
                   </button>
@@ -179,22 +178,20 @@ export function MultiplayerSetupModal({
                   <button
                     type="button"
                     onClick={() => setCustomUnit("seconds")}
-                    className={`px-3 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${
-                      customUnit === "seconds"
-                        ? "bg-primary text-primary-foreground"
-                        : "text-muted-foreground hover:text-foreground"
-                    }`}
+                    className={`px-3 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${customUnit === "seconds"
+                      ? "bg-primary text-primary-foreground"
+                      : "text-muted-foreground hover:text-foreground"
+                      }`}
                   >
                     {t("game.ticTacToe.multiplayer.unitSeconds")}
                   </button>
                   <button
                     type="button"
                     onClick={() => setCustomUnit("minutes")}
-                    className={`px-3 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${
-                      customUnit === "minutes"
-                        ? "bg-primary text-primary-foreground"
-                        : "text-muted-foreground hover:text-foreground"
-                    }`}
+                    className={`px-3 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${customUnit === "minutes"
+                      ? "bg-primary text-primary-foreground"
+                      : "text-muted-foreground hover:text-foreground"
+                      }`}
                   >
                     {t("game.ticTacToe.multiplayer.unitMinutes")}
                   </button>

@@ -43,20 +43,19 @@ export function GridCellView({
           ? "border-sky-400 bg-sky-950/50 ring-2 ring-sky-400 shadow-lg shadow-sky-950/60 animate-line-glow"
           : "border-sky-500/60 bg-sky-950/30 shadow-sm shadow-sky-950/30"
         : ownerTeam === "RED"
-        ? isPartOfWinningLine
-          ? "border-rose-400 bg-rose-950/50 ring-2 ring-rose-400 shadow-lg shadow-rose-950/60 animate-line-glow"
-          : "border-rose-500/60 bg-rose-950/30 shadow-sm shadow-rose-950/30"
-        : isPartOfWinningLine
-        ? "border-emerald-400 bg-surface-elevated/95 ring-2 ring-emerald-500/80 shadow-lg shadow-emerald-950/50 animate-line-glow"
-        : "border-primary/40 bg-surface-elevated/90 shadow-sm shadow-primary/10 hover:border-primary/60";
+          ? isPartOfWinningLine
+            ? "border-rose-400 bg-rose-950/50 ring-2 ring-rose-400 shadow-lg shadow-rose-950/60 animate-line-glow"
+            : "border-rose-500/60 bg-rose-950/30 shadow-sm shadow-rose-950/30"
+          : isPartOfWinningLine
+            ? "border-emerald-400 bg-surface-elevated/95 ring-2 ring-emerald-500/80 shadow-lg shadow-emerald-950/50 animate-line-glow"
+            : "border-primary/40 bg-surface-elevated/90 shadow-sm shadow-primary/10 hover:border-primary/60";
 
     return (
       <div
         className={`relative flex flex-col justify-between p-2 sm:p-3 rounded-xl sm:rounded-2xl border transition-all aspect-square text-left select-none animate-cell-pop ${teamCardClasses}`}
         role="gridcell"
-        aria-label={`Row ${cell.row + 1}, Col ${cell.col + 1}: ${player.displayName}, ${player.specificPosition}, ${player.nationality.name}${
-          ownerTeam ? ` (${ownerTeam})` : ""
-        }`}
+        aria-label={`Row ${cell.row + 1}, Col ${cell.col + 1}: ${player.displayName}, ${player.specificPosition}, ${player.nationality.name}${ownerTeam ? ` (${ownerTeam})` : ""
+          }`}
       >
         {/* Top bar: Flag and Team/Success Badge */}
         <div className="flex items-center justify-between w-full gap-1">
@@ -131,28 +130,25 @@ export function GridCellView({
       role="gridcell"
       aria-selected={isSelected}
       aria-label={`Empty cell row ${cell.row + 1}, column ${cell.col + 1}. Requires ${cell.rowCriterion.label} and ${cell.colCriterion.label}`}
-      className={`group relative flex flex-col items-center justify-center p-2 sm:p-3 rounded-xl sm:rounded-2xl border transition-all duration-200 aspect-square text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer ${
-        isSelected
-          ? "border-primary bg-primary/15 ring-2 ring-primary shadow-lg shadow-primary/20 scale-[0.98]"
-          : "border-border/70 border-dashed bg-surface/40 hover:bg-surface-elevated/70 hover:border-primary/50 hover:shadow-xs active:scale-[0.98]"
-      }`}
+      className={`group relative flex flex-col items-center justify-center p-2 sm:p-3 rounded-xl sm:rounded-2xl border transition-all duration-200 aspect-square text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer ${isSelected
+        ? "border-primary bg-primary/15 ring-2 ring-primary shadow-lg shadow-primary/20 scale-[0.98]"
+        : "border-border/70 border-dashed bg-surface/40 hover:bg-surface-elevated/70 hover:border-primary/50 hover:shadow-xs active:scale-[0.98]"
+        }`}
     >
       <div className="flex flex-col items-center justify-center gap-1 sm:gap-1.5 pointer-events-none w-full">
         <div
-          className={`flex h-7 w-7 sm:h-9 sm:w-9 md:h-10 md:w-10 items-center justify-center rounded-full border transition-all duration-200 ${
-            isSelected
-              ? "bg-primary text-primary-foreground border-primary scale-110 shadow-sm"
-              : "bg-surface-elevated border-border text-muted-foreground group-hover:text-primary group-hover:border-primary/50 group-hover:scale-105"
-          }`}
+          className={`flex h-7 w-7 sm:h-9 sm:w-9 md:h-10 md:w-10 items-center justify-center rounded-full border transition-all duration-200 ${isSelected
+            ? "bg-primary text-primary-foreground border-primary scale-110 shadow-sm"
+            : "bg-surface-elevated border-border text-muted-foreground group-hover:text-primary group-hover:border-primary/50 group-hover:scale-105"
+            }`}
         >
           <svg className="h-3.5 w-3.5 sm:h-4 sm:w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 4v16m8-8H4" />
           </svg>
         </div>
         <span
-          className={`text-[9px] sm:text-xs font-bold transition-colors line-clamp-1 ${
-            isSelected ? "text-primary font-extrabold" : "text-muted-foreground/80 group-hover:text-foreground"
-          }`}
+          className={`text-[9px] sm:text-xs font-bold transition-colors line-clamp-1 ${isSelected ? "text-primary font-extrabold" : "text-muted-foreground/80 group-hover:text-foreground"
+            }`}
         >
           {isSelected ? "Selecting" : "Pick Player"}
         </span>

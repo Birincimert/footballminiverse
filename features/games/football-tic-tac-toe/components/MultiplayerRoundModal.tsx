@@ -26,8 +26,8 @@ export function MultiplayerRoundModal({
   const winnerName = isBlueWin
     ? state.config.blueTeamName
     : isRedWin
-    ? state.config.redTeamName
-    : null;
+      ? state.config.redTeamName
+      : null;
 
   return (
     <div
@@ -39,13 +39,12 @@ export function MultiplayerRoundModal({
       <div className="relative w-full max-w-md rounded-2xl sm:rounded-3xl border border-primary/50 bg-surface-elevated shadow-2xl shadow-primary/20 p-5 sm:p-7 text-center animate-modal-in">
         {/* Badge Icon */}
         <div
-          className={`mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border text-3xl mb-3 shadow-lg ${
-            isBlueWin
-              ? "bg-sky-500/20 border-sky-400/50 text-sky-400 shadow-sky-950/50"
-              : isRedWin
+          className={`mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border text-3xl mb-3 shadow-lg ${isBlueWin
+            ? "bg-sky-500/20 border-sky-400/50 text-sky-400 shadow-sky-950/50"
+            : isRedWin
               ? "bg-rose-500/20 border-rose-400/50 text-rose-400 shadow-rose-950/50"
               : "bg-amber-500/20 border-amber-400/50 text-amber-400 shadow-amber-950/50"
-          }`}
+            }`}
         >
           {isBlueWin ? "🔵" : isRedWin ? "🔴" : "🤝"}
         </div>
