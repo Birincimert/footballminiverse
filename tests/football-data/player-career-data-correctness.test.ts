@@ -156,4 +156,42 @@ describe("Authoritative Football Data Correctness", () => {
       expect(validNatValidation.code).toBe("MOVE_VALID");
     });
   });
+
+  describe("Samuel Eto'o (id: 4257), Inter Milan (46) & LaLiga (ES1) Verification", () => {
+    it("should possess Samuel Eto'o canonical career clubs including Barcelona (131), Inter Milan (46), Real Madrid (418), Mallorca (237), and Chelsea (631)", async () => {
+      const clubHistory = await playerRepo.getClubHistory("4257");
+      const clubIds = new Set(clubHistory.map((ch) => ch.clubId));
+
+      expect(clubIds.has("131")).toBe(true); // FC Barcelona
+      expect(clubIds.has("46")).toBe(true);  // Inter Milan
+      expect(clubIds.has("418")).toBe(true); // Real Madrid
+      expect(clubIds.has("237")).toBe(true); // RCD Mallorca
+      expect(clubIds.has("631")).toBe(true); // Chelsea FC
+    });
+
+    it("should validate Samuel Eto'o for Inter Milan (46) x LaLiga (ES1 PLAYED) intersection", async () => {
+      const validation = await queryService.validatePlayerForCell("4257", {
+        clubIdA: "46",
+        clubLabelA: "Inter Milan",
+        competitionId: "ES1",
+        competitionRequirement: "PLAYED",
+        competitionLabel: "LaLiga",
+      });
+
+      expect(validation.isValid).toBe(true);
+      expect(validation.code).toBe("MOVE_VALID");
+    });
+
+    it("should validate Samuel Eto'o for FC Barcelona (131) x Inter Milan (46) intersection", async () => {
+      const validation = await queryService.validatePlayerForCell("4257", {
+        clubIdA: "131",
+        clubIdB: "46",
+        clubLabelA: "FC Barcelona",
+        clubLabelB: "Inter Milan",
+      });
+
+      expect(validation.isValid).toBe(true);
+      expect(validation.code).toBe("MOVE_VALID");
+    });
+  });
 });

@@ -96,12 +96,14 @@
     "easy": "Easy",
     "medium": "Medium",
     "hard": "Hard",
-    "expert": "Expert"
+    "expert": "Expert",
+    "custom": "Custom"
   },
   "mode": {
     "singlePlayer": "Single Player",
     "daily": "Daily Challenge",
     "multiplayer": "Multiplayer",
+    "localMultiplayer": "Local Multiplayer",
     "timeAttack": "Time Attack"
   },
   "game": {
@@ -130,7 +132,12 @@
         "accuracy": "Accuracy",
         "solved": "Solved",
         "attempts": "Attempts",
-        "lines": "Lines"
+        "correct": "Correct",
+        "wrong": "Wrong",
+        "total": "Total",
+        "timer": "Time",
+        "completionTime": "Completion Time",
+        "summaryLine": "Accuracy: {accuracy}% | Correct: {correct} | Wrong: {wrong} | Total: {total}"
       },
       "clue": {
         "title": "Level {level} Clue:",
@@ -146,7 +153,9 @@
         "noResultsSubtitle": "Check spelling or try searching by common last name.",
         "keyboardNavigate": "Use ↑ ↓",
         "keyboardSelect": "Enter to pick",
-        "keyboardExit": "Esc to exit"
+        "keyboardExit": "Esc to exit",
+        "serviceUnavailable": "Player search service is temporarily unavailable.",
+        "errorFallback": "Search error occurred."
       },
       "completion": {
         "title": "Board Completed!",
@@ -154,7 +163,83 @@
         "congratulations": "You successfully solved the entire 3x3 grid.",
         "finalScore": "Final Score",
         "perfectScore": "Perfect Score Bonus!",
-        "copiedToClipboard": "Grid result copied to clipboard!"
+        "copiedToClipboard": "Grid result copied to clipboard!",
+        "shareTitle": "⚽ FootballMiniverse Tic-Tac-Toe",
+        "shareScore": "🏆 Score: {score} pts",
+        "shareAccuracy": "🎯 Accuracy: {accuracy}%",
+        "shareCorrectWrong": "✅ Correct: {correct} | ❌ Wrong: {wrong}",
+        "shareTime": "⏱️ Time: {time}",
+        "shareChallenge": "🔥 I challenge you! Can you complete this board better than me?",
+        "sharePlayWithMe": "🎮 Play with me: {url}",
+        "shareFailed": "Could not copy result. Please try again."
+      },
+      "multiplayer": {
+        "setupTitle": "Local Multiplayer Setup",
+        "setupSubtitle": "Configure team names and turn timer for pass-and-play on the same device.",
+        "blueTeamLabel": "Blue Team Name",
+        "redTeamLabel": "Red Team Name",
+        "blueTeamDefault": "Blue Team",
+        "redTeamDefault": "Red Team",
+        "turnDurationLabel": "Turn Duration",
+        "preset15s": "15s",
+        "preset30s": "30s",
+        "preset60s": "60s",
+        "presetCustom": "Custom",
+        "customValueLabel": "Custom Duration",
+        "unitSeconds": "Seconds",
+        "unitMinutes": "Minutes",
+        "startMatch": "Start Match",
+        "configureMatch": "Match Settings",
+        "turnIndicator": "{team}'s Turn",
+        "turnTimerLabel": "Time Left",
+        "roundLabel": "Round {round}",
+        "timeoutMessage": "Time expired! Turn passed to {team}.",
+        "wrongGuessMessage": "Wrong guess! Turn passed to {team}.",
+        "claimedMessage": "{team} claimed the cell with {player}!",
+        "roundOverTitle": "Round Complete",
+        "teamWinsRound": "{team} Wins the Round!",
+        "teamWinsDesc": "{team} connected 3 cells in a row and earned +1 point!",
+        "roundDraw": "Round Ended in a Draw!",
+        "roundDrawDesc": "No team completed a 3-in-a-row line this round. Score remains unchanged.",
+        "nextRound": "Start Next Round",
+        "endRoundDraw": "Declare Draw",
+        "blueBadge": "BLUE",
+        "redBadge": "RED"
+      },
+      "custom": {
+        "settingsButton": "Custom Settings",
+        "modalTitle": "Custom Mode Criteria",
+        "modalSubtitle": "Choose which categories and criteria can appear on your generated 3x3 boards.",
+        "selectedCount": "{count} criteria selected",
+        "selectAll": "Select All",
+        "deselectAll": "Clear",
+        "resetDefaults": "Reset to Defaults",
+        "saveAndPlay": "Save & Play",
+        "newGameNotice": "Saving changes will start a new Custom board with your selected criteria.",
+        "showItems": "Show Criteria ({count})",
+        "hideItems": "Hide Criteria ({count})",
+        "categories": {
+          "clubs": "Clubs",
+          "clubsDesc": "European and world football clubs across top leagues",
+          "nationalities": "Nationalities",
+          "nationalitiesDesc": "National teams and player nationalities",
+          "domesticLeagues": "Domestic Leagues",
+          "domesticLeaguesDesc": "Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, Süper Lig",
+          "championsLeague": "UEFA Champions League",
+          "championsLeagueDesc": "UEFA Champions League winners",
+          "europaLeague": "UEFA Europa League",
+          "europaLeagueDesc": "UEFA Europa League winners",
+          "conferenceLeague": "UEFA Conference League",
+          "conferenceLeagueDesc": "UEFA Europa Conference League winners",
+          "internationalCups": "International Cups",
+          "internationalCupsDesc": "FIFA World Cup and UEFA European Championship winners"
+        },
+        "errors": {
+          "minSix": "Please select at least 6 criteria so a 3x3 board (3 rows + 3 columns) can be formed.",
+          "nationalityOnly": "A board cannot be generated using only Nationalities because a player has only one canonical nationality. Please add Clubs, Leagues, or Trophies.",
+          "insufficientNonNat": "Please select at least 3 non-nationality criteria (Clubs, Leagues, or Trophies) to avoid Nationality × Nationality intersections.",
+          "unsolvable": "Could not find a 100% solvable 3x3 board with your current selection. Please enable a few more compatible Clubs, Leagues, or Nationalities."
+        }
       },
       "validation": {
         "moveValid": "Brilliant! {player} fits perfectly!",

@@ -96,12 +96,14 @@
     "easy": "Kolay",
     "medium": "Orta",
     "hard": "Zor",
-    "expert": "Uzman"
+    "expert": "Uzman",
+    "custom": "Özel Mod"
   },
   "mode": {
     "singlePlayer": "Tek Oyunculu",
     "daily": "Günün Görevi",
     "multiplayer": "Çok Oyunculu",
+    "localMultiplayer": "Yerel Çok Oyunculu",
     "timeAttack": "Zamana Karşı"
   },
   "game": {
@@ -130,7 +132,12 @@
         "accuracy": "İsabet",
         "solved": "Çözülen",
         "attempts": "Deneme",
-        "lines": "Hatlar"
+        "correct": "Doğru",
+        "wrong": "Yanlış",
+        "total": "Toplam",
+        "timer": "Süre",
+        "completionTime": "Tamamlanma Süresi",
+        "summaryLine": "İsabet: %{accuracy} | Doğru: {correct} | Yanlış: {wrong} | Toplam: {total}"
       },
       "clue": {
         "title": "Seviye {level} İpucu:",
@@ -146,7 +153,9 @@
         "noResultsSubtitle": "Yazımı kontrol edin veya soyadıyla aramayı deneyin.",
         "keyboardNavigate": "↑ ↓ ile gezin",
         "keyboardSelect": "Enter ile seç",
-        "keyboardExit": "Esc ile kapat"
+        "keyboardExit": "Esc ile kapat",
+        "serviceUnavailable": "Oyuncu arama servisine şu anda ulaşılamıyor.",
+        "errorFallback": "Arama hatası oluştu."
       },
       "completion": {
         "title": "Tablo Tamamlandı!",
@@ -154,7 +163,83 @@
         "congratulations": "3x3 tablonun tamamını başarıyla çözdünüz.",
         "finalScore": "Toplam Skor",
         "perfectScore": "Kusursuz Çözüm Bonusu!",
-        "copiedToClipboard": "Tablo sonucu panoya kopyalandı!"
+        "copiedToClipboard": "Tablo sonucu panoya kopyalandı!",
+        "shareTitle": "⚽ FootballMiniverse Tic-Tac-Toe",
+        "shareScore": "🏆 Skor: {score} puan",
+        "shareAccuracy": "🎯 İsabet: %{accuracy}",
+        "shareCorrectWrong": "✅ Doğru: {correct} | ❌ Yanlış: {wrong}",
+        "shareTime": "⏱️ Süre: {time}",
+        "shareChallenge": "🔥 Haydi, sana meydan okuyorum! Bu tabloyu benden daha iyi tamamlayabilir misin?",
+        "sharePlayWithMe": "🎮 Benimle oyna: {url}",
+        "shareFailed": "Sonuç kopyalanamadı. Lütfen tekrar deneyin."
+      },
+      "multiplayer": {
+        "setupTitle": "Yerel Çok Oyunculu Kurulumu",
+        "setupSubtitle": "Aynı cihazda sırayla oynamak için takım adlarını ve hamle süresini ayarlayın.",
+        "blueTeamLabel": "Mavi Takım Adı",
+        "redTeamLabel": "Kırmızı Takım Adı",
+        "blueTeamDefault": "Mavi Takım",
+        "redTeamDefault": "Kırmızı Takım",
+        "turnDurationLabel": "Hamle Süresi",
+        "preset15s": "15sn",
+        "preset30s": "30sn",
+        "preset60s": "60sn",
+        "presetCustom": "Özel",
+        "customValueLabel": "Özel Süre",
+        "unitSeconds": "Saniye",
+        "unitMinutes": "Dakika",
+        "startMatch": "Maçı Başlat",
+        "configureMatch": "Maç Ayarları",
+        "turnIndicator": "{team} Sırası",
+        "turnTimerLabel": "Kalan Süre",
+        "roundLabel": "Tur {round}",
+        "timeoutMessage": "Süre doldu! Sıra {team} takımına geçti.",
+        "wrongGuessMessage": "Yanlış tahmin! Sıra {team} takımına geçti.",
+        "claimedMessage": "{team}, {player} ile hücreyi kazandı!",
+        "roundOverTitle": "Tur Tamamlandı",
+        "teamWinsRound": "Turu {team} Kazandı!",
+        "teamWinsDesc": "{team} 3 hücreyi yan yana getirerek +1 puan kazandı!",
+        "roundDraw": "Tur Berabere Bitti!",
+        "roundDrawDesc": "Bu turda hiçbir takım 3'lü seri tamamlayamadı. Skor değişmedi.",
+        "nextRound": "Sonraki Tura Geç",
+        "endRoundDraw": "Berabere Bitir",
+        "blueBadge": "MAVİ",
+        "redBadge": "KIRMIZI"
+      },
+      "custom": {
+        "settingsButton": "Özel Mod Ayarları",
+        "modalTitle": "Özel Mod Kriter Havuzu",
+        "modalSubtitle": "Oluşturulacak 3x3 tablolarda hangi kategori ve kriterlerin çıkabileceğini seçin.",
+        "selectedCount": "{count} kriter seçildi",
+        "selectAll": "Tümünü Seç",
+        "deselectAll": "Temizle",
+        "resetDefaults": "Varsayılana Sıfırla",
+        "saveAndPlay": "Kaydet ve Oyna",
+        "newGameNotice": "Değişiklikleri kaydetmek seçtiğiniz kriterlerle yeni bir Özel tablo başlatır.",
+        "showItems": "Kriterleri Göster ({count})",
+        "hideItems": "Kriterleri Gizle ({count})",
+        "categories": {
+          "clubs": "Kulüpler",
+          "clubsDesc": "Üst düzey liglerden Avrupa ve dünya kulüpleri",
+          "nationalities": "Milliyetler",
+          "nationalitiesDesc": "Milli takımlar ve futbolcu uyrukları",
+          "domesticLeagues": "Yerel Ligler",
+          "domesticLeaguesDesc": "Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, Süper Lig",
+          "championsLeague": "UEFA Şampiyonlar Ligi",
+          "championsLeagueDesc": "UEFA Şampiyonlar Ligi şampiyonları",
+          "europaLeague": "UEFA Avrupa Ligi",
+          "europaLeagueDesc": "UEFA Avrupa Ligi şampiyonları",
+          "conferenceLeague": "UEFA Konferans Ligi",
+          "conferenceLeagueDesc": "UEFA Avrupa Konferans Ligi şampiyonları",
+          "internationalCups": "Uluslararası Kupalar",
+          "internationalCupsDesc": "FIFA Dünya Kupası ve Avrupa Şampiyonası kazananları"
+        },
+        "errors": {
+          "minSix": "3x3 tablo (3 satır + 3 sütun) oluşturulabilmesi için lütfen en az 6 kriter seçin.",
+          "nationalityOnly": "Bir futbolcunun tek bir ana milliyeti olduğundan yalnızca Milliyet kriterleriyle tablo oluşturulamaz. Lütfen Kulüp, Lig veya Kupa kriterleri de ekleyin.",
+          "insufficientNonNat": "Milliyet × Milliyet kesişimini önlemek için lütfen milliyet dışında en az 3 kriter (Kulüp, Lig veya Kupa) seçin.",
+          "unsolvable": "Seçtiğiniz kriterlerle %100 çözülebilir bir 3x3 tablo bulunamadı. Lütfen birbiriyle kesişen birkaç Kulüp, Lig veya Milliyet daha ekleyin."
+        }
       },
       "validation": {
         "moveValid": "Harika! {player} kriterlere tam uyuyor!",

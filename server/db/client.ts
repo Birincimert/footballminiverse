@@ -32,7 +32,8 @@ export function createPrismaClient(): PrismaClient {
       connectionString,
       max: process.env.NODE_ENV === "production" ? 10 : 5,
       idleTimeoutMillis: 30000,
-      connectionTimeoutMillis: 10000,
+      connectionTimeoutMillis: 25000,
+      keepAlive: true,
       ssl: isCloudPostgres ? { rejectUnauthorized: false } : undefined,
     });
 

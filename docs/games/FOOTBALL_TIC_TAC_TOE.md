@@ -104,26 +104,53 @@ To maintain 100% legal safety under zero-risk CC0 / Public Domain licensing:
 
 ---
 
-## 8. Spoiler-Free Result Sharing
+## 8. Singleplayer Session Timer, Stats & Result Share Card (V3)
 
-Players can share their conquest summary without spoiling answers:
+### Session Elapsed Timer & Accuracy Summary
+- **Elapsed Time Tracking**: In Singleplayer and Daily modes, the session timer starts on the player's first meaningful game action (cell selection, move submission, or hint request), accumulates across the session via real wall-clock delta (`Date.now()`), and freezes immediately when the 9th cell is solved (`status === "COMPLETED"`).
+- **Statistics Panel**: The UI displays **Solved (0–9)**, **Score**, **Accuracy (%)**, **Elapsed Time (`MM:SS`)**, and a unified breakdown (`Accuracy: %64 | Correct: 16 | Wrong: 9 | Total: 25`). The legacy "Lines" counter has been removed from all UI surfaces while remaining intact inside `ScoringEngine` for line-completion bonus calculation.
+
+### Spoiler-Free Result Share Card
+Players can share their localized conquest summary with accurate cell-level emoji representation (`🟩` for cells solved with 0 wrong attempts on that cell, `🟥` for cells that had wrong attempts or remained unsolved) and the canonical game URL (`/games/football-tic-tac-toe`):
 
 ```text
 ⚽ FootballMiniverse Tic-Tac-Toe
-🏆 Score: 4520 pts | Accuracy: 100%
 
-🟩🟩🟩
-🟩🟩🟩
-🟩🟩🟩
+🏆 Skor: 5307 puan
+🎯 İsabet: %64
+✅ Doğru: 16 | ❌ Yanlış: 9
+⏱️ Süre: 02:37
 
-Play at: footballminiverse.com
+🟩🟩🟥
+🟩🟩🟩
+🟥🟩🟩
+
+🔥 Haydi, sana meydan okuyorum! Bu tabloyu benden daha iyi tamamlayabilir misin?
+
+🎮 Benimle oyna: https://footballminiverse.com/games/football-tic-tac-toe
 ```
 
 ---
 
-## 9. Performance & Data Layer Safeguards
+## 9. Local Multiplayer Mode (Pass-and-Play)
 
-- **0 Client-Side Bulk Ingestion**: The 7.18M PostgreSQL dataset is never transmitted to the browser.
-- **Server-Side Debounced Search**: `/api/players/search` utilizes Prisma indexes with `LIMIT 15` and a 150ms client debounce.
+Local Multiplayer (`mode: "local-multiplayer"`) enables two teams to compete head-to-head on the same device:
+- **Team Setup**: Configurable **Blue Team** (`🔵`) and **Red Team** (`🔴`) names (sanitized, max 24 chars, localized defaults) and **Turn Duration** (`15s`, `30s`, `60s`, or `Custom` in seconds/minutes clamped between `5s` and `600s`).
+- **Turn & Countdown Lifecycle**: Real-time delta countdown guarded by a monotonic `turnId`. Correct guesses claim the cell for the active team (`ownerTeam: "BLUE" | "RED"`); wrong guesses or timer expiration immediately pass the turn to the opposing team.
+- **Win & Draw Evaluation**: The first team to complete a 3-in-a-row line (horizontal, vertical, or diagonal) of their own claimed cells wins the round (`+1` score). If all 9 cells are filled without either team forming a 3-in-a-row line, or if players declare a draw, the round ends in a Draw (`+0` score). Advancing to the next round requires explicit confirmation via the **"Start Next Round"** button.
+
+---
+
+## 10. Custom Mode ("Özel Mod") & Criteria Pool Policy
+
+- **Easy Mode Criteria Policy**: `UEFA Europa League Winner` (`EL`) and `UEFA Europa Conference League Winner` (`UCOL`) are excluded from Easy difficulty while `UEFA Champions League Winner` (`CL`) remains in Easy mode. `EL` and `UCOL` remain available in Medium, Hard, Expert, and Custom Mode.
+- **Custom Mode Configuration**: Users can customize the active criteria pool across 7 categories (`Clubs`, `Nationalities`, `Domestic Leagues`, `UEFA Champions League`, `UEFA Europa League`, `UEFA Conference League`, `International Cups`). Selections persist in `localStorage` under `fmv_ttt_custom_settings_v1` with schema validation and corrupt-JSON recovery.
+
+---
+
+## 11. Performance & Data Layer Safeguards
+
+- **0 Client-Side Bulk Ingestion**: The PostgreSQL dataset is never transmitted in bulk to the browser.
+- **Server-Side Debounced Search**: `/api/players/search` utilizes parameterized SQL ranking, apostrophe/diacritic normalization (supporting `"Samuel Eto'o"`, `"Eto'o"`, `"Etoo"`, `"Eto’o"`), peak market value tie-breaking (`GREATEST(highestMarketValueEur, marketValueEur)`), and a 150ms client debounce.
 - **Small Payload DTOs**: Only lightweight `CandidatePlayerDto` structures are exchanged over HTTP.
-- **Database Immutability**: All gameplay operations are strictly read-only on the 12 core football tables.
+- **Database Immutability**: All gameplay operations are strictly read-only on the core football tables.

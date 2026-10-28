@@ -12,7 +12,7 @@ import type {
   PlayerSearchResult,
 } from "../../domain/repository-contracts";
 import type { PositionCategory, PreferredFoot } from "../../domain/value-objects";
-import { calculatePlayerMatchRank, extractSearchTokens, normalizeSearchText } from "../search/text-normalizer";
+import { calculatePlayerMatchRank, normalizeSearchText } from "../search/text-normalizer";
 
 export class PlayerSearchRepository {
   private readonly searchCache = new Map<string, { timestamp: number; results: PlayerSearchResult[] }>();
@@ -101,12 +101,16 @@ export class PlayerSearchRepository {
       }
 
       const rawNorm = normalizeSearchText(trimmed);
-      const slugNorm = rawNorm.replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+      const rawNoApos = rawNorm.replace(/'/g, "");
+      const slugNorm = rawNoApos.replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+      const slugHyphenNorm = rawNorm.replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
       const prefixPattern = `${rawNorm}%`;
       const slugPrefixPattern = `${slugNorm}%`;
+      const slugHyphenPrefixPattern = `${slugHyphenNorm}%`;
       const wordPattern = `% ${rawNorm}%`;
       const slugWordPattern = `%-${slugNorm}%`;
+      const slugHyphenWordPattern = `%-${slugHyphenNorm}%`;
       const substringPattern = `%${rawNorm}%`;
 
       const matchConditions: Prisma.Sql[] = [
@@ -117,15 +121,20 @@ export class PlayerSearchRepository {
         Prisma.sql`LOWER(p."displayName") LIKE ${wordPattern}`,
         Prisma.sql`LOWER(p.slug) LIKE ${slugWordPattern}`,
       ];
+      if (slugHyphenNorm !== slugNorm) {
+        matchConditions.push(Prisma.sql`LOWER(p.slug) LIKE ${slugHyphenPrefixPattern}`);
+        matchConditions.push(Prisma.sql`LOWER(p.slug) LIKE ${slugHyphenWordPattern}`);
+      }
 
       if (rawNorm.length >= 3) {
         matchConditions.push(Prisma.sql`LOWER(p."displayName") LIKE ${substringPattern}`);
         matchConditions.push(Prisma.sql`LOWER(p."fullName") LIKE ${substringPattern}`);
+        matchConditions.push(Prisma.sql`LOWER(p.slug) LIKE ${`%${slugNorm}%`}`);
       }
 
-      const tokens = extractSearchTokens(rawNorm);
-      if (tokens.length >= 2) {
-        const tokenClauses = tokens.map((tok) => {
+      const rawWordTokens = rawNoApos.split(/[\s\-,]+/).filter((t) => t.length > 0);
+      if (rawWordTokens.length >= 2) {
+        const tokenClauses = rawWordTokens.map((tok) => {
           const pat = `%${tok}%`;
           return Prisma.sql`(LOWER(p."displayName") LIKE ${pat} OR LOWER(p."fullName") LIKE ${pat} OR LOWER(p.slug) LIKE ${pat} OR (p."knownAs" IS NOT NULL AND LOWER(p."knownAs") LIKE ${pat}))`;
         });
@@ -165,7 +174,7 @@ export class PlayerSearchRepository {
         FROM players p
         LEFT JOIN countries c ON p."nationalityId" = c.id
         WHERE ${Prisma.join(conditions, " AND ")}
-        ORDER BY search_rank ASC, p."marketValueEur" DESC NULLS LAST, p."displayName" ASC
+        ORDER BY search_rank ASC, GREATEST(COALESCE(p."highestMarketValueEur", 0), COALESCE(p."marketValueEur", 0)) DESC, p."marketValueEur" DESC NULLS LAST, p."displayName" ASC
         LIMIT ${candidateLimit};
       `;
 
@@ -258,6 +267,9 @@ export class PlayerSearchRepository {
       ranked.sort((a, b) => {
         if (a.matchRank !== b.matchRank) return a.matchRank - b.matchRank;
         if (a.relevanceScore !== b.relevanceScore) return b.relevanceScore - a.relevanceScore;
+        const peakA = Math.max(a.player.highestMarketValueEur ?? 0, a.player.marketValueEur ?? 0);
+        const peakB = Math.max(b.player.highestMarketValueEur ?? 0, b.player.marketValueEur ?? 0);
+        if (peakB !== peakA) return peakB - peakA;
         const mvA = a.player.marketValueEur ?? 0;
         const mvB = b.player.marketValueEur ?? 0;
         if (mvB !== mvA) return mvB - mvA;

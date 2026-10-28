@@ -19,13 +19,33 @@ import { SeededRandomSource } from "../../../football-data/domain/random-source"
 import type { TicTacToeQueryService } from "../../../football-data/application/tic-tac-toe-query-service";
 import {
   getCriteriaPoolForDifficulty,
+  getCustomCriteriaPoolBundle,
   isObviousClubLeaguePair,
+  validateCustomCriteriaSelection,
   TIER_1_CLUBS,
   TIER_1_NATIONS,
   DOMESTIC_LEAGUE_CRITERIA,
   CONTINENTAL_COMPETITION_CRITERIA,
 } from "../domain/criteria-pools";
-import type { CellCriterion, GridCell, TicTacToeBoard } from "../domain/types";
+import type {
+  CellCriterion,
+  CustomValidationErrorCode,
+  GridCell,
+  TicTacToeBoard,
+} from "../domain/types";
+
+/**
+ * Structured error thrown when a Custom Mode criteria subset cannot form a valid solvable 3x3 board.
+ */
+export class CustomCriteriaGenerationError extends Error {
+  readonly code: CustomValidationErrorCode;
+
+  constructor(code: CustomValidationErrorCode, message?: string) {
+    super(message ?? `Custom criteria validation failed: ${code}`);
+    this.name = "CustomCriteriaGenerationError";
+    this.code = code;
+  }
+}
 
 /**
  * Generates a numeric 32-bit hash from an arbitrary seed string.
@@ -43,6 +63,7 @@ export function hashSeed(seed: GameSeed): number {
 export interface TicTacToeGeneratorOptions {
   maxGenerationRetries?: number;
   skipCandidateValidation?: boolean; // For fast unit testing / simulation
+  customCriteriaIds?: string[]; // Custom Mode enabled criterion IDs
 }
 
 export class TicTacToeGenerator implements IGameGenerator<TicTacToeGeneratorOptions, TicTacToeBoard> {
@@ -70,10 +91,22 @@ export class TicTacToeGenerator implements IGameGenerator<TicTacToeGeneratorOpti
     options: TicTacToeGeneratorOptions = {}
   ): Promise<GameQuestion<TicTacToeBoard>> {
     const { seed, difficulty, mode } = context;
+    const isCustomMode = Array.isArray(options.customCriteriaIds);
     const maxRetries = options.maxGenerationRetries ?? 50;
-    const targetMinCandidates = difficultyService.getMinCandidatesForDifficulty(difficulty);
+    const targetMinCandidates = isCustomMode
+      ? 1
+      : difficultyService.getMinCandidatesForDifficulty(difficulty);
 
-    const poolBundle = getCriteriaPoolForDifficulty(difficulty);
+    if (isCustomMode) {
+      const validation = validateCustomCriteriaSelection(options.customCriteriaIds!);
+      if (!validation.isValid) {
+        throw new CustomCriteriaGenerationError(validation.errorCode ?? "MIN_SIX_CRITERIA");
+      }
+    }
+
+    const poolBundle = isCustomMode
+      ? getCustomCriteriaPoolBundle(options.customCriteriaIds!)
+      : getCriteriaPoolForDifficulty(difficulty);
     const eligible = poolBundle.eligiblePool;
 
     for (let attempt = 0; attempt < maxRetries; attempt++) {
@@ -91,16 +124,29 @@ export class TicTacToeGenerator implements IGameGenerator<TicTacToeGeneratorOpti
       );
       const colPool = eligible.filter((c) => (natAxisChoice === 0 ? c.type !== "NATIONALITY" : true));
 
+      if (rowPool.length < 3) {
+        continue;
+      }
+
       // Determine candidate threshold for this attempt (gracefully relax if needed on higher attempts)
       const effectiveMinCandidates =
         attempt >= 10 ? 1 : attempt >= 5 ? Math.min(targetMinCandidates, 2) : targetMinCandidates;
 
-      // Select 3 row criteria ensuring at least 2 distinct types (no axis category locking)
+      const minRowTypes = isCustomMode
+        ? attempt >= 15
+          ? 1
+          : Math.min(2, new Set(rowPool.map((c) => c.type)).size)
+        : 2;
+
+      // Select 3 row criteria ensuring required type diversity
       let rowCriteria: [CellCriterion, CellCriterion, CellCriterion] | null = null;
       for (let r = 0; r <= rowPool.length - 3; r++) {
-        const candidateRow = rowPool.slice(r, r + 3);
-        if (new Set(candidateRow.map((c) => c.type)).size >= 2) {
-          rowCriteria = candidateRow as [CellCriterion, CellCriterion, CellCriterion];
+        const c0 = rowPool[r];
+        const c1 = rowPool[r + 1];
+        const c2 = rowPool[r + 2];
+        const hasTwoTypes = c0.type !== c1.type || c1.type !== c2.type || c0.type !== c2.type;
+        if (minRowTypes <= 1 || hasTwoTypes) {
+          rowCriteria = [c0, c1, c2];
           break;
         }
       }
@@ -108,47 +154,65 @@ export class TicTacToeGenerator implements IGameGenerator<TicTacToeGeneratorOpti
         continue;
       }
 
-      const usedRowIds = new Set(rowCriteria.map((c) => c.id));
-      const shuffledColPool = rng.shuffle(colPool.filter((c) => !usedRowIds.has(c.id)));
+      const rowId0 = rowCriteria[0].id;
+      const rowId1 = rowCriteria[1].id;
+      const rowId2 = rowCriteria[2].id;
+      const shuffledColPool = rng.shuffle(
+        colPool.filter((c) => c.id !== rowId0 && c.id !== rowId1 && c.id !== rowId2)
+      );
 
       // Find compatible columns for these 3 row criteria
       const compatibleCols: { crit: CellCriterion; counts: number[] }[] = [];
 
       // Pre-filter valid column candidates based on static invariants
       const validColCandidates = shuffledColPool.filter((colCrit) => {
-        if (rowCriteria!.some((r) => isObviousClubLeaguePair(r, colCrit))) {
+        // In Custom Mode with small pools, relax obvious club-league pair restriction on late attempts if needed
+        if (
+          (!isCustomMode || attempt < 20) &&
+          (isObviousClubLeaguePair(rowCriteria![0], colCrit) ||
+            isObviousClubLeaguePair(rowCriteria![1], colCrit) ||
+            isObviousClubLeaguePair(rowCriteria![2], colCrit))
+        ) {
           return false;
         }
-        if (rowCriteria!.some((r) => r.type === "NATIONALITY" && colCrit.type === "NATIONALITY")) {
+        if (
+          colCrit.type === "NATIONALITY" &&
+          (rowCriteria![0].type === "NATIONALITY" ||
+            rowCriteria![1].type === "NATIONALITY" ||
+            rowCriteria![2].type === "NATIONALITY")
+        ) {
           return false;
         }
-        if ((difficulty === "hard" || difficulty === "expert") && colCrit.metadata?.competitionType === "DOMESTIC_LEAGUE") {
+        if (
+          !isCustomMode &&
+          (difficulty === "hard" || difficulty === "expert") &&
+          colCrit.metadata?.competitionType === "DOMESTIC_LEAGUE"
+        ) {
           return false;
         }
         return true;
       });
 
-      const BATCH_SIZE = 12;
+      const BATCH_SIZE = !this.queryService || options.skipCandidateValidation ? validColCandidates.length || 1 : 12;
       for (let bIdx = 0; bIdx < validColCandidates.length; bIdx += BATCH_SIZE) {
         const batch = validColCandidates.slice(bIdx, bIdx + BATCH_SIZE);
 
-        const batchResults = await Promise.all(
-          batch.map(async (colCrit) => {
-            if (!this.queryService || options.skipCandidateValidation) {
-              return { colCrit, counts: [10, 10, 10], fits: true };
-            }
-
-            const counts: number[] = [];
-            for (const rCrit of rowCriteria!) {
-              const count = await this.evaluateCellCandidates(rCrit, colCrit);
-              if (count < effectiveMinCandidates) {
-                return { colCrit, counts: [], fits: false };
-              }
-              counts.push(count);
-            }
-            return { colCrit, counts, fits: true };
-          })
-        );
+        const batchResults =
+          !this.queryService || options.skipCandidateValidation
+            ? batch.map((colCrit) => ({ colCrit, counts: [10, 10, 10], fits: true }))
+            : await Promise.all(
+                batch.map(async (colCrit) => {
+                  const counts: number[] = [];
+                  for (const rCrit of rowCriteria!) {
+                    const count = await this.evaluateCellCandidates(rCrit, colCrit);
+                    if (count < effectiveMinCandidates) {
+                      return { colCrit, counts: [], fits: false };
+                    }
+                    counts.push(count);
+                  }
+                  return { colCrit, counts, fits: true };
+                })
+              );
 
         for (const res of batchResults) {
           if (res.fits) {
@@ -156,21 +220,27 @@ export class TicTacToeGenerator implements IGameGenerator<TicTacToeGeneratorOpti
           }
         }
 
-        // Early termination: Check if we have at least 3 compatible columns with >= 2 distinct types
+        // Early termination: Check if we have at least 3 compatible columns
         if (compatibleCols.length >= 3) {
-          const availableTypes = new Set(compatibleCols.map((c) => c.crit.type));
-          if (availableTypes.size >= 2) {
-            // Select 3 columns ensuring >= 2 distinct types
-            let selectedCols: [CellCriterion, CellCriterion, CellCriterion] | null = null;
-            for (let i = 0; i <= compatibleCols.length - 3; i++) {
-              const sub = compatibleCols.slice(i, i + 3).map((c) => c.crit);
-              if (new Set(sub.map((c) => c.type)).size >= 2) {
-                selectedCols = sub as [CellCriterion, CellCriterion, CellCriterion];
-                break;
-              }
-            }
+          const minColTypes = isCustomMode
+            ? attempt >= 15
+              ? 1
+              : Math.min(2, new Set(compatibleCols.map((c) => c.crit.type)).size)
+            : 2;
 
-            if (selectedCols) {
+          let selectedCols: [CellCriterion, CellCriterion, CellCriterion] | null = null;
+          for (let i = 0; i <= compatibleCols.length - 3; i++) {
+            const c0 = compatibleCols[i].crit;
+            const c1 = compatibleCols[i + 1].crit;
+            const c2 = compatibleCols[i + 2].crit;
+            const hasTwoTypes = c0.type !== c1.type || c1.type !== c2.type || c0.type !== c2.type;
+            if (minColTypes <= 1 || hasTwoTypes) {
+              selectedCols = [c0, c1, c2];
+              break;
+            }
+          }
+
+          if (selectedCols) {
               // Construct the 3x3 grid
               const grid: GridCell[][] = [];
               let totalPossibleSolutions = 0;
@@ -200,7 +270,9 @@ export class TicTacToeGenerator implements IGameGenerator<TicTacToeGeneratorOpti
               const boardTitle =
                 mode === "daily"
                   ? `Daily Grid — ${context.dateKey || new Date().toISOString().slice(0, 10)}`
-                  : `${difficulty.toUpperCase()} Board — ${rowCriteria[0].label} × ${selectedCols[0].label}`;
+                  : isCustomMode
+                    ? `CUSTOM Board — ${rowCriteria[0].label} × ${selectedCols[0].label}`
+                    : `${difficulty.toUpperCase()} Board — ${rowCriteria[0].label} × ${selectedCols[0].label}`;
 
               const board: TicTacToeBoard = {
                 id: `ttt_board_${hashSeed(currentSeedStr).toString(36)}`,
@@ -208,6 +280,7 @@ export class TicTacToeGenerator implements IGameGenerator<TicTacToeGeneratorOpti
                 description: `Fill the 3x3 grid by placing players who played for or represent intersecting criteria.`,
                 seed,
                 difficulty,
+                isCustom: isCustomMode,
                 rowCriteria,
                 colCriteria: selectedCols,
                 grid,
@@ -223,9 +296,12 @@ export class TicTacToeGenerator implements IGameGenerator<TicTacToeGeneratorOpti
                 content: board,
               };
             }
-          }
         }
       }
+    }
+
+    if (isCustomMode) {
+      throw new CustomCriteriaGenerationError("UNSOLVABLE_COMBINATION");
     }
 
     // Deterministic fallback meeting all invariants

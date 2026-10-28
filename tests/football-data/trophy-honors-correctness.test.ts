@@ -27,7 +27,12 @@ describe("Trophy & Player Honors Architecture Correctness", () => {
       expect(honor.honorType).toBe("WINNER");
       expect(honor.competitionId).toBeDefined();
       expect(honor.season).toBeGreaterThan(1900);
-      expect(["DERIVED_MATCH_FINAL", "DERIVED_LEAGUE_STANDINGS"]).toContain(honor.source);
+      expect([
+        "DERIVED_MATCH_FINAL",
+        "DERIVED_LEAGUE_STANDINGS",
+        "DERIVED_MATCH_EVENTS",
+        "CANONICAL_HISTORICAL_RECORD",
+      ]).toContain(honor.source);
     }
   });
 

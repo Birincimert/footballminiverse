@@ -3,6 +3,7 @@
 import React from "react";
 import type { GridCell } from "../domain/types";
 import { CountryFlag, PlayerAvatar } from "../../../../components/football";
+import { useTranslation } from "@/lib/i18n";
 
 interface GridCellViewProps {
   cell: GridCell;
@@ -17,8 +18,10 @@ export function GridCellView({
   isPartOfWinningLine = false,
   onSelectCell,
 }: GridCellViewProps) {
+  const { t } = useTranslation();
   const isOccupied = cell.occupiedBy !== null;
   const player = cell.occupiedBy;
+  const ownerTeam = cell.ownerTeam ?? null;
 
   const handleClick = () => {
     if (!isOccupied) {
@@ -34,18 +37,29 @@ export function GridCellView({
   };
 
   if (isOccupied && player) {
+    const teamCardClasses =
+      ownerTeam === "BLUE"
+        ? isPartOfWinningLine
+          ? "border-sky-400 bg-sky-950/50 ring-2 ring-sky-400 shadow-lg shadow-sky-950/60 animate-line-glow"
+          : "border-sky-500/60 bg-sky-950/30 shadow-sm shadow-sky-950/30"
+        : ownerTeam === "RED"
+        ? isPartOfWinningLine
+          ? "border-rose-400 bg-rose-950/50 ring-2 ring-rose-400 shadow-lg shadow-rose-950/60 animate-line-glow"
+          : "border-rose-500/60 bg-rose-950/30 shadow-sm shadow-rose-950/30"
+        : isPartOfWinningLine
+        ? "border-emerald-400 bg-surface-elevated/95 ring-2 ring-emerald-500/80 shadow-lg shadow-emerald-950/50 animate-line-glow"
+        : "border-primary/40 bg-surface-elevated/90 shadow-sm shadow-primary/10 hover:border-primary/60";
+
     return (
       <div
-        className={`relative flex flex-col justify-between p-2 sm:p-3 rounded-xl sm:rounded-2xl border transition-all aspect-square text-left select-none animate-cell-pop ${
-          isPartOfWinningLine
-            ? "border-emerald-400 bg-surface-elevated/95 ring-2 ring-emerald-500/80 shadow-lg shadow-emerald-950/50 animate-line-glow"
-            : "border-primary/40 bg-surface-elevated/90 shadow-sm shadow-primary/10 hover:border-primary/60"
-        }`}
+        className={`relative flex flex-col justify-between p-2 sm:p-3 rounded-xl sm:rounded-2xl border transition-all aspect-square text-left select-none animate-cell-pop ${teamCardClasses}`}
         role="gridcell"
-        aria-label={`Row ${cell.row + 1}, Col ${cell.col + 1}: ${player.displayName}, ${player.specificPosition}, ${player.nationality.name}`}
+        aria-label={`Row ${cell.row + 1}, Col ${cell.col + 1}: ${player.displayName}, ${player.specificPosition}, ${player.nationality.name}${
+          ownerTeam ? ` (${ownerTeam})` : ""
+        }`}
       >
-        {/* Top bar: Flag and Success Badge */}
-        <div className="flex items-center justify-between w-full">
+        {/* Top bar: Flag and Team/Success Badge */}
+        <div className="flex items-center justify-between w-full gap-1">
           <CountryFlag
             countryCode={player.nationality.code}
             countryId={player.nationality.id}
@@ -54,14 +68,32 @@ export function GridCellView({
             size="xs"
             className="rounded-xs shadow-xs"
           />
-          <span
-            className="flex h-4 w-4 sm:h-5 sm:w-5 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 shrink-0"
-            title="Solved"
-          >
-            <svg className="w-2.5 h-2.5 sm:w-3 sm:h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
-            </svg>
-          </span>
+          {ownerTeam === "BLUE" ? (
+            <span
+              className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[8px] sm:text-[9px] font-black bg-sky-500/25 text-sky-300 border border-sky-400/50 shrink-0"
+              title={t("game.ticTacToe.multiplayer.blueBadge")}
+            >
+              <span>🔵</span>
+              <span className="hidden sm:inline">{t("game.ticTacToe.multiplayer.blueBadge")}</span>
+            </span>
+          ) : ownerTeam === "RED" ? (
+            <span
+              className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[8px] sm:text-[9px] font-black bg-rose-500/25 text-rose-300 border border-rose-400/50 shrink-0"
+              title={t("game.ticTacToe.multiplayer.redBadge")}
+            >
+              <span>🔴</span>
+              <span className="hidden sm:inline">{t("game.ticTacToe.multiplayer.redBadge")}</span>
+            </span>
+          ) : (
+            <span
+              className="flex h-4 w-4 sm:h-5 sm:w-5 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 shrink-0"
+              title="Solved"
+            >
+              <svg className="w-2.5 h-2.5 sm:w-3 sm:h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+          )}
         </div>
 
         {/* Center / Avatar Area */}

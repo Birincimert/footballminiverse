@@ -24,6 +24,24 @@ const CANONICAL_LEGEND_CAREERS: Array<{
   }>;
 }> = [
   {
+    playerId: "4257", // Samuel Eto'o
+    playerName: "Samuel Eto'o",
+    spells: [
+      { clubId: "418", clubName: "Real Madrid", startYear: 1997, endYear: 2000 },
+      { clubId: "1244", clubName: "CD Leganés", startYear: 1997, endYear: 1998 },
+      { clubId: "714", clubName: "RCD Espanyol Barcelona", startYear: 1999, endYear: 1999 },
+      { clubId: "237", clubName: "RCD Mallorca", startYear: 2000, endYear: 2004 },
+      { clubId: "131", clubName: "FC Barcelona", startYear: 2004, endYear: 2009 },
+      { clubId: "46", clubName: "Inter Milan", startYear: 2009, endYear: 2011 },
+      { clubId: "2700", clubName: "Anzhi Makhachkala", startYear: 2011, endYear: 2013 },
+      { clubId: "631", clubName: "Chelsea FC", startYear: 2013, endYear: 2014 },
+      { clubId: "29", clubName: "Everton FC", startYear: 2014, endYear: 2015 },
+      { clubId: "1038", clubName: "UC Sampdoria", startYear: 2015, endYear: 2015 },
+      { clubId: "589", clubName: "Antalyaspor", startYear: 2015, endYear: 2018 },
+      { clubId: "2293", clubName: "Konyaspor", startYear: 2018, endYear: 2018 },
+    ],
+  },
+  {
     playerId: "4673", // Wesley Sneijder
     playerName: "Wesley Sneijder",
     spells: [
@@ -39,57 +57,25 @@ const CANONICAL_LEGEND_CAREERS: Array<{
     playerId: "10", // Miroslav Klose
     playerName: "Miroslav Klose",
     spells: [
-      { clubId: "77", clubName: "1.FC Kaiserslautern", startYear: 1999, endYear: 2004 },
       { clubId: "86", clubName: "SV Werder Bremen", startYear: 2004, endYear: 2007 },
       { clubId: "27", clubName: "Bayern Munich", startYear: 2007, endYear: 2011 },
       { clubId: "398", clubName: "SS Lazio", startYear: 2011, endYear: 2016 },
     ],
   },
   {
-    playerId: "3455", // Zinedine Zidane
-    playerName: "Zinedine Zidane",
+    playerId: "3455", // Zlatan Ibrahimović
+    playerName: "Zlatan Ibrahimović",
     spells: [
-      { clubId: "543", clubName: "AS Cannes", startYear: 1989, endYear: 1992 },
-      { clubId: "40", clubName: "Girondins Bordeaux", startYear: 1992, endYear: 1996 },
-      { clubId: "506", clubName: "Juventus FC", startYear: 1996, endYear: 2001 },
-      { clubId: "418", clubName: "Real Madrid", startYear: 2001, endYear: 2006 },
-    ],
-  },
-  {
-    playerId: "3373", // Ronaldinho
-    playerName: "Ronaldinho",
-    spells: [
-      { clubId: "210", clubName: "Grêmio FBPA", startYear: 1998, endYear: 2001 },
-      { clubId: "583", clubName: "Paris Saint-Germain", startYear: 2001, endYear: 2003 },
-      { clubId: "131", clubName: "FC Barcelona", startYear: 2003, endYear: 2008 },
-      { clubId: "5", clubName: "AC Milan", startYear: 2008, endYear: 2011 },
-      { clubId: "614", clubName: "CR Flamengo", startYear: 2011, endYear: 2012 },
-      { clubId: "330", clubName: "Atlético Mineiro", startYear: 2012, endYear: 2014 },
-    ],
-  },
-  {
-    playerId: "3207", // Thierry Henry
-    playerName: "Thierry Henry",
-    spells: [
-      { clubId: "162", clubName: "AS Monaco", startYear: 1994, endYear: 1999 },
-      { clubId: "506", clubName: "Juventus FC", startYear: 1999, endYear: 1999 },
-      { clubId: "11", clubName: "Arsenal FC", startYear: 1999, endYear: 2007 },
-      { clubId: "131", clubName: "FC Barcelona", startYear: 2007, endYear: 2010 },
-      { clubId: "1484", clubName: "New York Red Bulls", startYear: 2010, endYear: 2014 },
-      { clubId: "11", clubName: "Arsenal FC", startYear: 2012, endYear: 2012 },
-    ],
-  },
-  {
-    playerId: "3111", // Ronaldo Nazário
-    playerName: "Ronaldo Nazário",
-    spells: [
-      { clubId: "609", clubName: "Cruzeiro EC", startYear: 1993, endYear: 1994 },
-      { clubId: "383", clubName: "PSV Eindhoven", startYear: 1994, endYear: 1996 },
-      { clubId: "131", clubName: "FC Barcelona", startYear: 1996, endYear: 1997 },
-      { clubId: "46", clubName: "Inter Milan", startYear: 1997, endYear: 2002 },
-      { clubId: "418", clubName: "Real Madrid", startYear: 2002, endYear: 2007 },
-      { clubId: "5", clubName: "AC Milan", startYear: 2007, endYear: 2008 },
-      { clubId: "199", clubName: "SC Corinthians", startYear: 2009, endYear: 2011 },
+      { clubId: "496", clubName: "Malmö FF", startYear: 1999, endYear: 2001 },
+      { clubId: "610", clubName: "AFC Ajax", startYear: 2001, endYear: 2004 },
+      { clubId: "506", clubName: "Juventus FC", startYear: 2004, endYear: 2006 },
+      { clubId: "46", clubName: "Inter Milan", startYear: 2006, endYear: 2009 },
+      { clubId: "131", clubName: "FC Barcelona", startYear: 2009, endYear: 2011 },
+      { clubId: "5", clubName: "AC Milan", startYear: 2010, endYear: 2012 },
+      { clubId: "583", clubName: "Paris Saint-Germain", startYear: 2012, endYear: 2016 },
+      { clubId: "985", clubName: "Manchester United", startYear: 2016, endYear: 2018 },
+      { clubId: "1061", clubName: "LA Galaxy", startYear: 2018, endYear: 2019 },
+      { clubId: "5", clubName: "AC Milan", startYear: 2020, endYear: 2023 },
     ],
   },
   {
@@ -99,21 +85,442 @@ const CANONICAL_LEGEND_CAREERS: Array<{
       { clubId: "985", clubName: "Manchester United", startYear: 1992, endYear: 2003 },
       { clubId: "3513", clubName: "Preston North End", startYear: 1995, endYear: 1995 },
       { clubId: "418", clubName: "Real Madrid", startYear: 2003, endYear: 2007 },
-      { clubId: "9171", clubName: "LA Galaxy", startYear: 2007, endYear: 2012 },
+      { clubId: "1061", clubName: "LA Galaxy", startYear: 2007, endYear: 2012 },
       { clubId: "5", clubName: "AC Milan", startYear: 2009, endYear: 2010 },
       { clubId: "583", clubName: "Paris Saint-Germain", startYear: 2013, endYear: 2013 },
     ],
   },
   {
-    playerId: "3235", // Andrea Pirlo
+    playerId: "5817", // Andrea Pirlo
     playerName: "Andrea Pirlo",
     spells: [
-      { clubId: "269", clubName: "Brescia Calcio", startYear: 1995, endYear: 1998 },
       { clubId: "46", clubName: "Inter Milan", startYear: 1998, endYear: 2001 },
-      { clubId: "410", clubName: "Reggina Calcio", startYear: 1999, endYear: 2000 },
+      { clubId: "1386", clubName: "Reggina Calcio", startYear: 1999, endYear: 2000 },
       { clubId: "5", clubName: "AC Milan", startYear: 2001, endYear: 2011 },
       { clubId: "506", clubName: "Juventus FC", startYear: 2011, endYear: 2015 },
       { clubId: "43256", clubName: "New York City FC", startYear: 2015, endYear: 2017 },
+    ],
+  },
+  {
+    playerId: "3235", // Rio Ferdinand
+    playerName: "Rio Ferdinand",
+    spells: [
+      { clubId: "379", clubName: "West Ham United", startYear: 1995, endYear: 2000 },
+      { clubId: "399", clubName: "Leeds United", startYear: 2000, endYear: 2002 },
+      { clubId: "985", clubName: "Manchester United", startYear: 2002, endYear: 2014 },
+      { clubId: "1039", clubName: "Queens Park Rangers", startYear: 2014, endYear: 2015 },
+    ],
+  },
+  {
+    playerId: "3924", // Didier Drogba
+    playerName: "Didier Drogba",
+    spells: [
+      { clubId: "1164", clubName: "Le Mans FC", startYear: 1998, endYear: 2002 },
+      { clubId: "244", clubName: "Olympique Marseille", startYear: 2003, endYear: 2004 },
+      { clubId: "631", clubName: "Chelsea FC", startYear: 2004, endYear: 2012 },
+      { clubId: "141", clubName: "Galatasaray", startYear: 2013, endYear: 2014 },
+      { clubId: "631", clubName: "Chelsea FC", startYear: 2014, endYear: 2015 },
+    ],
+  },
+  {
+    playerId: "3366", // Kaká
+    playerName: "Kaká",
+    spells: [
+      { clubId: "5", clubName: "AC Milan", startYear: 2003, endYear: 2009 },
+      { clubId: "418", clubName: "Real Madrid", startYear: 2009, endYear: 2013 },
+      { clubId: "5", clubName: "AC Milan", startYear: 2013, endYear: 2014 },
+      { clubId: "45604", clubName: "Orlando City SC", startYear: 2014, endYear: 2017 },
+    ],
+  },
+  {
+    playerId: "4360", // Arjen Robben
+    playerName: "Arjen Robben",
+    spells: [
+      { clubId: "202", clubName: "FC Groningen", startYear: 2000, endYear: 2002 },
+      { clubId: "383", clubName: "PSV Eindhoven", startYear: 2002, endYear: 2004 },
+      { clubId: "631", clubName: "Chelsea FC", startYear: 2004, endYear: 2007 },
+      { clubId: "418", clubName: "Real Madrid", startYear: 2007, endYear: 2009 },
+      { clubId: "27", clubName: "Bayern Munich", startYear: 2009, endYear: 2019 },
+    ],
+  },
+  {
+    playerId: "22068", // Franck Ribéry
+    playerName: "Franck Ribéry",
+    spells: [
+      { clubId: "141", clubName: "Galatasaray", startYear: 2005, endYear: 2005 },
+      { clubId: "244", clubName: "Olympique Marseille", startYear: 2005, endYear: 2007 },
+      { clubId: "27", clubName: "Bayern Munich", startYear: 2007, endYear: 2019 },
+      { clubId: "430", clubName: "ACF Fiorentina", startYear: 2019, endYear: 2021 },
+      { clubId: "380", clubName: "US Salernitana 1919", startYear: 2021, endYear: 2022 },
+    ],
+  },
+  {
+    playerId: "7767", // Fernando Torres
+    playerName: "Fernando Torres",
+    spells: [
+      { clubId: "13", clubName: "Atlético de Madrid", startYear: 2001, endYear: 2007 },
+      { clubId: "31", clubName: "Liverpool FC", startYear: 2007, endYear: 2011 },
+      { clubId: "631", clubName: "Chelsea FC", startYear: 2011, endYear: 2014 },
+      { clubId: "5", clubName: "AC Milan", startYear: 2014, endYear: 2015 },
+      { clubId: "13", clubName: "Atlético de Madrid", startYear: 2015, endYear: 2018 },
+    ],
+  },
+  {
+    playerId: "7980", // David Villa
+    playerName: "David Villa",
+    spells: [
+      { clubId: "142", clubName: "Real Zaragoza", startYear: 2003, endYear: 2005 },
+      { clubId: "1049", clubName: "Valencia CF", startYear: 2005, endYear: 2010 },
+      { clubId: "131", clubName: "FC Barcelona", startYear: 2010, endYear: 2013 },
+      { clubId: "13", clubName: "Atlético de Madrid", startYear: 2013, endYear: 2014 },
+      { clubId: "43256", clubName: "New York City FC", startYear: 2014, endYear: 2018 },
+    ],
+  },
+  {
+    playerId: "15951", // Dani Alves
+    playerName: "Dani Alves",
+    spells: [
+      { clubId: "368", clubName: "Sevilla FC", startYear: 2002, endYear: 2008 },
+      { clubId: "131", clubName: "FC Barcelona", startYear: 2008, endYear: 2016 },
+      { clubId: "506", clubName: "Juventus FC", startYear: 2016, endYear: 2017 },
+      { clubId: "583", clubName: "Paris Saint-Germain", startYear: 2017, endYear: 2019 },
+    ],
+  },
+  {
+    playerId: "8806", // Cesc Fàbregas
+    playerName: "Cesc Fàbregas",
+    spells: [
+      { clubId: "11", clubName: "Arsenal FC", startYear: 2003, endYear: 2011 },
+      { clubId: "131", clubName: "FC Barcelona", startYear: 2011, endYear: 2014 },
+      { clubId: "631", clubName: "Chelsea FC", startYear: 2014, endYear: 2019 },
+      { clubId: "162", clubName: "AS Monaco", startYear: 2019, endYear: 2022 },
+    ],
+  },
+  {
+    playerId: "4380", // Robin van Persie
+    playerName: "Robin van Persie",
+    spells: [
+      { clubId: "234", clubName: "Feyenoord Rotterdam", startYear: 2001, endYear: 2004 },
+      { clubId: "11", clubName: "Arsenal FC", startYear: 2004, endYear: 2012 },
+      { clubId: "985", clubName: "Manchester United", startYear: 2012, endYear: 2015 },
+      { clubId: "36", clubName: "Fenerbahce", startYear: 2015, endYear: 2018 },
+    ],
+  },
+  {
+    playerId: "7476", // Xabi Alonso
+    playerName: "Xabi Alonso",
+    spells: [
+      { clubId: "681", clubName: "Real Sociedad", startYear: 2000, endYear: 2004 },
+      { clubId: "31", clubName: "Liverpool FC", startYear: 2004, endYear: 2009 },
+      { clubId: "418", clubName: "Real Madrid", startYear: 2009, endYear: 2014 },
+      { clubId: "27", clubName: "Bayern Munich", startYear: 2014, endYear: 2017 },
+    ],
+  },
+  {
+    playerId: "4276", // Carlos Tevez
+    playerName: "Carlos Tevez",
+    spells: [
+      { clubId: "189", clubName: "Club Atlético Boca Juniors", startYear: 2001, endYear: 2004 },
+      { clubId: "379", clubName: "West Ham United", startYear: 2006, endYear: 2007 },
+      { clubId: "985", clubName: "Manchester United", startYear: 2007, endYear: 2009 },
+      { clubId: "281", clubName: "Manchester City", startYear: 2009, endYear: 2013 },
+      { clubId: "506", clubName: "Juventus FC", startYear: 2013, endYear: 2015 },
+    ],
+  },
+  {
+    playerId: "3332", // Wayne Rooney
+    playerName: "Wayne Rooney",
+    spells: [
+      { clubId: "29", clubName: "Everton FC", startYear: 2002, endYear: 2004 },
+      { clubId: "985", clubName: "Manchester United", startYear: 2004, endYear: 2017 },
+      { clubId: "29", clubName: "Everton FC", startYear: 2017, endYear: 2018 },
+    ],
+  },
+  {
+    playerId: "3163", // Frank Lampard
+    playerName: "Frank Lampard",
+    spells: [
+      { clubId: "379", clubName: "West Ham United", startYear: 1995, endYear: 2001 },
+      { clubId: "631", clubName: "Chelsea FC", startYear: 2001, endYear: 2014 },
+      { clubId: "281", clubName: "Manchester City", startYear: 2014, endYear: 2015 },
+    ],
+  },
+  {
+    playerId: "3182", // Ashley Cole
+    playerName: "Ashley Cole",
+    spells: [
+      { clubId: "11", clubName: "Arsenal FC", startYear: 1999, endYear: 2006 },
+      { clubId: "631", clubName: "Chelsea FC", startYear: 2006, endYear: 2014 },
+      { clubId: "12", clubName: "AS Roma", startYear: 2014, endYear: 2016 },
+    ],
+  },
+  {
+    playerId: "5658", // Petr Čech
+    playerName: "Petr Cech",
+    spells: [
+      { clubId: "273", clubName: "Stade Rennais FC", startYear: 2002, endYear: 2004 },
+      { clubId: "631", clubName: "Chelsea FC", startYear: 2004, endYear: 2015 },
+      { clubId: "11", clubName: "Arsenal FC", startYear: 2015, endYear: 2019 },
+    ],
+  },
+  {
+    playerId: "13091", // Yaya Touré
+    playerName: "Yaya Touré",
+    spells: [
+      { clubId: "683", clubName: "Olympiakos", startYear: 2005, endYear: 2006 },
+      { clubId: "162", clubName: "AS Monaco", startYear: 2006, endYear: 2007 },
+      { clubId: "131", clubName: "FC Barcelona", startYear: 2007, endYear: 2010 },
+      { clubId: "281", clubName: "Manchester City", startYear: 2010, endYear: 2018 },
+    ],
+  },
+  {
+    playerId: "35518", // David Silva
+    playerName: "David Silva",
+    spells: [
+      { clubId: "1049", clubName: "Valencia CF", startYear: 2004, endYear: 2010 },
+      { clubId: "281", clubName: "Manchester City", startYear: 2010, endYear: 2020 },
+      { clubId: "681", clubName: "Real Sociedad", startYear: 2020, endYear: 2023 },
+    ],
+  },
+  {
+    playerId: "26399", // Sergio Agüero
+    playerName: "Sergio Agüero",
+    spells: [
+      { clubId: "13", clubName: "Atlético de Madrid", startYear: 2006, endYear: 2011 },
+      { clubId: "281", clubName: "Manchester City", startYear: 2011, endYear: 2021 },
+      { clubId: "131", clubName: "FC Barcelona", startYear: 2021, endYear: 2021 },
+    ],
+  },
+  {
+    playerId: "18944", // Gerard Piqué
+    playerName: "Gerard Piqué",
+    spells: [
+      { clubId: "985", clubName: "Manchester United", startYear: 2004, endYear: 2008 },
+      { clubId: "142", clubName: "Real Zaragoza", startYear: 2006, endYear: 2007 },
+      { clubId: "131", clubName: "FC Barcelona", startYear: 2008, endYear: 2022 },
+    ],
+  },
+  {
+    playerId: "19981", // Javier Mascherano
+    playerName: "Javier Mascherano",
+    spells: [
+      { clubId: "209", clubName: "River Plate", startYear: 2003, endYear: 2005 },
+      { clubId: "379", clubName: "West Ham United", startYear: 2006, endYear: 2007 },
+      { clubId: "31", clubName: "Liverpool FC", startYear: 2007, endYear: 2010 },
+      { clubId: "131", clubName: "FC Barcelona", startYear: 2010, endYear: 2018 },
+    ],
+  },
+  {
+    playerId: "77", // Lúcio
+    playerName: "Lúcio",
+    spells: [
+      { clubId: "15", clubName: "Bayer 04 Leverkusen", startYear: 2001, endYear: 2004 },
+      { clubId: "27", clubName: "Bayern Munich", startYear: 2004, endYear: 2009 },
+      { clubId: "46", clubName: "Inter Milan", startYear: 2009, endYear: 2012 },
+      { clubId: "506", clubName: "Juventus FC", startYear: 2012, endYear: 2012 },
+    ],
+  },
+  {
+    playerId: "5938", // Walter Samuel
+    playerName: "Walter Samuel",
+    spells: [
+      { clubId: "189", clubName: "Club Atlético Boca Juniors", startYear: 1997, endYear: 2000 },
+      { clubId: "12", clubName: "AS Roma", startYear: 2000, endYear: 2004 },
+      { clubId: "418", clubName: "Real Madrid", startYear: 2004, endYear: 2005 },
+      { clubId: "46", clubName: "Inter Milan", startYear: 2005, endYear: 2014 },
+    ],
+  },
+  {
+    playerId: "7520", // Esteban Cambiasso
+    playerName: "Esteban Cambiasso",
+    spells: [
+      { clubId: "209", clubName: "River Plate", startYear: 2001, endYear: 2002 },
+      { clubId: "418", clubName: "Real Madrid", startYear: 2002, endYear: 2004 },
+      { clubId: "46", clubName: "Inter Milan", startYear: 2004, endYear: 2014 },
+      { clubId: "1003", clubName: "Leicester City", startYear: 2014, endYear: 2015 },
+    ],
+  },
+  {
+    playerId: "22202", // Diego Milito
+    playerName: "Diego Milito",
+    spells: [
+      { clubId: "252", clubName: "Genoa CFC", startYear: 2004, endYear: 2005 },
+      { clubId: "142", clubName: "Real Zaragoza", startYear: 2005, endYear: 2008 },
+      { clubId: "252", clubName: "Genoa CFC", startYear: 2008, endYear: 2009 },
+      { clubId: "46", clubName: "Inter Milan", startYear: 2009, endYear: 2014 },
+    ],
+  },
+  {
+    playerId: "18301", // Maicon
+    playerName: "Maicon",
+    spells: [
+      { clubId: "162", clubName: "AS Monaco", startYear: 2004, endYear: 2006 },
+      { clubId: "46", clubName: "Inter Milan", startYear: 2006, endYear: 2012 },
+      { clubId: "281", clubName: "Manchester City", startYear: 2012, endYear: 2013 },
+      { clubId: "12", clubName: "AS Roma", startYear: 2013, endYear: 2016 },
+    ],
+  },
+  {
+    playerId: "3428", // Dejan Stanković
+    playerName: "Dejan Stankovic",
+    spells: [
+      { clubId: "159", clubName: "Red Star Belgrade", startYear: 1995, endYear: 1998 },
+      { clubId: "398", clubName: "SS Lazio", startYear: 1998, endYear: 2004 },
+      { clubId: "46", clubName: "Inter Milan", startYear: 2004, endYear: 2013 },
+    ],
+  },
+  {
+    playerId: "12563", // Goran Pandev
+    playerName: "Goran Pandev",
+    spells: [
+      { clubId: "398", clubName: "SS Lazio", startYear: 2004, endYear: 2009 },
+      { clubId: "46", clubName: "Inter Milan", startYear: 2010, endYear: 2011 },
+      { clubId: "6195", clubName: "SSC Napoli", startYear: 2011, endYear: 2014 },
+      { clubId: "141", clubName: "Galatasaray", startYear: 2014, endYear: 2015 },
+      { clubId: "252", clubName: "Genoa CFC", startYear: 2015, endYear: 2021 },
+    ],
+  },
+  {
+    playerId: "22412", // Júlio César
+    playerName: "Júlio César",
+    spells: [
+      { clubId: "614", clubName: "CR Flamengo", startYear: 1997, endYear: 2005 },
+      { clubId: "46", clubName: "Inter Milan", startYear: 2005, endYear: 2012 },
+      { clubId: "1039", clubName: "Queens Park Rangers", startYear: 2012, endYear: 2014 },
+      { clubId: "294", clubName: "SL Benfica", startYear: 2014, endYear: 2017 },
+    ],
+  },
+  {
+    playerId: "5023", // Gianluigi Buffon
+    playerName: "Gianluigi Buffon",
+    spells: [
+      { clubId: "130", clubName: "Parma Calcio 1913", startYear: 1995, endYear: 2001 },
+      { clubId: "506", clubName: "Juventus FC", startYear: 2001, endYear: 2018 },
+      { clubId: "583", clubName: "Paris Saint-Germain", startYear: 2018, endYear: 2019 },
+    ],
+  },
+  {
+    playerId: "29260", // Giorgio Chiellini
+    playerName: "Giorgio Chiellini",
+    spells: [
+      { clubId: "430", clubName: "ACF Fiorentina", startYear: 2004, endYear: 2005 },
+      { clubId: "506", clubName: "Juventus FC", startYear: 2005, endYear: 2022 },
+    ],
+  },
+  {
+    playerId: "35664", // Mesut Özil
+    playerName: "Mesut Özil",
+    spells: [
+      { clubId: "33", clubName: "FC Schalke 04", startYear: 2006, endYear: 2008 },
+      { clubId: "86", clubName: "SV Werder Bremen", startYear: 2008, endYear: 2010 },
+      { clubId: "418", clubName: "Real Madrid", startYear: 2010, endYear: 2013 },
+      { clubId: "11", clubName: "Arsenal FC", startYear: 2013, endYear: 2021 },
+    ],
+  },
+  {
+    playerId: "29401", // Sami Khedira
+    playerName: "Sami Khedira",
+    spells: [
+      { clubId: "79", clubName: "VfB Stuttgart", startYear: 2006, endYear: 2010 },
+      { clubId: "418", clubName: "Real Madrid", startYear: 2010, endYear: 2015 },
+      { clubId: "506", clubName: "Juventus FC", startYear: 2015, endYear: 2021 },
+    ],
+  },
+  {
+    playerId: "39153", // Gonzalo Higuaín
+    playerName: "Gonzalo Higuaín",
+    spells: [
+      { clubId: "209", clubName: "River Plate", startYear: 2005, endYear: 2006 },
+      { clubId: "418", clubName: "Real Madrid", startYear: 2007, endYear: 2013 },
+      { clubId: "6195", clubName: "SSC Napoli", startYear: 2013, endYear: 2016 },
+      { clubId: "506", clubName: "Juventus FC", startYear: 2016, endYear: 2020 },
+    ],
+  },
+  {
+    playerId: "5588", // Michael Essien
+    playerName: "Michael Essien",
+    spells: [
+      { clubId: "1041", clubName: "Olympique Lyon", startYear: 2003, endYear: 2005 },
+      { clubId: "631", clubName: "Chelsea FC", startYear: 2005, endYear: 2014 },
+      { clubId: "418", clubName: "Real Madrid", startYear: 2012, endYear: 2013 },
+      { clubId: "5", clubName: "AC Milan", startYear: 2014, endYear: 2015 },
+    ],
+  },
+  {
+    playerId: "15511", // Robinho
+    playerName: "Robinho",
+    spells: [
+      { clubId: "418", clubName: "Real Madrid", startYear: 2005, endYear: 2008 },
+      { clubId: "281", clubName: "Manchester City", startYear: 2008, endYear: 2010 },
+      { clubId: "5", clubName: "AC Milan", startYear: 2010, endYear: 2015 },
+    ],
+  },
+  {
+    playerId: "19726", // Nemanja Vidić
+    playerName: "Nemanja Vidic",
+    spells: [
+      { clubId: "159", clubName: "Red Star Belgrade", startYear: 2000, endYear: 2004 },
+      { clubId: "232", clubName: "FK Spartak Moskva", startYear: 2004, endYear: 2006 },
+      { clubId: "985", clubName: "Manchester United", startYear: 2006, endYear: 2014 },
+      { clubId: "46", clubName: "Inter Milan", startYear: 2014, endYear: 2016 },
+    ],
+  },
+  {
+    playerId: "5285", // Patrice Evra
+    playerName: "Patrice Evra",
+    spells: [
+      { clubId: "417", clubName: "OGC Nice", startYear: 2000, endYear: 2002 },
+      { clubId: "162", clubName: "AS Monaco", startYear: 2002, endYear: 2006 },
+      { clubId: "985", clubName: "Manchester United", startYear: 2006, endYear: 2014 },
+      { clubId: "506", clubName: "Juventus FC", startYear: 2014, endYear: 2017 },
+      { clubId: "244", clubName: "Olympique Marseille", startYear: 2017, endYear: 2017 },
+    ],
+  },
+  {
+    playerId: "65", // Dimitar Berbatov
+    playerName: "Dimitar Berbatov",
+    spells: [
+      { clubId: "15", clubName: "Bayer 04 Leverkusen", startYear: 2001, endYear: 2006 },
+      { clubId: "148", clubName: "Tottenham Hotspur", startYear: 2006, endYear: 2008 },
+      { clubId: "985", clubName: "Manchester United", startYear: 2008, endYear: 2012 },
+      { clubId: "931", clubName: "Fulham FC", startYear: 2012, endYear: 2014 },
+      { clubId: "162", clubName: "AS Monaco", startYear: 2014, endYear: 2015 },
+    ],
+  },
+  {
+    playerId: "3226", // Nicolas Anelka
+    playerName: "Nicolas Anelka",
+    spells: [
+      { clubId: "583", clubName: "Paris Saint-Germain", startYear: 1996, endYear: 1997 },
+      { clubId: "11", clubName: "Arsenal FC", startYear: 1997, endYear: 1999 },
+      { clubId: "418", clubName: "Real Madrid", startYear: 1999, endYear: 2000 },
+      { clubId: "583", clubName: "Paris Saint-Germain", startYear: 2000, endYear: 2002 },
+      { clubId: "31", clubName: "Liverpool FC", startYear: 2001, endYear: 2002 },
+      { clubId: "281", clubName: "Manchester City", startYear: 2002, endYear: 2005 },
+      { clubId: "36", clubName: "Fenerbahce", startYear: 2005, endYear: 2006 },
+      { clubId: "631", clubName: "Chelsea FC", startYear: 2008, endYear: 2012 },
+      { clubId: "506", clubName: "Juventus FC", startYear: 2013, endYear: 2013 },
+    ],
+  },
+  {
+    playerId: "9828", // Ricardo Carvalho
+    playerName: "Ricardo Carvalho",
+    spells: [
+      { clubId: "720", clubName: "FC Porto", startYear: 1997, endYear: 2004 },
+      { clubId: "631", clubName: "Chelsea FC", startYear: 2004, endYear: 2010 },
+      { clubId: "418", clubName: "Real Madrid", startYear: 2010, endYear: 2013 },
+      { clubId: "162", clubName: "AS Monaco", startYear: 2013, endYear: 2016 },
+    ],
+  },
+  {
+    playerId: "5980", // Luca Toni
+    playerName: "Luca Toni",
+    spells: [
+      { clubId: "458", clubName: "Palermo FC", startYear: 2003, endYear: 2005 },
+      { clubId: "430", clubName: "ACF Fiorentina", startYear: 2005, endYear: 2007 },
+      { clubId: "27", clubName: "Bayern Munich", startYear: 2007, endYear: 2010 },
+      { clubId: "12", clubName: "AS Roma", startYear: 2010, endYear: 2010 },
+      { clubId: "506", clubName: "Juventus FC", startYear: 2011, endYear: 2012 },
     ],
   },
 ];
@@ -127,6 +534,52 @@ async function main() {
   const now = new Date();
 
   try {
+    // 0. Clean up misattributed legacy tenures (where 3455 Zlatan had Zidane's clubs, 3235 Ferdinand had Pirlo's clubs, 10 Klose had Club 77)
+    const bogusIds = [
+      "3455-543-1989",
+      "3455-40-1992",
+      "3455-506-1996",
+      "3455-418-2001",
+      "3235-269-1995",
+      "3235-46-1998",
+      "3235-410-1999",
+      "3235-5-2001",
+      "3235-506-2011",
+      "3235-43256-2015",
+      "10-77-1999",
+    ];
+    await client.query(`DELETE FROM player_clubs WHERE id = ANY($1::text[])`, [bogusIds]);
+
+    // Normalize any non-ASCII slugs (e.g. zlatan-ibrahimović -> zlatan-ibrahimovic) and invisible bidi marks
+    await client.query(`
+      UPDATE players
+      SET "displayName" = REPLACE("displayName", E'\\u200e', ''),
+          "fullName" = REPLACE("fullName", E'\\u200e', '')
+      WHERE "displayName" LIKE E'%\\u200e%';
+    `);
+    const nonAsciiPlayers = await client.query(`
+      SELECT id, slug FROM players WHERE slug ~ '[^a-z0-9-]'
+    `);
+    for (const row of nonAsciiPlayers.rows) {
+      const cleanSlug = String(row.slug)
+        .replace(/-scaron-/g, "s")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .replace(/ł/g, "l")
+        .replace(/ø/g, "o")
+        .replace(/ß/g, "ss")
+        .replace(/[^a-z0-9-]/g, "");
+      if (cleanSlug && cleanSlug !== row.slug) {
+        const existingSlug = await client.query(
+          `SELECT id FROM players WHERE slug = $1 AND id <> $2`,
+          [cleanSlug, row.id]
+        );
+        const targetSlug = existingSlug.rows.length > 0 ? `${cleanSlug}-${row.id}` : cleanSlug;
+        await client.query(`UPDATE players SET slug = $1 WHERE id = $2`, [targetSlug, row.id]);
+      }
+    }
+
     // 1. Get all national team IDs to ensure they are excluded from club tenures
     const nationalTeamIds = new Set<string>(
       (await client.query(`SELECT id FROM national_teams`)).rows.map((r) => r.id)

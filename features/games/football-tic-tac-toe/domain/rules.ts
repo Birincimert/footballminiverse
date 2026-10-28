@@ -5,7 +5,17 @@
 
 import type { GameDifficulty } from "../../core";
 import { ScoringEngine } from "../../core";
-import type { CandidatePlayerDto, CellCriterion, GridCell, TicTacToeStats } from "./types";
+import type {
+  CandidatePlayerDto,
+  CellCriterion,
+  GridCell,
+  LocalMultiplayerEvaluationResult,
+  MultiplayerCustomUnit,
+  MultiplayerDurationPreset,
+  MultiplayerTeamId,
+  TicTacToeMove,
+  TicTacToeStats,
+} from "./types";
 
 /**
  * Checks whether a given player satisfies an individual football criterion.
@@ -220,5 +230,166 @@ export function calculateTicTacToeStats(params: {
     completedLines: params.completedLines,
     accuracy,
     claimedCount: params.claimedCount,
+    elapsedMs: params.durationMs ?? 0,
+  };
+}
+
+/**
+ * Formats an elapsed duration in milliseconds as MM:SS, or HH:MM:SS if >= 1 hour.
+ * Safely handles negative, NaN, or infinite values.
+ */
+export function formatElapsedDuration(ms: number | null | undefined): string {
+  if (ms == null || !Number.isFinite(ms) || ms < 0) {
+    return "00:00";
+  }
+  const totalSeconds = Math.floor(ms / 1000);
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+
+  const pad = (n: number) => String(n).padStart(2, "0");
+  if (hours > 0) {
+    return `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+  }
+  return `${pad(minutes)}:${pad(seconds)}`;
+}
+
+/**
+ * Builds the 3x3 emoji grid for the result share card based on actual cell outcomes.
+ * - 🟩 if the cell is solved and had 0 wrong attempts on that cell
+ * - 🟥 if the cell is unsolved OR had at least 1 wrong attempt on that cell
+ */
+export function buildShareEmojiGrid(
+  grid: GridCell[][],
+  moveHistory: TicTacToeMove[] = []
+): string {
+  return grid
+    .map((row, rIdx) =>
+      row
+        .map((cell, cIdx) => {
+          if (!cell.occupiedBy) {
+            return "🟥";
+          }
+          const hadMissOnCell = moveHistory.some(
+            (m) => m.row === rIdx && m.col === cIdx && !m.isValid
+          );
+          return hadMissOnCell ? "🟥" : "🟩";
+        })
+        .join("")
+    )
+    .join("\n");
+}
+
+/**
+ * Sanitizes and bounds a team name for Local Multiplayer mode.
+ */
+export function sanitizeTeamName(
+  rawName: string | null | undefined,
+  fallbackName: string,
+  maxLength: number = 24
+): string {
+  if (!rawName || typeof rawName !== "string") {
+    return fallbackName;
+  }
+  const cleaned = rawName
+    .replace(/[\u0000-\u001F\u007F-\u009F]/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, maxLength);
+  return cleaned.length > 0 ? cleaned : fallbackName;
+}
+
+/**
+ * Resolves and clamps the turn duration in seconds for Local Multiplayer mode.
+ * Preset options: 15s, 30s, 60s, or custom (clamped between 5s and 600s).
+ */
+export function resolveTurnDurationSeconds(
+  preset: MultiplayerDurationPreset,
+  customValue: number = 30,
+  customUnit: MultiplayerCustomUnit = "seconds"
+): number {
+  if (preset === 15 || preset === 30 || preset === 60) {
+    return preset;
+  }
+  if (!Number.isFinite(customValue) || customValue <= 0) {
+    return 30;
+  }
+  const rawSeconds =
+    customUnit === "minutes" ? Math.round(customValue * 60) : Math.round(customValue);
+  return Math.min(Math.max(rawSeconds, 5), 600);
+}
+
+/**
+ * Evaluates a Local Multiplayer 3x3 board for 3-in-a-row line completion or full-grid draw.
+ * Classic Tic-Tac-Toe win rule:
+ * - First team to complete a 3-in-a-row line (row, column, or diagonal) of their own claimed cells wins the round (+1 point).
+ * - If all 9 cells are claimed and neither team has a 3-in-a-row line, the round ends in a DRAW (0 points awarded).
+ */
+export function evaluateLocalMultiplayerBoard(
+  grid: GridCell[][],
+  cellOwners: (MultiplayerTeamId | null)[][]
+): LocalMultiplayerEvaluationResult {
+  const lines: Array<[number, number][]> = [
+    // Rows
+    [[0, 0], [0, 1], [0, 2]],
+    [[1, 0], [1, 1], [1, 2]],
+    [[2, 0], [2, 1], [2, 2]],
+    // Columns
+    [[0, 0], [1, 0], [2, 0]],
+    [[0, 1], [1, 1], [2, 1]],
+    [[0, 2], [1, 2], [2, 2]],
+    // Diagonals
+    [[0, 0], [1, 1], [2, 2]],
+    [[0, 2], [1, 1], [2, 0]],
+  ];
+
+  let blueCellsCount = 0;
+  let redCellsCount = 0;
+  let totalOccupied = 0;
+
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < 3; c++) {
+      const owner = cellOwners[r]?.[c] ?? grid[r]?.[c]?.ownerTeam ?? null;
+      if (owner === "BLUE") blueCellsCount++;
+      if (owner === "RED") redCellsCount++;
+      if (grid[r]?.[c]?.occupiedBy !== null || owner !== null) {
+        totalOccupied++;
+      }
+    }
+  }
+
+  for (const line of lines) {
+    const owners = line.map(([r, c]) => cellOwners[r]?.[c] ?? grid[r]?.[c]?.ownerTeam ?? null);
+    if (owners[0] && owners[0] === owners[1] && owners[1] === owners[2]) {
+      const winnerTeam = owners[0];
+      return {
+        isRoundOver: true,
+        outcome: winnerTeam === "BLUE" ? "BLUE_WIN" : "RED_WIN",
+        winnerTeam,
+        winningCells: line.map(([r, c]) => `${r}-${c}`),
+        blueCellsCount,
+        redCellsCount,
+      };
+    }
+  }
+
+  if (totalOccupied >= 9) {
+    return {
+      isRoundOver: true,
+      outcome: "DRAW",
+      winnerTeam: null,
+      winningCells: [],
+      blueCellsCount,
+      redCellsCount,
+    };
+  }
+
+  return {
+    isRoundOver: false,
+    outcome: null,
+    winnerTeam: null,
+    winningCells: [],
+    blueCellsCount,
+    redCellsCount,
   };
 }

@@ -96,12 +96,14 @@
     "easy": "Fácil",
     "medium": "Medio",
     "hard": "Difícil",
-    "expert": "Experto"
+    "expert": "Experto",
+    "custom": "Personalizado"
   },
   "mode": {
     "singlePlayer": "Un Jugador",
     "daily": "Desafío Diario",
     "multiplayer": "Multijugador",
+    "localMultiplayer": "Multijugador Local",
     "timeAttack": "Contrarreloj"
   },
   "game": {
@@ -130,7 +132,12 @@
         "accuracy": "Precisión",
         "solved": "Resueltas",
         "attempts": "Intentos",
-        "lines": "Líneas"
+        "correct": "Correctos",
+        "wrong": "Incorrectos",
+        "total": "Total",
+        "timer": "Tiempo",
+        "completionTime": "Tiempo de Finalización",
+        "summaryLine": "Precisión: {accuracy}% | Correctos: {correct} | Incorrectos: {wrong} | Total: {total}"
       },
       "clue": {
         "title": "Pista Nivel {level}:",
@@ -146,7 +153,9 @@
         "noResultsSubtitle": "Revisa la ortografía o intenta buscar por apellido.",
         "keyboardNavigate": "Usa ↑ ↓",
         "keyboardSelect": "Enter para elegir",
-        "keyboardExit": "Esc para salir"
+        "keyboardExit": "Esc para salir",
+        "serviceUnavailable": "El servicio de búsqueda de jugadores no está disponible temporalmente.",
+        "errorFallback": "Ocurrió un error en la búsqueda."
       },
       "completion": {
         "title": "¡Tablero Completado!",
@@ -154,7 +163,83 @@
         "congratulations": "Has resuelto con éxito toda la cuadrícula 3x3.",
         "finalScore": "Puntuación Final",
         "perfectScore": "¡Bonificación por Tablero Perfecto!",
-        "copiedToClipboard": "¡Resultado copiado al portapapeles!"
+        "copiedToClipboard": "¡Resultado copiado al portapapeles!",
+        "shareTitle": "⚽ FootballMiniverse Tic-Tac-Toe",
+        "shareScore": "🏆 Puntuación: {score} pts",
+        "shareAccuracy": "🎯 Precisión: {accuracy}%",
+        "shareCorrectWrong": "✅ Correctos: {correct} | ❌ Incorrectos: {wrong}",
+        "shareTime": "⏱️ Tiempo: {time}",
+        "shareChallenge": "🔥 ¡Te reto! ¿Puedes completar este tablero mejor que yo?",
+        "sharePlayWithMe": "🎮 Juega conmigo: {url}",
+        "shareFailed": "No se pudo copiar el resultado. Inténtalo de nuevo."
+      },
+      "multiplayer": {
+        "setupTitle": "Configuración Multijugador Local",
+        "setupSubtitle": "Configura los nombres de los equipos y el tiempo por turno para jugar en el mismo dispositivo.",
+        "blueTeamLabel": "Nombre del Equipo Azul",
+        "redTeamLabel": "Nombre del Equipo Rojo",
+        "blueTeamDefault": "Equipo Azul",
+        "redTeamDefault": "Equipo Rojo",
+        "turnDurationLabel": "Duración del Turno",
+        "preset15s": "15s",
+        "preset30s": "30s",
+        "preset60s": "60s",
+        "presetCustom": "Personalizado",
+        "customValueLabel": "Duración Personalizada",
+        "unitSeconds": "Segundos",
+        "unitMinutes": "Minutos",
+        "startMatch": "Iniciar Partida",
+        "configureMatch": "Ajustes de Partida",
+        "turnIndicator": "Turno de {team}",
+        "turnTimerLabel": "Tiempo Restante",
+        "roundLabel": "Ronda {round}",
+        "timeoutMessage": "¡Se acabó el tiempo! El turno pasa a {team}.",
+        "wrongGuessMessage": "¡Respuesta incorrecta! El turno pasa a {team}.",
+        "claimedMessage": "¡{team} reclamó la casilla con {player}!",
+        "roundOverTitle": "Ronda Completada",
+        "teamWinsRound": "¡{team} Gana la Ronda!",
+        "teamWinsDesc": "¡{team} conectó 3 casillas en línea y sumó +1 punto!",
+        "roundDraw": "¡La Ronda Terminó en Empate!",
+        "roundDrawDesc": "Ningún equipo completó una línea de 3 en esta ronda. El marcador no cambia.",
+        "nextRound": "Iniciar Siguiente Ronda",
+        "endRoundDraw": "Declarar Empate",
+        "blueBadge": "AZUL",
+        "redBadge": "ROJO"
+      },
+      "custom": {
+        "settingsButton": "Ajustes Personalizados",
+        "modalTitle": "Criterios del Modo Personalizado",
+        "modalSubtitle": "Elige qué categorías y criterios pueden aparecer en tus tableros 3x3 generados.",
+        "selectedCount": "{count} criterios seleccionados",
+        "selectAll": "Seleccionar Todo",
+        "deselectAll": "Limpiar",
+        "resetDefaults": "Restablecer Predeterminados",
+        "saveAndPlay": "Guardar y Jugar",
+        "newGameNotice": "Guardar los cambios iniciará un nuevo tablero Personalizado con los criterios elegidos.",
+        "showItems": "Mostrar Criterios ({count})",
+        "hideItems": "Ocultar Criterios ({count})",
+        "categories": {
+          "clubs": "Clubes",
+          "clubsDesc": "Clubes europeos y mundiales de las grandes ligas",
+          "nationalities": "Nacionalidades",
+          "nationalitiesDesc": "Selecciones nacionales y nacionalidades de jugadores",
+          "domesticLeagues": "Ligas Nacionales",
+          "domesticLeaguesDesc": "Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, Süper Lig",
+          "championsLeague": "UEFA Champions League",
+          "championsLeagueDesc": "Campeones de la UEFA Champions League",
+          "europaLeague": "UEFA Europa League",
+          "europaLeagueDesc": "Campeones de la UEFA Europa League",
+          "conferenceLeague": "UEFA Conference League",
+          "conferenceLeagueDesc": "Campeones de la UEFA Europa Conference League",
+          "internationalCups": "Copas Internacionales",
+          "internationalCupsDesc": "Campeones de la Copa Mundial de la FIFA y la Eurocopa"
+        },
+        "errors": {
+          "minSix": "Selecciona al menos 6 criterios para poder formar un tablero 3x3 (3 filas + 3 columnas).",
+          "nationalityOnly": "No se puede generar un tablero solo con Nacionalidades porque un jugador tiene una única nacionalidad principal. Añade Clubes, Ligas o Trofeos.",
+          "insufficientNonNat": "Selecciona al menos 3 criterios que no sean de nacionalidad (Clubes, Ligas o Trofeos) para evitar cruces de Nacionalidad × Nacionalidad.",
+          "unsolvable": "No se pudo encontrar un tablero 3x3 100% resoluble con tu selección actual. Activa algunos Clubes, Ligas o Nacionalidades compatibles más."
+        }
       },
       "validation": {
         "moveValid": "¡Excelente! ¡{player} encaja perfectamente!",

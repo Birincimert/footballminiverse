@@ -82,7 +82,7 @@ export function PlayerSearchModal({
         if (cancelled) return;
 
         if (!res.ok) {
-          throw new Error("Oyuncu arama servisi geçici olarak yanıt vermedi.");
+          throw new Error(t("game.ticTacToe.search.serviceUnavailable"));
         }
 
         const json: { data?: unknown; results?: unknown } = await res.json();
@@ -150,7 +150,7 @@ export function PlayerSearchModal({
       } catch (err: unknown) {
         if (cancelled || (err as Error)?.name === "AbortError") return;
         console.error("[PlayerSearchModal] fetch error:", err);
-        setSearchError((err as Error)?.message ?? "Arama gerçekleştirilemedi");
+        setSearchError((err as Error)?.message ?? t("game.ticTacToe.search.errorFallback"));
         setCandidates([]);
       } finally {
         if (!cancelled) setIsLoading(false);
@@ -162,7 +162,7 @@ export function PlayerSearchModal({
       clearTimeout(timer);
       controller.abort();
     };
-  }, [searchQuery]);
+  }, [searchQuery, t]);
 
   // Keyboard navigation
   const handleKeyDown = (e: React.KeyboardEvent) => {

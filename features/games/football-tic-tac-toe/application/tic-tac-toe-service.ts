@@ -40,6 +40,7 @@ export class TicTacToeService {
     seed?: GameSeed;
     mode?: GameMode;
     board?: TicTacToeBoard;
+    customCriteriaIds?: string[];
   } = {}): Promise<TicTacToeSession> {
     const difficulty = params.difficulty || "medium";
     const seed = params.seed || `seed_${Date.now()}`;
@@ -47,11 +48,16 @@ export class TicTacToeService {
 
     let board = params.board;
     if (!board) {
-      const question = await this.generator.generate({
-        seed,
-        difficulty,
-        mode,
-      });
+      const question = await this.generator.generate(
+        {
+          seed,
+          difficulty,
+          mode,
+        },
+        {
+          customCriteriaIds: params.customCriteriaIds,
+        }
+      );
       board = question.content;
     }
 

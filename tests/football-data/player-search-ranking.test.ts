@@ -107,6 +107,23 @@ describe("Phase 3 & 15: Player Search Deterministic Relevance Ranking Engine", (
       createdAt: new Date(),
       updatedAt: new Date(),
     },
+    {
+      id: "4257",
+      slug: "samuel-eto-o",
+      firstName: "Samuel",
+      lastName: "Eto'o",
+      fullName: "Samuel Eto'o Fils",
+      displayName: "Samuel Eto'o",
+      knownAs: "Eto'o",
+      nationalityId: "cameroon",
+      preferredFoot: "Right",
+      positionCategory: "Forward",
+      specificPosition: "Centre-Forward",
+      marketValueEur: null,
+      isRetired: true,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    },
   ];
 
   const repo = new InMemoryPlayerRepository(sampleDataset);
@@ -163,6 +180,13 @@ describe("Phase 3 & 15: Player Search Deterministic Relevance Ranking Engine", (
     const rebicResults = await repo.search("rebic");
     expect(rebicResults[0]?.player.displayName).toBe("Ante Rebić");
     expect(rebicResults[0]?.matchRank).toBe(1);
+
+    // Apostrophe and apostrophe-free variants match "Samuel Eto'o" at Rank 1
+    for (const query of ["Samuel Eto'o", "Eto'o", "Etoo", "Eto’o", "samuel etoo"]) {
+      const etooRes = await repo.search(query);
+      expect(etooRes[0]?.player.displayName).toBe("Samuel Eto'o");
+      expect(etooRes[0]?.matchRank).toBe(1);
+    }
   });
 
   it("5. Pagination and limits operate deterministically", async () => {

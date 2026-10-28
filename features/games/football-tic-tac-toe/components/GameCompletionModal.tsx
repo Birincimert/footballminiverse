@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import type { GridCell, TicTacToeStats } from "../domain/types";
+import type { GridCell, TicTacToeMove, TicTacToeStats } from "../domain/types";
+import { buildShareEmojiGrid, formatElapsedDuration } from "../domain/rules";
 import { PlayerAvatar } from "../../../../components/football";
 import { useTranslation } from "@/lib/i18n";
 
@@ -9,6 +10,8 @@ interface GameCompletionModalProps {
   isOpen: boolean;
   stats: TicTacToeStats;
   grid: GridCell[][];
+  moveHistory?: TicTacToeMove[];
+  elapsedMs?: number;
   onRestart: () => void;
   onSwitchBoard: () => void;
 }
@@ -17,33 +20,72 @@ export function GameCompletionModal({
   isOpen,
   stats,
   grid,
+  moveHistory = [],
+  elapsedMs,
   onRestart,
   onSwitchBoard,
 }: GameCompletionModalProps) {
   const { t } = useTranslation();
   const [copied, setCopied] = useState(false);
+  const [shareError, setShareError] = useState(false);
 
   if (!isOpen) return null;
 
   const scoreValue = typeof stats.score === "number" ? stats.score : stats.score?.totalScore ?? 0;
+  const safeAccuracy =
+    stats.totalAttempts > 0 && stats.accuracy !== null && !Number.isNaN(stats.accuracy)
+      ? stats.accuracy
+      : 0;
+  const formattedTime = formatElapsedDuration(elapsedMs ?? stats.elapsedMs ?? 0);
+
+  const buildShareMessage = () => {
+    const emojiGrid = buildShareEmojiGrid(grid, moveHistory);
+    const baseUrl =
+      typeof window !== "undefined" && window.location?.origin
+        ? window.location.origin
+        : "https://footballminiverse.com";
+    const canonicalGameUrl = `${baseUrl}/games/football-tic-tac-toe`;
+
+    return [
+      t("game.ticTacToe.completion.shareTitle"),
+      "",
+      t("game.ticTacToe.completion.shareScore", { score: scoreValue }),
+      t("game.ticTacToe.completion.shareAccuracy", { accuracy: safeAccuracy }),
+      t("game.ticTacToe.completion.shareCorrectWrong", {
+        correct: stats.correctMoves,
+        wrong: stats.incorrectMoves,
+      }),
+      t("game.ticTacToe.completion.shareTime", { time: formattedTime }),
+      "",
+      emojiGrid,
+      "",
+      t("game.ticTacToe.completion.shareChallenge"),
+      "",
+      t("game.ticTacToe.completion.sharePlayWithMe", { url: canonicalGameUrl }),
+    ].join("\n");
+  };
 
   const handleShare = async () => {
-    const gridEmoji = grid
-      .map((row) => row.map((c) => (c.occupiedBy ? "🟩" : "⬜")).join(""))
-      .join("\n");
-
-    const shareText = `⚽ FootballMiniverse Tic-Tac-Toe\n🏆 Score: ${scoreValue} pts | Accuracy: ${
-      stats.accuracy ?? 100
-    }%\n\n${gridEmoji}\n\nPlay at: footballminiverse.com`;
+    const shareText = buildShareMessage();
+    setShareError(false);
 
     try {
-      if (navigator.clipboard) {
+      if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(shareText);
         setCopied(true);
-        setTimeout(() => setCopied(false), 2500);
+        setTimeout(() => setCopied(false), 3000);
+        return;
       }
-    } catch {
-      // Fallback
+      if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+        await navigator.share({ text: shareText });
+        setCopied(true);
+        setTimeout(() => setCopied(false), 3000);
+        return;
+      }
+      setShareError(true);
+    } catch (err: unknown) {
+      if ((err as Error)?.name === "AbortError") return;
+      setShareError(true);
     }
   };
 
@@ -80,39 +122,47 @@ export function GameCompletionModal({
           {t("game.ticTacToe.completion.congratulations")}
         </p>
 
-        {/* Stats Summary Box */}
-        <div className="grid grid-cols-3 gap-2 sm:gap-3 my-4 sm:my-5 p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-surface/90 border border-border/80 shadow-xs">
-          <div className="flex flex-col">
-            <span className="text-[10px] sm:text-[11px] font-extrabold text-muted-foreground uppercase">
-              {t("game.ticTacToe.completion.finalScore")}
-            </span>
-            <span className="text-xl sm:text-2xl font-black text-primary tabular-nums mt-0.5">
-              {scoreValue}
-            </span>
+        {/* Stats Summary Box (No Lines; Shows Final Score, Accuracy, Completion Time, and Correct/Wrong/Total) */}
+        <div className="my-4 sm:my-5 p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-surface/90 border border-border/80 shadow-xs flex flex-col gap-3">
+          <div className="grid grid-cols-3 gap-2 sm:gap-3">
+            <div className="flex flex-col">
+              <span className="text-[10px] sm:text-[11px] font-extrabold text-muted-foreground uppercase">
+                {t("game.ticTacToe.completion.finalScore")}
+              </span>
+              <span className="text-xl sm:text-2xl font-black text-primary tabular-nums mt-0.5">
+                {scoreValue}
+              </span>
+            </div>
+            <div className="flex flex-col border-x border-border/80">
+              <span className="text-[10px] sm:text-[11px] font-extrabold text-muted-foreground uppercase">
+                {t("game.ticTacToe.stats.accuracy")}
+              </span>
+              <span className="text-xl sm:text-2xl font-black text-foreground tabular-nums mt-0.5">
+                {safeAccuracy}%
+              </span>
+            </div>
+            <div className="flex flex-col">
+              <span className="text-[10px] sm:text-[11px] font-extrabold text-muted-foreground uppercase">
+                {t("game.ticTacToe.stats.completionTime")}
+              </span>
+              <span className="text-xl sm:text-2xl font-black text-foreground font-mono tabular-nums mt-0.5">
+                {formattedTime}
+              </span>
+            </div>
           </div>
-          <div className="flex flex-col border-x border-border/80">
-            <span className="text-[10px] sm:text-[11px] font-extrabold text-muted-foreground uppercase">
-              {t("game.ticTacToe.stats.accuracy")}
-            </span>
-            <span className="text-xl sm:text-2xl font-black text-foreground tabular-nums mt-0.5">
-              {stats.accuracy !== null ? `${stats.accuracy}%` : "100%"}
-            </span>
-          </div>
-          <div className="flex flex-col">
-            <span className="text-[10px] sm:text-[11px] font-extrabold text-muted-foreground uppercase">
-              {t("game.ticTacToe.stats.lines")}
-            </span>
-            <span className="text-xl sm:text-2xl font-black text-foreground tabular-nums mt-0.5">
-              {stats.completedLines}
-            </span>
+
+          <div className="pt-2.5 border-t border-border/60 text-[11px] sm:text-xs font-bold text-muted-foreground tabular-nums">
+            {t("game.ticTacToe.stats.summaryLine", {
+              accuracy: safeAccuracy,
+              correct: stats.correctMoves,
+              wrong: stats.incorrectMoves,
+              total: stats.totalAttempts,
+            })}
           </div>
         </div>
 
         {/* 3x3 Winning Squad Lineup Grid */}
         <div className="mb-5 text-left">
-          <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-muted-foreground block mb-2">
-            Winning 3&times;3 Grid Lineup
-          </span>
           <div className="grid grid-cols-3 gap-1.5 p-2 rounded-xl sm:rounded-2xl bg-surface/60 border border-border/70">
             {grid.map((row, rIdx) =>
               row.map((cell, cIdx) => {
@@ -174,6 +224,10 @@ export function GameCompletionModal({
             {copied ? (
               <span className="text-primary font-black flex items-center gap-1">
                 ✓ {t("game.ticTacToe.completion.copiedToClipboard")}
+              </span>
+            ) : shareError ? (
+              <span className="text-danger font-bold flex items-center gap-1">
+                ✕ {t("game.ticTacToe.completion.shareFailed")}
               </span>
             ) : (
               <span className="flex items-center gap-1.5">

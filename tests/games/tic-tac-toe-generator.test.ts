@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
+  CustomCriteriaGenerationError,
+  TIER_1_CLUBS,
   TicTacToeGenerator,
+  getCriteriaPoolForDifficulty,
   hashSeed,
 } from "../../features/games/football-tic-tac-toe";
 
@@ -79,5 +82,67 @@ describe("TicTacToeGenerator (Deterministic Board Generation)", () => {
         expect(colTypes.size).toBeGreaterThanOrEqual(2);
       }
     }
+  });
+
+  it("excludes Europa League (EL) and Conference League (UCOL) from Easy mode while keeping Champions League (CL)", () => {
+    const easyPool = getCriteriaPoolForDifficulty("easy");
+    const easyCompValues = easyPool.competitionPool.map((c) => c.value);
+
+    expect(easyCompValues).toContain("CL");
+    expect(easyCompValues).not.toContain("EL");
+    expect(easyCompValues).not.toContain("UCOL");
+
+    // Medium, Hard, and Expert retain EL and UCOL
+    for (const diff of ["medium", "hard", "expert"] as const) {
+      const pool = getCriteriaPoolForDifficulty(diff);
+      const compValues = pool.competitionPool.map((c) => c.value);
+      expect(compValues).toContain("CL");
+      expect(compValues).toContain("EL");
+      expect(compValues).toContain("UCOL");
+    }
+  });
+
+  it("supports Custom Mode board generation including single-category (Clubs-only) selections", async () => {
+    const clubOnlyIds = TIER_1_CLUBS.slice(0, 8).map((c) => c.id);
+    const question = await generator.generate(
+      { seed: "custom-clubs-seed", difficulty: "medium" },
+      { customCriteriaIds: clubOnlyIds, skipCandidateValidation: true }
+    );
+
+    expect(question.content.isCustom).toBe(true);
+    expect(question.content.rowCriteria).toHaveLength(3);
+    expect(question.content.colCriteria).toHaveLength(3);
+
+    const selectedSet = new Set(clubOnlyIds);
+    for (const c of [...question.content.rowCriteria, ...question.content.colCriteria]) {
+      expect(selectedSet.has(c.id)).toBe(true);
+      expect(c.type).toBe("CLUB");
+    }
+  });
+
+  it("throws CustomCriteriaGenerationError when fewer than 6 criteria or Nationality-only criteria are provided", async () => {
+    await expect(
+      generator.generate(
+        { seed: "invalid-custom-1", difficulty: "medium" },
+        { customCriteriaIds: ["club-real-madrid", "club-fc-barcelona"], skipCandidateValidation: true }
+      )
+    ).rejects.toThrow(CustomCriteriaGenerationError);
+
+    await expect(
+      generator.generate(
+        { seed: "invalid-custom-2", difficulty: "medium" },
+        {
+          customCriteriaIds: [
+            "nat-brazil",
+            "nat-france",
+            "nat-argentina",
+            "nat-england",
+            "nat-spain",
+            "nat-germany",
+          ],
+          skipCandidateValidation: true,
+        }
+      )
+    ).rejects.toThrow(CustomCriteriaGenerationError);
   });
 });

@@ -5,7 +5,12 @@
  */
 
 import type { GameDifficulty } from "../../core";
-import type { CellCriterion } from "./types";
+import type {
+  CellCriterion,
+  CustomCategoryDefinition,
+  CustomModeSettings,
+  CustomValidationResult,
+} from "./types";
 
 // ==========================================
 // 1. TIER 1 CLUBS (Global Giants with Exact DB IDs & Domestic Competition Metadata)
@@ -156,16 +161,25 @@ export interface CriteriaPoolBundle {
   competitionPool: CellCriterion[];
 }
 
+const DIFFICULTY_POOL_CACHE = new Map<GameDifficulty, CriteriaPoolBundle>();
+
 export function getCriteriaPoolForDifficulty(difficulty: GameDifficulty): CriteriaPoolBundle {
+  const cached = DIFFICULTY_POOL_CACHE.get(difficulty);
+  if (cached) {
+    return cached;
+  }
+
+  let bundle: CriteriaPoolBundle;
   switch (difficulty) {
     case "easy": {
       const clubs = TIER_1_CLUBS;
       const nations = TIER_1_NATIONS;
       const domesticLeagues = DOMESTIC_LEAGUE_CRITERIA;
-      const continentalCups = CONTINENTAL_COMPETITION_CRITERIA.slice(0, 3); // CL, EL, UCOL
+      // Section 7: Easy mode includes UEFA Champions League Winner (CL), but excludes Europa League (EL) and Conference League (UCOL)
+      const continentalCups = CONTINENTAL_COMPETITION_CRITERIA.filter((c) => c.value === "CL");
       const eligiblePool = [...clubs, ...nations, ...domesticLeagues, ...continentalCups];
 
-      return {
+      bundle = {
         eligiblePool,
         clubPool: clubs,
         nationPool: nations,
@@ -175,6 +189,7 @@ export function getCriteriaPoolForDifficulty(difficulty: GameDifficulty): Criter
         rowClubPool: clubs,
         colPool: [...nations, ...domesticLeagues],
       };
+      break;
     }
     case "medium": {
       const clubs = [...TIER_1_CLUBS, ...TIER_2_CLUBS.slice(0, 10)];
@@ -183,7 +198,7 @@ export function getCriteriaPoolForDifficulty(difficulty: GameDifficulty): Criter
       const continentalCups = CONTINENTAL_COMPETITION_CRITERIA;
       const eligiblePool = [...clubs, ...nations, ...domesticLeagues, ...continentalCups];
 
-      return {
+      bundle = {
         eligiblePool,
         clubPool: clubs,
         nationPool: nations,
@@ -193,6 +208,7 @@ export function getCriteriaPoolForDifficulty(difficulty: GameDifficulty): Criter
         rowClubPool: clubs,
         colPool: [...nations, ...domesticLeagues, ...clubs.slice(0, 6)],
       };
+      break;
     }
     case "hard": {
       // Domestic leagues must NOT appear in Hard tier, BUT Continental/International Cups ARE permitted
@@ -201,7 +217,7 @@ export function getCriteriaPoolForDifficulty(difficulty: GameDifficulty): Criter
       const continentalCups = CONTINENTAL_COMPETITION_CRITERIA;
       const eligiblePool = [...clubs, ...nations, ...continentalCups];
 
-      return {
+      bundle = {
         eligiblePool,
         clubPool: clubs,
         nationPool: nations,
@@ -211,6 +227,7 @@ export function getCriteriaPoolForDifficulty(difficulty: GameDifficulty): Criter
         rowClubPool: clubs,
         colPool: [...nations, ...clubs, ...continentalCups],
       };
+      break;
     }
     case "expert": {
       // Domestic leagues must NOT appear in Expert tier, BUT Continental/International Cups ARE permitted
@@ -219,7 +236,7 @@ export function getCriteriaPoolForDifficulty(difficulty: GameDifficulty): Criter
       const continentalCups = CONTINENTAL_COMPETITION_CRITERIA;
       const eligiblePool = [...clubs, ...nations, ...continentalCups];
 
-      return {
+      bundle = {
         eligiblePool,
         clubPool: clubs,
         nationPool: nations,
@@ -229,13 +246,14 @@ export function getCriteriaPoolForDifficulty(difficulty: GameDifficulty): Criter
         rowClubPool: clubs,
         colPool: [...nations, ...clubs, ...continentalCups],
       };
+      break;
     }
     default: {
       const clubs = TIER_1_CLUBS;
       const nations = TIER_1_NATIONS;
       const eligiblePool = [...clubs, ...nations];
 
-      return {
+      bundle = {
         eligiblePool,
         clubPool: clubs,
         nationPool: nations,
@@ -245,6 +263,227 @@ export function getCriteriaPoolForDifficulty(difficulty: GameDifficulty): Criter
         rowClubPool: clubs,
         colPool: nations,
       };
+      break;
     }
+  }
+
+  DIFFICULTY_POOL_CACHE.set(difficulty, bundle);
+  return bundle;
+}
+
+// ==========================================
+// 8. CUSTOM MODE CATALOG & VALIDATION
+// ==========================================
+
+export const ALL_CANONICAL_CRITERIA: CellCriterion[] = [
+  ...TIER_1_CLUBS,
+  ...TIER_2_CLUBS,
+  ...TIER_1_NATIONS,
+  ...TIER_2_NATIONS,
+  ...DOMESTIC_LEAGUE_CRITERIA,
+  ...CONTINENTAL_COMPETITION_CRITERIA,
+];
+
+const CANONICAL_CRITERIA_MAP = new Map<string, CellCriterion>(
+  ALL_CANONICAL_CRITERIA.map((c) => [c.id, c])
+);
+
+export const CUSTOM_CRITERIA_CATEGORIES: CustomCategoryDefinition[] = [
+  {
+    key: "CLUBS",
+    labelKey: "game.ticTacToe.custom.categories.clubs",
+    descriptionKey: "game.ticTacToe.custom.categories.clubsDesc",
+    icon: "🛡️",
+    criteria: [...TIER_1_CLUBS, ...TIER_2_CLUBS],
+  },
+  {
+    key: "NATIONALITIES",
+    labelKey: "game.ticTacToe.custom.categories.nationalities",
+    descriptionKey: "game.ticTacToe.custom.categories.nationalitiesDesc",
+    icon: "🌍",
+    criteria: [...TIER_1_NATIONS, ...TIER_2_NATIONS],
+  },
+  {
+    key: "DOMESTIC_LEAGUES",
+    labelKey: "game.ticTacToe.custom.categories.domesticLeagues",
+    descriptionKey: "game.ticTacToe.custom.categories.domesticLeaguesDesc",
+    icon: "🏟️",
+    criteria: DOMESTIC_LEAGUE_CRITERIA,
+  },
+  {
+    key: "CHAMPIONS_LEAGUE",
+    labelKey: "game.ticTacToe.custom.categories.championsLeague",
+    descriptionKey: "game.ticTacToe.custom.categories.championsLeagueDesc",
+    icon: "⭐",
+    criteria: CONTINENTAL_COMPETITION_CRITERIA.filter((c) => c.value === "CL"),
+  },
+  {
+    key: "EUROPA_LEAGUE",
+    labelKey: "game.ticTacToe.custom.categories.europaLeague",
+    descriptionKey: "game.ticTacToe.custom.categories.europaLeagueDesc",
+    icon: "🏆",
+    criteria: CONTINENTAL_COMPETITION_CRITERIA.filter((c) => c.value === "EL"),
+  },
+  {
+    key: "CONFERENCE_LEAGUE",
+    labelKey: "game.ticTacToe.custom.categories.conferenceLeague",
+    descriptionKey: "game.ticTacToe.custom.categories.conferenceLeagueDesc",
+    icon: "🛡️",
+    criteria: CONTINENTAL_COMPETITION_CRITERIA.filter((c) => c.value === "UCOL"),
+  },
+  {
+    key: "INTERNATIONAL_CUPS",
+    labelKey: "game.ticTacToe.custom.categories.internationalCups",
+    descriptionKey: "game.ticTacToe.custom.categories.internationalCupsDesc",
+    icon: "🌎",
+    criteria: CONTINENTAL_COMPETITION_CRITERIA.filter((c) =>
+      ["FIWC", "EURO", "COPA"].includes(c.value)
+    ),
+  },
+];
+
+export const CUSTOM_SETTINGS_STORAGE_KEY = "fmv_ttt_custom_settings_v1";
+
+/**
+ * Default Custom Mode criteria selection (all Tier 1 & 2 Clubs, Tier 1 & 2 Nations, Domestic Leagues, and UCL/EL/International Cups)
+ */
+export function getDefaultCustomCriteriaIds(): string[] {
+  return ALL_CANONICAL_CRITERIA.map((c) => c.id);
+}
+
+/**
+ * Filters raw IDs against canonical catalog, removing duplicates and unknown/deprecated IDs.
+ */
+export function sanitizeCustomCriteriaIds(ids: unknown): string[] {
+  if (!Array.isArray(ids)) return [];
+  const seen = new Set<string>();
+  const valid: string[] = [];
+  for (const item of ids) {
+    if (typeof item === "string" && CANONICAL_CRITERIA_MAP.has(item) && !seen.has(item)) {
+      seen.add(item);
+      valid.push(item);
+    }
+  }
+  return valid;
+}
+
+/**
+ * Validates whether a user-selected subset of criteria IDs can structurally form a valid 3x3 board.
+ * Rules:
+ * 1. At least 6 distinct canonical criteria are required (3 rows + 3 columns).
+ * 2. Because NATIONALITY x NATIONALITY intersections are invalid, at most 3 NATIONALITY criteria
+ *    can be placed on a 3x3 board (all on the same axis). Thus:
+ *    - At least 3 non-NATIONALITY criteria are required.
+ *    - `nonNationalityCount + Math.min(3, nationalityCount)` must be >= 6.
+ */
+export function validateCustomCriteriaSelection(enabledIds: string[]): CustomValidationResult {
+  const sanitized = sanitizeCustomCriteriaIds(enabledIds);
+  const criteria = sanitized
+    .map((id) => CANONICAL_CRITERIA_MAP.get(id))
+    .filter((c): c is CellCriterion => Boolean(c));
+
+  const nationalityCount = criteria.filter((c) => c.type === "NATIONALITY").length;
+  const nonNationalityCount = criteria.length - nationalityCount;
+
+  if (criteria.length < 6) {
+    return {
+      isValid: false,
+      errorCode: "MIN_SIX_CRITERIA",
+      validCriteriaCount: criteria.length,
+      nonNationalityCount,
+      nationalityCount,
+    };
+  }
+
+  if (nonNationalityCount === 0) {
+    return {
+      isValid: false,
+      errorCode: "NATIONALITY_ONLY_INVALID",
+      validCriteriaCount: criteria.length,
+      nonNationalityCount,
+      nationalityCount,
+    };
+  }
+
+  if (nonNationalityCount < 3 || nonNationalityCount + Math.min(3, nationalityCount) < 6) {
+    return {
+      isValid: false,
+      errorCode: "INSUFFICIENT_NON_NATIONALITY_CRITERIA",
+      validCriteriaCount: criteria.length,
+      nonNationalityCount,
+      nationalityCount,
+    };
+  }
+
+  return {
+    isValid: true,
+    validCriteriaCount: criteria.length,
+    nonNationalityCount,
+    nationalityCount,
+  };
+}
+
+/**
+ * Builds a CriteriaPoolBundle strictly from the user's enabled criteria IDs.
+ */
+export function getCustomCriteriaPoolBundle(enabledIds: string[]): CriteriaPoolBundle {
+  const sanitized = sanitizeCustomCriteriaIds(enabledIds);
+  const eligiblePool = sanitized
+    .map((id) => CANONICAL_CRITERIA_MAP.get(id))
+    .filter((c): c is CellCriterion => Boolean(c));
+
+  const clubPool = eligiblePool.filter((c) => c.type === "CLUB");
+  const nationPool = eligiblePool.filter((c) => c.type === "NATIONALITY");
+  const domesticLeaguePool = eligiblePool.filter(
+    (c) => c.type === "COMPETITION" && c.metadata?.competitionType === "DOMESTIC_LEAGUE"
+  );
+  const continentalCupPool = eligiblePool.filter(
+    (c) => c.type === "COMPETITION" && c.metadata?.competitionType !== "DOMESTIC_LEAGUE"
+  );
+  const competitionPool = [...domesticLeaguePool, ...continentalCupPool];
+
+  return {
+    eligiblePool,
+    clubPool,
+    nationPool,
+    domesticLeaguePool,
+    continentalCupPool,
+    competitionPool,
+    rowClubPool: clubPool,
+    colPool: [...nationPool, ...competitionPool, ...clubPool],
+  };
+}
+
+/**
+ * Safely parses and normalizes persisted CustomModeSettings from JSON/localStorage.
+ * Falls back to default settings if corrupt, missing, or invalid version.
+ */
+export function parseCustomModeSettings(rawJson: string | null | undefined): CustomModeSettings {
+  const fallback: CustomModeSettings = {
+    version: 1,
+    enabledCriteriaIds: getDefaultCustomCriteriaIds(),
+    updatedAt: Date.now(),
+  };
+
+  if (!rawJson || typeof rawJson !== "string") {
+    return fallback;
+  }
+
+  try {
+    const parsed = JSON.parse(rawJson) as Partial<CustomModeSettings>;
+    if (!parsed || typeof parsed !== "object" || parsed.version !== 1) {
+      return fallback;
+    }
+    const sanitizedIds = sanitizeCustomCriteriaIds(parsed.enabledCriteriaIds);
+    if (sanitizedIds.length === 0) {
+      return fallback;
+    }
+    return {
+      version: 1,
+      enabledCriteriaIds: sanitizedIds,
+      updatedAt: typeof parsed.updatedAt === "number" ? parsed.updatedAt : Date.now(),
+    };
+  } catch {
+    return fallback;
   }
 }

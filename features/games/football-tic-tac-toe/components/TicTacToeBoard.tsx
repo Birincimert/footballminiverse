@@ -9,6 +9,7 @@ interface TicTacToeBoardProps {
   board: TicTacToeBoard;
   grid: GridCell[][];
   selectedCellCoords: { row: number; col: number } | null;
+  winningCells?: string[] | null;
   onSelectCell: (row: number, col: number) => void;
 }
 
@@ -55,11 +56,21 @@ export function TicTacToeBoard({
   board,
   grid,
   selectedCellCoords,
+  winningCells,
   onSelectCell,
 }: TicTacToeBoardProps) {
   // Compute which cells belong to completed 3-in-a-row lines
   const winningCellKeys = useMemo(() => {
     const keys = new Set<string>();
+
+    if (winningCells !== undefined) {
+      if (winningCells) {
+        for (const wc of winningCells) {
+          keys.add(wc);
+        }
+      }
+      return keys;
+    }
 
     // Check rows
     for (let r = 0; r < 3; r++) {
@@ -90,7 +101,7 @@ export function TicTacToeBoard({
     }
 
     return keys;
-  }, [grid]);
+  }, [grid, winningCells]);
 
   return (
     <div className="w-full max-w-[620px] mx-auto select-none">

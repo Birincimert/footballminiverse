@@ -1,17 +1,20 @@
 "use client";
 
 import React from "react";
-import type { GameDifficulty, GameMode } from "../../core";
+import type { GameMode } from "../../core";
 import { DIFFICULTY_CONFIGS } from "../../core";
+import type { TicTacToeDifficultySelection } from "../domain/types";
 import { useTranslation } from "@/lib/i18n";
 
 interface GameHeaderProps {
   title: string;
   description: string;
-  difficulty: GameDifficulty;
+  difficulty: TicTacToeDifficultySelection;
   mode: GameMode;
   dateKey?: string;
-  onChangeDifficulty: (difficulty: GameDifficulty) => void;
+  onChangeDifficulty: (difficulty: TicTacToeDifficultySelection) => void;
+  onOpenCustomSettings?: () => void;
+  onOpenMultiplayerSetup?: () => void;
   onSwitchMode: (mode: GameMode) => void;
   onRestart: () => void;
   onGenerateNewBoard: () => void;
@@ -25,13 +28,21 @@ export function GameHeader({
   mode,
   dateKey,
   onChangeDifficulty,
+  onOpenCustomSettings,
+  onOpenMultiplayerSetup,
   onSwitchMode,
   onRestart,
   onGenerateNewBoard,
   isGenerating = false,
 }: GameHeaderProps) {
   const { t } = useTranslation();
-  const difficulties: GameDifficulty[] = ["easy", "medium", "hard", "expert"];
+  const difficulties: TicTacToeDifficultySelection[] = [
+    "easy",
+    "medium",
+    "hard",
+    "expert",
+    "custom",
+  ];
 
   return (
     <div className="w-full max-w-2xl mx-auto flex flex-col gap-3.5 pb-4 mb-3 border-b border-border/80">
@@ -44,6 +55,11 @@ export function GameHeader({
               <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-500/15 text-amber-400 border border-amber-500/30">
                 <span className="h-2 w-2 rounded-full bg-amber-400 animate-pulse" />
                 {t("mode.daily")} {dateKey ? `• ${dateKey}` : ""}
+              </span>
+            ) : mode === "local-multiplayer" ? (
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-sky-500/15 text-sky-400 border border-sky-500/30">
+                <span className="h-2 w-2 rounded-full bg-sky-400 animate-pulse" />
+                {t("mode.localMultiplayer")}
               </span>
             ) : (
               <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-primary/15 text-primary border border-primary/30">
@@ -67,11 +83,11 @@ export function GameHeader({
         {/* Top Actions: Mode Switch + Buttons */}
         <div className="flex flex-wrap items-center gap-2 shrink-0">
           {/* Mode Switcher */}
-          <div className="inline-flex rounded-xl p-1 bg-surface border border-border">
+          <div className="inline-flex flex-wrap rounded-xl p-1 bg-surface border border-border gap-0.5">
             <button
               type="button"
               onClick={() => onSwitchMode("single-player")}
-              className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
+              className={`px-2.5 sm:px-3 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
                 mode === "single-player"
                   ? "bg-primary text-primary-foreground shadow-xs"
                   : "text-muted-foreground hover:text-foreground"
@@ -81,8 +97,19 @@ export function GameHeader({
             </button>
             <button
               type="button"
+              onClick={() => onSwitchMode("local-multiplayer")}
+              className={`px-2.5 sm:px-3 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
+                mode === "local-multiplayer"
+                  ? "bg-sky-500 text-white shadow-xs font-black"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              👥 {t("mode.localMultiplayer")}
+            </button>
+            <button
+              type="button"
               onClick={() => onSwitchMode("daily")}
-              className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
+              className={`px-2.5 sm:px-3 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
                 mode === "daily"
                   ? "bg-amber-500 text-black shadow-xs font-black"
                   : "text-muted-foreground hover:text-foreground"
@@ -91,6 +118,19 @@ export function GameHeader({
               📅 {t("mode.daily")}
             </button>
           </div>
+
+          {/* Match Settings Button (Local Multiplayer) */}
+          {mode === "local-multiplayer" && onOpenMultiplayerSetup && (
+            <button
+              type="button"
+              onClick={onOpenMultiplayerSetup}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-sky-300 bg-sky-950/60 border border-sky-500/40 hover:bg-sky-900/60 transition-all cursor-pointer active:scale-95"
+              title={t("game.ticTacToe.multiplayer.configureMatch")}
+            >
+              <span>⚙️</span>
+              <span>{t("game.ticTacToe.multiplayer.configureMatch")}</span>
+            </button>
+          )}
 
           {/* New Random Board */}
           <button
@@ -140,28 +180,62 @@ export function GameHeader({
         </div>
       </div>
 
-      {/* Difficulty Selector Bar */}
+      {/* Difficulty Selector Bar (Easy, Medium, Hard, Expert, Custom + Settings Icon) */}
       <div className="flex items-center gap-2 pt-1 overflow-x-auto pb-1">
-        <span className="text-[11px] text-muted-foreground font-bold uppercase tracking-wider shrink-0">
-          {t("difficulty.easy") ? "Difficulty:" : "Difficulty"}
-        </span>
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1.5 flex-wrap">
           {difficulties.map((diff) => {
             const isActive = difficulty === diff;
-            const label = t(`difficulty.${diff}`) || DIFFICULTY_CONFIGS[diff].label;
+            const label =
+              diff === "custom"
+                ? t("difficulty.custom")
+                : t(`difficulty.${diff}`) || DIFFICULTY_CONFIGS[diff].label;
             return (
-              <button
-                key={diff}
-                type="button"
-                onClick={() => onChangeDifficulty(diff)}
-                className={`px-3 py-1 rounded-lg text-xs font-bold transition-all border cursor-pointer ${
-                  isActive
-                    ? "bg-primary text-primary-foreground border-primary shadow-xs scale-100"
-                    : "bg-surface text-muted-foreground border-border hover:text-foreground hover:border-border/80"
-                }`}
-              >
-                {label}
-              </button>
+              <div key={diff} className="inline-flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => onChangeDifficulty(diff)}
+                  className={`px-3 py-1 rounded-lg text-xs font-bold transition-all border cursor-pointer ${
+                    isActive
+                      ? "bg-primary text-primary-foreground border-primary shadow-xs scale-100"
+                      : "bg-surface text-muted-foreground border-border hover:text-foreground hover:border-border/80"
+                  }`}
+                >
+                  {label}
+                </button>
+                {diff === "custom" && onOpenCustomSettings && (
+                  <button
+                    type="button"
+                    onClick={onOpenCustomSettings}
+                    aria-label={t("game.ticTacToe.custom.settingsButton")}
+                    title={t("game.ticTacToe.custom.settingsButton")}
+                    className={`inline-flex items-center justify-center h-7 w-7 rounded-lg border transition-all cursor-pointer ${
+                      difficulty === "custom"
+                        ? "bg-primary/20 text-primary border-primary/50 hover:bg-primary/30"
+                        : "bg-surface text-muted-foreground border-border hover:text-foreground hover:border-primary/40"
+                    }`}
+                  >
+                    <svg
+                      className="w-3.5 h-3.5"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
+                      />
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                      />
+                    </svg>
+                  </button>
+                )}
+              </div>
             );
           })}
         </div>

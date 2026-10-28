@@ -9,6 +9,44 @@ import type { Player } from "../../domain/entities";
 
 export const CURATED_FALLBACK_PLAYERS: Player[] = [
   {
+    "id": "4257",
+    "slug": "samuel-etoo",
+    "firstName": "Samuel",
+    "lastName": "Eto'o",
+    "fullName": "Samuel Eto'o Fils",
+    "displayName": "Samuel Eto'o",
+    "knownAs": "Samuel Eto'o",
+    "nationalityId": "cameroon",
+    "nationality": {
+      "id": "cameroon",
+      "name": "Cameroon",
+      "code": "CM",
+      "flagEmoji": "🇨🇲"
+    },
+    "positionCategory": "Forward",
+    "specificPosition": "Centre-Forward",
+    "marketValueEur": 1000000,
+    "highestMarketValueEur": 42000000,
+    "currentClubId": null,
+    "avatarUrl": "https://img.a.transfermarkt.technology/portrait/header/4257-1462350231.jpg?lm=1",
+    "isRetired": true,
+    "trophiesWon": ["CL", "ES1", "IT1", "CDR", "CIT", "AFCN"],
+    "clubHistory": [
+      { "clubId": "418", "startYear": 1997, "endYear": 2000 },
+      { "clubId": "1244", "startYear": 1997, "endYear": 1998 },
+      { "clubId": "714", "startYear": 1999, "endYear": 1999 },
+      { "clubId": "237", "startYear": 2000, "endYear": 2004 },
+      { "clubId": "131", "startYear": 2004, "endYear": 2009 },
+      { "clubId": "46", "startYear": 2009, "endYear": 2011 },
+      { "clubId": "2700", "startYear": 2011, "endYear": 2013 },
+      { "clubId": "631", "startYear": 2013, "endYear": 2014 },
+      { "clubId": "29", "startYear": 2014, "endYear": 2015 },
+      { "clubId": "1038", "startYear": 2015, "endYear": 2015 },
+      { "clubId": "589", "startYear": 2015, "endYear": 2018 },
+      { "clubId": "2293", "startYear": 2018, "endYear": 2018 }
+    ]
+  },
+  {
     "id": "lionel-messi",
     "slug": "lionel-messi",
     "fullName": "Lionel Andrés Messi Cuccittini",

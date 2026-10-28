@@ -66,6 +66,10 @@ export interface CandidatePlayerDto {
 
 export type CellStatus = "EMPTY" | "OCCUPIED" | "CORRECT_ANIMATING";
 
+export type MultiplayerTeamId = "BLUE" | "RED";
+
+export type TicTacToeDifficultySelection = GameDifficulty | "custom";
+
 export interface GridCell {
   row: number;
   col: number;
@@ -74,6 +78,7 @@ export interface GridCell {
   occupiedBy: CandidatePlayerDto | null;
   status: CellStatus;
   candidateCountEstimate?: number;
+  ownerTeam?: MultiplayerTeamId | null;
 }
 
 export interface TicTacToeBoard {
@@ -82,6 +87,7 @@ export interface TicTacToeBoard {
   description: string;
   seed: GameSeed;
   difficulty: GameDifficulty;
+  isCustom?: boolean;
   rowCriteria: [CellCriterion, CellCriterion, CellCriterion];
   colCriteria: [CellCriterion, CellCriterion, CellCriterion];
   grid: GridCell[][];
@@ -125,6 +131,7 @@ export interface TicTacToeStats {
   completedLines: number;
   accuracy: number | null;
   claimedCount: number;
+  elapsedMs?: number;
 }
 
 // ==========================================
@@ -144,4 +151,86 @@ export interface TicTacToeSession {
   moveHistory: TicTacToeMove[];
   stats: TicTacToeStats;
   hintsUsed: number;
+}
+
+// ==========================================
+// 6. LOCAL MULTIPLAYER DOMAIN CONTRACTS
+// ==========================================
+
+export type MultiplayerDurationPreset = 15 | 30 | 60 | "custom";
+export type MultiplayerCustomUnit = "seconds" | "minutes";
+export type MultiplayerRoundStatus = "SETUP" | "PLAYING" | "ROUND_OVER";
+export type MultiplayerRoundOutcome = "BLUE_WIN" | "RED_WIN" | "DRAW";
+
+export interface LocalMultiplayerSetupConfig {
+  blueTeamName: string;
+  redTeamName: string;
+  durationPreset: MultiplayerDurationPreset;
+  customDurationValue: number;
+  customDurationUnit: MultiplayerCustomUnit;
+  turnDurationSeconds: number;
+}
+
+export interface LocalMultiplayerEvaluationResult {
+  isRoundOver: boolean;
+  outcome: MultiplayerRoundOutcome | null;
+  winnerTeam: MultiplayerTeamId | null;
+  winningCells: string[];
+  blueCellsCount: number;
+  redCellsCount: number;
+}
+
+export interface LocalMultiplayerState {
+  config: LocalMultiplayerSetupConfig;
+  blueScore: number;
+  redScore: number;
+  roundNumber: number;
+  activeTeam: MultiplayerTeamId;
+  turnId: number;
+  turnStartedAt: number;
+  cellOwners: (MultiplayerTeamId | null)[][];
+  roundStatus: MultiplayerRoundStatus;
+  roundOutcome: MultiplayerRoundOutcome | null;
+  winningCells: string[];
+}
+
+// ==========================================
+// 7. CUSTOM MODE DOMAIN CONTRACTS
+// ==========================================
+
+export type CustomCategoryKey =
+  | "CLUBS"
+  | "NATIONALITIES"
+  | "DOMESTIC_LEAGUES"
+  | "CHAMPIONS_LEAGUE"
+  | "EUROPA_LEAGUE"
+  | "CONFERENCE_LEAGUE"
+  | "INTERNATIONAL_CUPS";
+
+export interface CustomCategoryDefinition {
+  key: CustomCategoryKey;
+  labelKey: string;
+  descriptionKey: string;
+  icon: string;
+  criteria: CellCriterion[];
+}
+
+export interface CustomModeSettings {
+  version: 1;
+  enabledCriteriaIds: string[];
+  updatedAt: number;
+}
+
+export type CustomValidationErrorCode =
+  | "MIN_SIX_CRITERIA"
+  | "NATIONALITY_ONLY_INVALID"
+  | "INSUFFICIENT_NON_NATIONALITY_CRITERIA"
+  | "UNSOLVABLE_COMBINATION";
+
+export interface CustomValidationResult {
+  isValid: boolean;
+  errorCode?: CustomValidationErrorCode;
+  validCriteriaCount: number;
+  nonNationalityCount: number;
+  nationalityCount: number;
 }

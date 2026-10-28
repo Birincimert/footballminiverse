@@ -96,12 +96,14 @@
     "easy": "Facile",
     "medium": "Moyen",
     "hard": "Difficile",
-    "expert": "Expert"
+    "expert": "Expert",
+    "custom": "Personnalisé"
   },
   "mode": {
     "singlePlayer": "Solo",
     "daily": "Défi du Jour",
     "multiplayer": "Multijoueur",
+    "localMultiplayer": "Multijoueur Local",
     "timeAttack": "Contre-la-Montre"
   },
   "game": {
@@ -130,7 +132,12 @@
         "accuracy": "Précision",
         "solved": "Résolues",
         "attempts": "Tentatives",
-        "lines": "Lignes"
+        "correct": "Corrects",
+        "wrong": "Erreurs",
+        "total": "Total",
+        "timer": "Temps",
+        "completionTime": "Temps de Réalisation",
+        "summaryLine": "Précision : {accuracy}% | Corrects : {correct} | Erreurs : {wrong} | Total : {total}"
       },
       "clue": {
         "title": "Indice Niveau {level} :",
@@ -146,7 +153,9 @@
         "noResultsSubtitle": "Vérifiez l'orthographe ou cherchez par nom de famille.",
         "keyboardNavigate": "Utilisez ↑ ↓",
         "keyboardSelect": "Entrée pour choisir",
-        "keyboardExit": "Échap pour quitter"
+        "keyboardExit": "Échap pour quitter",
+        "serviceUnavailable": "Le service de recherche de joueurs est temporairement indisponible.",
+        "errorFallback": "Une erreur de recherche est survenue."
       },
       "completion": {
         "title": "Grille Terminée !",
@@ -154,7 +163,83 @@
         "congratulations": "Vous avez résolu avec succès l'ensemble de la grille 3x3.",
         "finalScore": "Score Final",
         "perfectScore": "Bonus de Score Parfait !",
-        "copiedToClipboard": "Résultat de la grille copié dans le presse-papiers !"
+        "copiedToClipboard": "Résultat de la grille copié dans le presse-papiers !",
+        "shareTitle": "⚽ FootballMiniverse Tic-Tac-Toe",
+        "shareScore": "🏆 Score : {score} pts",
+        "shareAccuracy": "🎯 Précision : {accuracy}%",
+        "shareCorrectWrong": "✅ Corrects : {correct} | ❌ Erreurs : {wrong}",
+        "shareTime": "⏱️ Temps : {time}",
+        "shareChallenge": "🔥 Je te mets au défi ! Peux-tu compléter cette grille mieux que moi ?",
+        "sharePlayWithMe": "🎮 Joue avec moi : {url}",
+        "shareFailed": "Impossible de copier le résultat. Veuillez réessayer."
+      },
+      "multiplayer": {
+        "setupTitle": "Configuration Multijoueur Local",
+        "setupSubtitle": "Configurez les noms d'équipes et le temps par tour pour jouer sur le même appareil.",
+        "blueTeamLabel": "Nom de l'Équipe Bleue",
+        "redTeamLabel": "Nom de l'Équipe Rouge",
+        "blueTeamDefault": "Équipe Bleue",
+        "redTeamDefault": "Équipe Rouge",
+        "turnDurationLabel": "Durée du Tour",
+        "preset15s": "15s",
+        "preset30s": "30s",
+        "preset60s": "60s",
+        "presetCustom": "Personnalisé",
+        "customValueLabel": "Durée Personnalisée",
+        "unitSeconds": "Secondes",
+        "unitMinutes": "Minutes",
+        "startMatch": "Lancer le Match",
+        "configureMatch": "Paramètres du Match",
+        "turnIndicator": "Tour de {team}",
+        "turnTimerLabel": "Temps Restant",
+        "roundLabel": "Manche {round}",
+        "timeoutMessage": "Temps écoulé ! Le tour passe à {team}.",
+        "wrongGuessMessage": "Mauvaise réponse ! Le tour passe à {team}.",
+        "claimedMessage": "{team} a remporté la case avec {player} !",
+        "roundOverTitle": "Manche Terminée",
+        "teamWinsRound": "{team} Remporte la Manche !",
+        "teamWinsDesc": "{team} a aligné 3 cases et gagne +1 point !",
+        "roundDraw": "Manche Nulle !",
+        "roundDrawDesc": "Aucune équipe n'a aligné 3 cases durant cette manche. Le score reste inchangé.",
+        "nextRound": "Lancer la Manche Suivante",
+        "endRoundDraw": "Déclarer Match Nul",
+        "blueBadge": "BLEU",
+        "redBadge": "ROUGE"
+      },
+      "custom": {
+        "settingsButton": "Paramètres Personnalisés",
+        "modalTitle": "Critères du Mode Personnalisé",
+        "modalSubtitle": "Choisissez les catégories et critères pouvant apparaître sur vos grilles 3x3 générées.",
+        "selectedCount": "{count} critères sélectionnés",
+        "selectAll": "Tout Sélectionner",
+        "deselectAll": "Effacer",
+        "resetDefaults": "Réinitialiser par Défaut",
+        "saveAndPlay": "Enregistrer et Jouer",
+        "newGameNotice": "L'enregistrement lancera une nouvelle grille Personnalisée avec vos critères.",
+        "showItems": "Afficher les Critères ({count})",
+        "hideItems": "Masquer les Critères ({count})",
+        "categories": {
+          "clubs": "Clubs",
+          "clubsDesc": "Clubs européens et mondiaux des grands championnats",
+          "nationalities": "Nationalités",
+          "nationalitiesDesc": "Sélections nationales et nationalités des joueurs",
+          "domesticLeagues": "Championnats Nationaux",
+          "domesticLeaguesDesc": "Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, Süper Lig",
+          "championsLeague": "UEFA Champions League",
+          "championsLeagueDesc": "Vainqueurs de l'UEFA Champions League",
+          "europaLeague": "UEFA Europa League",
+          "europaLeagueDesc": "Vainqueurs de l'UEFA Europa League",
+          "conferenceLeague": "UEFA Conference League",
+          "conferenceLeagueDesc": "Vainqueurs de l'UEFA Europa Conference League",
+          "internationalCups": "Coupes Internationales",
+          "internationalCupsDesc": "Vainqueurs de la Coupe du Monde de la FIFA et de l'Euro"
+        },
+        "errors": {
+          "minSix": "Veuillez sélectionner au moins 6 critères pour pouvoir former une grille 3x3 (3 lignes + 3 colonnes).",
+          "nationalityOnly": "Impossible de générer une grille uniquement avec des Nationalités car un joueur n'a qu'une seule nationalité principale. Ajoutez des Clubs, Championnats ou Trophées.",
+          "insufficientNonNat": "Veuillez sélectionner au moins 3 critères hors nationalité (Clubs, Championnats ou Trophées) pour éviter les croisements Nationalité × Nationalité.",
+          "unsolvable": "Impossible de trouver une grille 3x3 100% résoluble avec votre sélection actuelle. Activez quelques Clubs, Championnats ou Nationalités compatibles supplémentaires."
+        }
       },
       "validation": {
         "moveValid": "Excellent ! {player} correspond parfaitement !",

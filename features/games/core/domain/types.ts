@@ -21,7 +21,7 @@ export type GameType =
 
 export type GameDifficulty = "easy" | "medium" | "hard" | "expert";
 
-export type GameMode = "single-player" | "daily" | "timed" | "challenge" | "practice";
+export type GameMode = "single-player" | "local-multiplayer" | "daily" | "timed" | "challenge" | "practice";
 
 export interface GameDefinition {
   id: GameType;
